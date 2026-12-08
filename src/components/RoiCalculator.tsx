@@ -1,294 +1,519 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Calculator,
-  IndianRupee,
-  ArrowRight,
-  Info
-} from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Calculator, ArrowRight, Info, ShieldCheck, CheckCircle2 } from "lucide-react";
+import TornPaperCard from "@/components/TornPaperCard";
+import PaperCutBox from "@/components/PaperCutBox";
+
+export type RoiModel = "FICO" | "FICO-JV";
 
 interface RoiCalculatorProps {
-  onOpenModal: () => void;
+  onApplyWithPlan?: (model: RoiModel) => void;
 }
 
-export default function RoiCalculator({ onOpenModal }: RoiCalculatorProps) {
-  const [guns, setGuns] = useState<number>(2);
-  const [dailyCars, setDailyCars] = useState<number>(25);
-  const [avgKwh, setAvgKwh] = useState<number>(32);
-  const [sellingPrice, setSellingPrice] = useState<number>(21);
+interface YearProjection {
+  year: number;
+  partnerEarnings: number;
+  monthlyRevenue: number;
+}
 
-  // Kerala Assumptions
-  const ksebCostPerKwh = 7.0;
-  const evionTechSharePercent = 0.15;
+export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
+  const [model, setModel] = useState<RoiModel>("FICO");
+  const [transformerNeeded, setTransformerNeeded] = useState<boolean>(false);
+  const [vehiclesPerDay, setVehiclesPerDay] = useState<number>(6);
+  const [kwhPerVehicle, setKwhPerVehicle] = useState<number>(35);
+  const [tariff, setTariff] = useState<number>(23);
+  const [bankLoan, setBankLoan] = useState<boolean>(true);
+  const [showAfterTax, setShowAfterTax] = useState<boolean>(true);
 
-  const dailyUnits = dailyCars * avgKwh;
-  const monthlyUnits = dailyUnits * 30;
+  const projection = useMemo(() => {
+    const ficoInvestment = transformerNeeded ? 2816000 : 2166000;
+    const investment = model === "FICO-JV" ? ficoInvestment * 0.7 : ficoInvestment;
+    const partnerShare = model === "FICO-JV" ? 0.56 : 0.8;
+    const depreciableAssets = transformerNeeded ? 2847000 : 1765000;
 
-  const monthlyGrossRevenue = monthlyUnits * sellingPrice;
-  const monthlyElectricityCost = monthlyUnits * ksebCostPerKwh;
-  const grossMargin = monthlyGrossRevenue - monthlyElectricityCost;
+    let cumulativeEarnings = 0;
+    let paybackMonths: number | null = null;
+    let year1Earnings = 0;
+    let year1MonthlyRevenue = 0;
 
-  const evionShare = grossMargin * evionTechSharePercent;
-  const partnerNetMonthlyProfit = Math.round(grossMargin - evionShare);
-  const partnerAnnualNetProfit = partnerNetMonthlyProfit * 12;
+    const yearlyBars: YearProjection[] = [];
 
-  const capexByGuns: Record<number, number> = {
-    2: 1800000,
-    4: 3200000,
-    6: 4600000
-  };
+    for (let y = 0; y < 7; y++) {
+      const v = vehiclesPerDay + y;
+      const t = tariff * Math.pow(1.03, y);
+      const gridCost = 8 * Math.pow(1.03, y);
+      const fixedCharge = 500 * Math.pow(1.02, y);
+      const platformCharge = 3 * Math.pow(1.02, y);
 
-  const estimatedCapex = capexByGuns[guns] || 1800000;
-  const paybackMonths = Math.max(8, Math.round((estimatedCapex / partnerNetMonthlyProfit) * 10) / 10);
+      const energySold = v * kwhPerVehicle * 30;
+      const revenue = energySold * t;
+      const directCost =
+        energySold * gridCost +
+        fixedCharge +
+        revenue * 0.015 +
+        (y === 0 ? revenue * 0.01 : 0) +
+        energySold * 0.3;
+      const operatingCost = energySold * platformCharge + revenue * 0.035;
+      const ebitda = revenue - directCost - operatingCost;
 
-  const applyPreset = (preset: "highway" | "city" | "destination") => {
-    if (preset === "highway") {
-      setGuns(4);
-      setDailyCars(40);
-      setAvgKwh(38);
-      setSellingPrice(22);
-    } else if (preset === "city") {
-      setGuns(2);
-      setDailyCars(28);
-      setAvgKwh(30);
-      setSellingPrice(21);
-    } else if (preset === "destination") {
-      setGuns(2);
-      setDailyCars(14);
-      setAvgKwh(35);
-      setSellingPrice(23);
+      const profitBeforeTax =
+        ebitda -
+        (depreciableAssets * 0.1) / 12 -
+        (bankLoan ? (investment * 0.08) / 12 : 0);
+      const profitAfterTax = profitBeforeTax * 0.75;
+      const monthlyPartnerEarnings =
+        (showAfterTax ? profitAfterTax : ebitda) * partnerShare;
+
+      if (y === 0) {
+        year1MonthlyRevenue = revenue;
+        year1Earnings = monthlyPartnerEarnings * 12;
+      }
+
+      for (let m = 1; m <= 12; m++) {
+        const globalMonth = y * 12 + m;
+        cumulativeEarnings += monthlyPartnerEarnings;
+        if (paybackMonths === null && cumulativeEarnings >= investment) {
+          paybackMonths = globalMonth;
+        }
+      }
+
+      yearlyBars.push({
+        year: y + 1,
+        partnerEarnings: Math.max(0, Math.round(monthlyPartnerEarnings * 12)),
+        monthlyRevenue: Math.round(revenue),
+      });
     }
+
+    // Continue checking months up to 120 if payback is past Year 7
+    if (paybackMonths === null) {
+      for (let y = 7; y < 10; y++) {
+        const v = vehiclesPerDay + y;
+        const t = tariff * Math.pow(1.03, y);
+        const gridCost = 8 * Math.pow(1.03, y);
+        const fixedCharge = 500 * Math.pow(1.02, y);
+        const platformCharge = 3 * Math.pow(1.02, y);
+        const energySold = v * kwhPerVehicle * 30;
+        const revenue = energySold * t;
+        const directCost =
+          energySold * gridCost + fixedCharge + revenue * 0.015 + energySold * 0.3;
+        const operatingCost = energySold * platformCharge + revenue * 0.035;
+        const ebitda = revenue - directCost - operatingCost;
+        const pbt =
+          ebitda -
+          (depreciableAssets * 0.1) / 12 -
+          (bankLoan ? (investment * 0.08) / 12 : 0);
+        const monthlyPartnerEarnings =
+          (showAfterTax ? pbt * 0.75 : ebitda) * partnerShare;
+
+        for (let m = 1; m <= 12; m++) {
+          const globalMonth = y * 12 + m;
+          cumulativeEarnings += monthlyPartnerEarnings;
+          if (paybackMonths === null && cumulativeEarnings >= investment) {
+            paybackMonths = globalMonth;
+          }
+        }
+      }
+    }
+
+    const year1ReturnPct = (year1Earnings / investment) * 100;
+    const assuredFloor = investment * 0.1;
+    const isAssuredActive = year1Earnings < assuredFloor;
+    const year1Payout = Math.max(year1Earnings, assuredFloor);
+    const maxBarEarnings = Math.max(
+      ...yearlyBars.map((b) => b.partnerEarnings),
+      year1Payout,
+      1
+    );
+
+    return {
+      investment: Math.round(investment),
+      year1MonthlyRevenue: Math.round(year1MonthlyRevenue),
+      year1MonthlyEarnings: Math.round(year1Earnings / 12),
+      year1Earnings: Math.round(year1Earnings),
+      year1ReturnPct: Number(year1ReturnPct.toFixed(1)),
+      year1Payout: Math.round(year1Payout),
+      isAssuredActive,
+      paybackMonths,
+      yearlyBars,
+      maxBarEarnings,
+    };
+  }, [model, transformerNeeded, vehiclesPerDay, kwhPerVehicle, tariff, bankLoan, showAfterTax]);
+
+  const formatPayback = (months: number | null) => {
+    if (months === null) return "120+ months";
+    const yrs = Math.floor(months / 12);
+    const rem = months % 12;
+    return `${months} months (${yrs} yr${yrs === 1 ? "" : "s"}${rem ? ` ${rem} mo${rem === 1 ? "" : "s"}` : ""})`;
   };
 
   return (
-    <section id="calculator" className="py-20 md:py-28 bg-white text-neutral-900 border-b border-neutral-200">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 text-xs font-bold uppercase tracking-wider mb-4 border border-neutral-200">
-            <Calculator className="w-3.5 h-3.5 text-neutral-800" />
-            <span>ROI & Financial Projections</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-black mb-4">
-            Interactive Franchise Revenue Calculator
-          </h2>
-          <p className="text-base sm:text-lg text-neutral-600">
-            Simulate your monthly cash flow based on Kerala’s actual EV traffic patterns and KSEB commercial electricity tariffs.
-          </p>
-
-          {/* Ather style scenario pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-            <span className="text-xs font-semibold text-neutral-400 mr-1">Presets:</span>
-            <button
-              onClick={() => applyPreset("highway")}
-              className="text-xs px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-black font-semibold text-neutral-800 bg-white transition-colors"
-            >
-              🚗 NH-66 Highway Hub
-            </button>
-            <button
-              onClick={() => applyPreset("city")}
-              className="text-xs px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-black font-semibold text-neutral-800 bg-white transition-colors"
-            >
-              🏙️ Kochi Mall / Retail
-            </button>
-            <button
-              onClick={() => applyPreset("destination")}
-              className="text-xs px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-black font-semibold text-neutral-800 bg-white transition-colors"
-            >
-              ⛰️ Munnar / Wayanad Resort
-            </button>
-          </div>
+    <section id="calculator" className="py-12 sm:py-16 relative fade-up">
+      <div className="max-w-3xl mb-8 sm:mb-10">
+        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-[#00b4d8] mb-2">
+          <Calculator className="w-3.5 h-3.5" />
+          <span>FINANCIAL MODEL SIMULATOR</span>
         </div>
+        <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95]">
+          ROI &amp; Payback Calculator
+        </h2>
+        <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
+          Live month-by-month projection for a 120 kW EVION station, including annual utilisation growth (+1 car/yr) and 10% Year-1 assured return.
+        </p>
+      </div>
 
-        {/* Main Box */}
-        <div className="bg-[#f7f7f8] border border-neutral-200 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Sliders */}
-            <div className="lg:col-span-7 space-y-7">
-              {/* Guns */}
+      <TornPaperCard
+        variant={3}
+        borderPadding="p-2.5 sm:p-3.5"
+        outerBgClassName="bg-[#00b4d8]"
+        innerBgClassName="bg-white"
+        shadowClassName="drop-shadow-[0_14px_30px_rgba(0,180,216,0.16)]"
+      >
+        <div className="p-5 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Column: 7 Specification Inputs */}
+            <div className="lg:col-span-5 space-y-5">
+              {/* 1. Model */}
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase tracking-wider">
-                    Fast Charging Guns
-                  </label>
-                  <span className="text-xs font-bold text-neutral-900">
-                    {guns === 2 && "2 Guns (120kW DC)"}
-                    {guns === 4 && "4 Guns (2x 120kW Superhub)"}
-                    {guns === 6 && "6 Guns (Highway Plaza)"}
-                  </span>
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  {[2, 4, 6].map((num) => (
+                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  1. Partnership Model
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      { id: "FICO", label: "FICO (80% Share)" },
+                      { id: "FICO-JV", label: "FICO-JV (70:30)" },
+                    ] as const
+                  ).map((item) => (
                     <button
-                      key={num}
-                      onClick={() => setGuns(num)}
-                      className={`py-3 rounded-2xl border text-xs sm:text-sm font-bold transition-all ${
-                        guns === num
-                          ? "bg-black text-white border-black shadow-sm"
-                          : "bg-white text-neutral-800 border-neutral-300 hover:border-neutral-400"
+                      key={item.id}
+                      type="button"
+                      onClick={() => setModel(item.id)}
+                      className={`py-2.5 px-3 text-xs font-display font-black uppercase tracking-wider border transition-all cursor-pointer ${
+                        model === item.id
+                          ? "bg-[#00b4d8] text-white border-[#00b4d8] shadow-sm"
+                          : "bg-white text-neutral-700 border-neutral-300 hover:border-neutral-500"
                       }`}
                     >
-                      {num} Fast Guns
+                      {item.label}
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Slider 1 */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase tracking-wider">
-                    Daily Cars Charged (Across All Guns)
+              {/* 2. Transformer + 6. Bank Loan (Compact Row) */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                    2. Transformer
                   </label>
-                  <span className="text-base font-black text-black">
-                    {dailyCars} <span className="text-xs font-normal text-neutral-500">cars/day</span>
+                  <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setTransformerNeeded(false)}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
+                        !transformerNeeded ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                      }`}
+                    >
+                      No
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTransformerNeeded(true)}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
+                        transformerNeeded ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                      }`}
+                    >
+                      Yes
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                    6. Bank Loan (8%)
+                  </label>
+                  <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setBankLoan(true)}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
+                        bankLoan ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                      }`}
+                    >
+                      Yes
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBankLoan(false)}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
+                        !bankLoan ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                      }`}
+                    >
+                      No
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. Vehicles charged per day */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
+                    3. Vehicles / Day (Year 1)
+                  </label>
+                  <span className="text-sm font-black text-neutral-800">
+                    {vehiclesPerDay} <span className="text-[11px] font-normal text-neutral-500">EVs/day</span>
                   </span>
                 </div>
                 <input
                   type="range"
-                  min="8"
-                  max="70"
-                  step="1"
-                  value={dailyCars}
-                  onChange={(e) => setDailyCars(Number(e.target.value))}
-                  className="w-full h-2 bg-neutral-300 rounded-lg appearance-none cursor-pointer accent-[#40E0D0]"
+                  min={3}
+                  max={15}
+                  step={1}
+                  value={vehiclesPerDay}
+                  onChange={(e) => setVehiclesPerDay(Number(e.target.value))}
+                  className="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer accent-[#00b4d8]"
                 />
-                <div className="flex justify-between text-[11px] text-neutral-500 mt-1">
-                  <span>8 cars/day</span>
-                  <span>40 cars/day (Avg Highway)</span>
-                  <span>70 cars/day</span>
+                <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-0.5">
+                  <span>3 EVs</span>
+                  <span>Default: 6</span>
+                  <span>15 EVs</span>
                 </div>
               </div>
 
-              {/* Slider 2 */}
+              {/* 4. Energy per vehicle */}
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase tracking-wider">
-                    Avg. Energy per Charge
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
+                    4. Energy / Vehicle
                   </label>
-                  <span className="text-base font-black text-black">
-                    {avgKwh} <span className="text-xs font-normal text-neutral-500">kWh (Units)</span>
+                  <span className="text-sm font-black text-neutral-800">
+                    {kwhPerVehicle} <span className="text-[11px] font-normal text-neutral-500">kWh</span>
                   </span>
                 </div>
                 <input
                   type="range"
-                  min="15"
-                  max="55"
-                  step="1"
-                  value={avgKwh}
-                  onChange={(e) => setAvgKwh(Number(e.target.value))}
-                  className="w-full h-2 bg-neutral-300 rounded-lg appearance-none cursor-pointer accent-[#40E0D0]"
+                  min={20}
+                  max={60}
+                  step={1}
+                  value={kwhPerVehicle}
+                  onChange={(e) => setKwhPerVehicle(Number(e.target.value))}
+                  className="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer accent-[#00b4d8]"
                 />
-                <div className="flex justify-between text-[11px] text-neutral-500 mt-1">
-                  <span>15 kWh</span>
-                  <span>32 kWh (Standard EV)</span>
-                  <span>55 kWh</span>
+                <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-0.5">
+                  <span>20 kWh</span>
+                  <span>Default: 35 kWh</span>
+                  <span>60 kWh</span>
                 </div>
               </div>
 
-              {/* Slider 3 */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-neutral-700 uppercase tracking-wider">
-                    Customer Tariff Charged
+              {/* 5. Tariff & 7. Returns Basis */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                    5. Tariff (₹18–₹28/kWh)
                   </label>
-                  <span className="text-base font-black text-black">
-                    ₹{sellingPrice} <span className="text-xs font-normal text-neutral-500">/ kWh</span>
-                  </span>
+                  <div className="flex items-center border border-neutral-300 bg-white">
+                    <button
+                      type="button"
+                      onClick={() => setTariff((t) => Math.max(18, t - 1))}
+                      className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <input
+                      type="number"
+                      min={18}
+                      max={28}
+                      value={tariff}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        if (!Number.isNaN(val)) setTariff(Math.min(28, Math.max(18, val)));
+                      }}
+                      className="w-full text-center text-sm font-black text-neutral-800 py-1.5 focus:outline-none bg-transparent"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setTariff((t) => Math.min(28, t + 1))}
+                      className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
-                <input
-                  type="range"
-                  min="18"
-                  max="26"
-                  step="1"
-                  value={sellingPrice}
-                  onChange={(e) => setSellingPrice(Number(e.target.value))}
-                  className="w-full h-2 bg-neutral-300 rounded-lg appearance-none cursor-pointer accent-[#40E0D0]"
-                />
-                <div className="flex justify-between text-[11px] text-neutral-500 mt-1">
-                  <span>₹18 / unit</span>
-                  <span>₹21 / unit (Standard Kerala)</span>
-                  <span>₹26 / unit</span>
+
+                <div>
+                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                    7. Show Returns
+                  </label>
+                  <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setShowAfterTax(true)}
+                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${
+                        showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
+                      }`}
+                    >
+                      After tax
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowAfterTax(false)}
+                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${
+                        !showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
+                      }`}
+                    >
+                      EBITDA
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Note */}
-              <div className="p-4 rounded-2xl bg-white border border-neutral-200 text-xs text-neutral-600 flex items-start space-x-2.5">
-                <Info className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
-                <p>
-                  Calculations factor in Kerala State Electricity Board (KSEB) commercial electricity tariff at ₹{ksebCostPerKwh}/kWh, and 15% platform management including Cloud CMS, Evion mobile app gateways, and customer support.
-                </p>
+              <div className="p-3 bg-[#f1f6fa] border border-neutral-200 text-[11px] text-neutral-600 flex items-start gap-2">
+                <Info className="w-3.5 h-3.5 text-[#00b4d8] shrink-0 mt-0.5" />
+                <span>
+                  Your investment:{" "}
+                  <strong className="text-neutral-800">
+                    ₹{(projection.investment / 100000).toFixed(2)} L
+                  </strong>{" "}
+                  • Year-over-year growth assumes +1 vehicle/day &amp; +3% tariff escalation.
+                </span>
               </div>
             </div>
 
-            {/* Results Card */}
-            <div className="lg:col-span-5 bg-white border border-neutral-300/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-              <div className="space-y-6">
-                <div>
-                  <span className="text-[11px] uppercase tracking-wider font-bold text-neutral-500">
-                    Estimated Partner Net Earnings
-                  </span>
-                  <div className="flex items-baseline space-x-1 mt-1">
-                    <span className="text-3xl sm:text-5xl font-black text-black tracking-tight">
-                      ₹{partnerNetMonthlyProfit.toLocaleString("en-IN")}
+            {/* Right Column: Live KPI Outputs & Animated 7-Year Chart */}
+            <div className="lg:col-span-7 space-y-5">
+              {/* Top Hero KPI Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="bg-[#00b4d8] text-white p-5 border-2 border-[#0096b7] shadow-sm transition-all duration-300">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-white/90">
+                      Year-1 Return ({showAfterTax ? "After Tax" : "EBITDA"})
                     </span>
-                    <span className="text-sm font-semibold text-neutral-500">/ month</span>
+                    {projection.isAssuredActive && (
+                      <span className="px-2 py-0.5 bg-white text-[#0077b6] text-[10px] font-black uppercase">
+                        Paid 10%
+                      </span>
+                    )}
                   </div>
-                  <div className="text-xs text-emerald-700 font-bold mt-1">
-                    ≈ ₹{partnerAnnualNetProfit.toLocaleString("en-IN")} Annual Net Cash Flow
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="font-display font-black text-4xl sm:text-5xl tracking-tight">
+                      {projection.year1ReturnPct}%
+                    </span>
                   </div>
+                  <p className="text-xs text-white/90 mt-1">
+                    Year-1 payout:{" "}
+                    <strong className="font-bold">
+                      ₹{projection.year1Payout.toLocaleString("en-IN")}
+                    </strong>{" "}
+                    {projection.isAssuredActive ? "(10% Assured Floor)" : "(Actual)"}
+                  </p>
                 </div>
 
-                {/* Breakdown */}
-                <div className="space-y-3 pt-4 border-t border-neutral-200 text-xs">
-                  <div className="flex items-center justify-between text-neutral-700">
-                    <span className="text-neutral-500">Monthly Gross Revenue:</span>
-                    <span className="font-bold text-black font-mono">
-                      ₹{monthlyGrossRevenue.toLocaleString("en-IN")}
-                    </span>
+                <div className="bg-[#f1f6fa] text-neutral-800 p-5 border border-neutral-300 shadow-xs transition-all duration-300">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+                    Estimated Payback
+                  </span>
+                  <div className="mt-1 font-display font-black text-3xl sm:text-4xl text-neutral-800 tracking-tight">
+                    {formatPayback(projection.paybackMonths)}
                   </div>
-
-                  <div className="flex items-center justify-between text-neutral-700">
-                    <span className="text-neutral-500">KSEB Power Cost:</span>
-                    <span className="font-bold text-neutral-700 font-mono">
-                      - ₹{monthlyElectricityCost.toLocaleString("en-IN")}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-neutral-700">
-                    <span className="text-neutral-500">Evion Cloud & Tech Share (15%):</span>
-                    <span className="font-bold text-neutral-700 font-mono">
-                      - ₹{Math.round(evionShare).toLocaleString("en-IN")}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-neutral-200 text-sm font-black text-black">
-                    <span>Payback Horizon:</span>
-                    <span className="text-[#40E0D0] font-mono">
-                      ~ {paybackMonths} Months
-                    </span>
-                  </div>
+                  <p className="text-xs text-neutral-500 mt-1">
+                    Capital recovered from cumulative partner earnings
+                  </p>
                 </div>
               </div>
 
-              {/* CTA */}
-              <div className="pt-8 space-y-2">
-                <button
-                  onClick={onOpenModal}
-                  className="w-full py-4 px-6 rounded-full bg-black text-white hover:bg-neutral-800 font-bold text-xs sm:text-sm shadow-md flex items-center justify-center space-x-2 transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  <span>Apply with This Revenue Plan</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <p className="text-center text-[11px] text-neutral-500">
-                  Custom financial model tailored to your Kerala site.
+              {/* Compact Monthly Breakdown Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 bg-white border border-neutral-200">
+                  <span className="text-[10px] font-mono uppercase text-neutral-400 block">
+                    Y1 Monthly Revenue
+                  </span>
+                  <span className="text-base font-black text-neutral-800">
+                    ₹{projection.year1MonthlyRevenue.toLocaleString("en-IN")}
+                  </span>
+                </div>
+                <div className="p-3 bg-white border border-neutral-200">
+                  <span className="text-[10px] font-mono uppercase text-neutral-400 block">
+                    Y1 Partner Earnings/mo
+                  </span>
+                  <span className="text-base font-black text-[#0077b6]">
+                    ₹{projection.year1MonthlyEarnings.toLocaleString("en-IN")}
+                  </span>
+                </div>
+                <div className="col-span-2 sm:col-span-1 p-3 bg-white border border-neutral-200 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#00b4d8] shrink-0" />
+                  <span className="text-[11px] font-semibold text-neutral-600 leading-tight">
+                    10% Year-1 Minimum Assured
+                  </span>
+                </div>
+              </div>
+
+              {/* Animated Bar Chart: Partner Earnings Years 1 to 7 */}
+              <div className="p-4 sm:p-5 bg-[#f8fbfd] border border-neutral-200">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-display font-black uppercase tracking-wider text-neutral-700">
+                    Annual Partner Earnings (Years 1 – 7)
+                  </span>
+                  <span className="text-[10px] font-mono text-neutral-500">
+                    {showAfterTax ? "After-Tax Net" : "EBITDA Basis"}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-7 gap-2 sm:gap-3 items-end h-36 sm:h-40 pt-5">
+                  {projection.yearlyBars.map((bar) => {
+                    const heightPct = Math.max(
+                      8,
+                      Math.round((bar.partnerEarnings / projection.maxBarEarnings) * 100)
+                    );
+                    return (
+                      <div key={bar.year} className="flex flex-col items-center h-full justify-end group">
+                        <span className="text-[9px] sm:text-[10px] font-mono font-bold text-neutral-600 mb-1 transition-transform group-hover:-translate-y-0.5">
+                          ₹{(bar.partnerEarnings / 100000).toFixed(1)}L
+                        </span>
+                        <div className="w-full max-w-[36px] flex-1 flex items-end">
+                          <div
+                            style={{ height: `${heightPct}%` }}
+                            className={`w-full transition-all duration-500 ease-out ${
+                              bar.year === 1 && projection.isAssuredActive
+                                ? "bg-neutral-500 group-hover:bg-neutral-600"
+                                : "bg-[#00b4d8] group-hover:bg-[#0096b7]"
+                            }`}
+                          />
+                        </div>
+                        <span className="text-[10px] font-mono font-bold text-neutral-500 mt-1.5">
+                          Y{bar.year}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* CTA & Disclaimer */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md">
+                  Figures are estimates from EVION&apos;s financial model and depend on site, utilisation and tariffs. Apart from the minimum 10% return assured for the first 12 months, returns are not guaranteed. Final terms are as per the signed agreement.
                 </p>
+                {onApplyWithPlan && (
+                  <PaperCutBox
+                    as="button"
+                    onClick={() => onApplyWithPlan(model)}
+                    fillColor="#00b4d8"
+                    className="px-6 py-3 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap hover:brightness-105 cursor-pointer shrink-0"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <span>SELECT {model} PLAN</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </PaperCutBox>
+                )}
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </TornPaperCard>
     </section>
   );
 }

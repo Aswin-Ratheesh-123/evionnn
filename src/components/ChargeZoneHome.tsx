@@ -29,6 +29,124 @@ interface ChargeZoneHomeProps {
 
 export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedClass, setSelectedClass] = useState<"A" | "B" | "C" | "D">("A");
+  const [activeStationIdx, setActiveStationIdx] = useState(0);
+
+  const GRID_STATIONS = [
+    {
+      id: "kochi-edappally",
+      name: "Evion Superhub Edappally",
+      city: "Kochi",
+      highway: "NH-66 / NH-544 Junction",
+      power: "180kW DC",
+      guns: "3 / 4 Guns Online",
+      address: "Near Lulu Mall & Metro Pillar 382, Edappally, Kochi",
+      mapQuery: "Lulu Mall Edappally, Kochi, Kerala",
+      variant: 1 as const,
+    },
+    {
+      id: "kochi-infopark",
+      name: "Evion Tech Corridor",
+      city: "Kochi (Kakkanad)",
+      highway: "Seaport-Airport Road",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "Infopark Phase 1 Entrance, Kakkanad, Kochi",
+      mapQuery: "Infopark Phase 1, Kakkanad, Kochi, Kerala",
+      variant: 2 as const,
+    },
+    {
+      id: "tvm-technopark",
+      name: "Evion Flagship Technopark",
+      city: "Thiruvananthapuram",
+      highway: "NH-66 Bypass",
+      power: "180kW DC",
+      guns: "3 / 4 Guns Online",
+      address: "Opposite Technopark Phase 3 Gate, Kazhakkoottam",
+      mapQuery: "Technopark Phase 3, Kazhakkoottam, Thiruvananthapuram, Kerala",
+      variant: 3 as const,
+    },
+    {
+      id: "thrissur-nh544",
+      name: "Evion Mannuthy Superhub",
+      city: "Thrissur",
+      highway: "NH-544 Corridor",
+      power: "180kW DC",
+      guns: "4 / 4 Guns Online",
+      address: "Highway Food Street Complex, Mannuthy, Thrissur",
+      mapQuery: "Mannuthy, Thrissur, Kerala",
+      variant: 4 as const,
+    },
+    {
+      id: "calicut-beach",
+      name: "Evion Malabar Coast Hub",
+      city: "Kozhikode",
+      highway: "NH-66 Malabar Spine",
+      power: "120kW DC",
+      guns: "1 / 2 Guns Online",
+      address: "South Beach Promenade, Kozhikode",
+      mapQuery: "Kozhikode Beach, Kozhikode, Kerala",
+      variant: 1 as const,
+    },
+    {
+      id: "alappuzha-nh66",
+      name: "Evion Cherthala Waypoint",
+      city: "Alappuzha",
+      highway: "NH-66 Coastal Route",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "Highway Plaza, Cherthala, NH-66",
+      mapQuery: "Cherthala, NH-66, Alappuzha, Kerala",
+      variant: 2 as const,
+    },
+    {
+      id: "munnar-highlands",
+      name: "Evion Tea Highlands Hub",
+      city: "Munnar",
+      highway: "NH-85 Hill Corridor",
+      power: "60kW DC + 22kW AC",
+      guns: "2 / 3 Guns Online",
+      address: "Valley View Retreat, Pallivasal, Munnar",
+      mapQuery: "Pallivasal, Munnar, Kerala",
+      variant: 3 as const,
+    },
+    {
+      id: "wayanad-foothills",
+      name: "Evion Wayanad Gateway",
+      city: "Wayanad",
+      highway: "NH-766 Foothills",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "Adivaram Highway Junction, Wayanad",
+      mapQuery: "Adivaram, Wayanad, Kerala",
+      variant: 4 as const,
+    },
+  ];
+
+  const activeStation = GRID_STATIONS[activeStationIdx] || GRID_STATIONS[0];
+
+  const STATION_FORMATS = {
+    A: {
+      name: "Mobility Hub",
+      where: "Large sites on highways and city edges",
+      offers: "Charging plus food court, shops, ATM and parking",
+    },
+    B: {
+      name: "Public Charging Station",
+      where: "Roadside, city and highway-edge sites",
+      offers: "Fast charging, petrol-pump style, open to all",
+    },
+    C: {
+      name: "Host Premises",
+      where: "Malls, hotels, offices, hospitals, apartments",
+      offers: "Charging while you dine, shop, stay or work",
+    },
+    D: {
+      name: "Fleet & Depot",
+      where: "Taxi, delivery and bus depots",
+      offers: "High-power and overnight charging for fleets",
+    },
+  } as const;
 
   // Filtered charging hubs for search bar
   const KERALA_HUBS = [
@@ -132,22 +250,16 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-sm font-bold text-neutral-600 uppercase tracking-wider">
-            <Link href="#why-evion" className="hover:text-[#00b4d8] transition-colors">
-              Why EVION
+            <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
+              Service
             </Link>
-            <Link href="#network" className="hover:text-[#00b4d8] transition-colors">
-              Network
+            <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
+              About Us
             </Link>
             <Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">
               Franchise
             </Link>
-            <Link href="#stories" className="hover:text-[#00b4d8] transition-colors">
-              Driver Stories
-            </Link>
-            <Link href="#states-network" className="hover:text-[#00b4d8] transition-colors">
-              Corridors
-            </Link>
-            <Link href="#contact" className="hover:text-[#00b4d8] transition-colors">
+            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
               Contact
             </Link>
           </nav>
@@ -283,7 +395,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       {/* ========================================================================= */}
       {/* 3. SECTION: WHY EVION? (India Gate Artwork Full-Bleed Background)          */}
       {/* ========================================================================= */}
-      <section id="why-evion" className="relative z-10 py-20 sm:py-28 overflow-hidden bg-[#f1f6fa]">
+      <section id="why-evion" className="relative z-10 pt-20 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-[#f1f6fa]">
         {/* Full-Bleed Background Image (Exact User Artwork Filling the Entire Section) */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
@@ -296,9 +408,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           />
           {/* Directional protective watercolor wash: clear on left (55%+) to showcase India Gate, soft on far right so text never mixes */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent via-55% to-white/90 lg:to-white/95" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent" />
           {/* Upper Section Fade: Smooth gradient fade from upper paper surface into India Gate artwork */}
           <div className="absolute inset-x-0 top-0 h-36 sm:h-48 md:h-60 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/80 to-transparent pointer-events-none" />
+          {/* Lower Section Fade: Seamless watercolor mist blend into What We Do section */}
+          <div className="absolute inset-x-0 bottom-0 h-24 sm:h-32 md:h-36 bg-gradient-to-t from-[#f1f6fa] via-[#f1f6fa]/85 via-45% to-transparent pointer-events-none" />
         </div>
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
@@ -395,39 +508,171 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       </section>
 
       {/* ========================================================================= */}
+      {/* 3B. SECTION: WHAT WE DO (Taj Mahal Artwork Full-Bleed Background)         */}
+      {/* ========================================================================= */}
+      <section id="what-we-do" className="relative z-10 pt-8 sm:pt-12 pb-28 sm:pb-36 lg:pb-40 overflow-hidden bg-[#f1f6fa]">
+        {/* Full-Bleed Background Image (Taj Mahal Watercolor Artwork) */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/what-we-do-taj-mahal.jpg"
+            alt="Taj Mahal Landmark Watercolor Background - EVION Services & Turnkey Network"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-bottom"
+          />
+          {/* Directional protective watercolor wash: clear on right (55%+) to showcase Taj Mahal, soft on left so text stays crisp */}
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent via-55% to-white/90 lg:to-white/95" />
+          {/* Upper Section Fade: Exact matching #f1f6fa mist blend from Why EVION into Taj Mahal sky */}
+          <div className="absolute inset-x-0 top-0 h-24 sm:h-32 md:h-36 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/85 via-45% to-transparent pointer-events-none" />
+          {/* Lower Section Fade: Soft blend into white stats mosaic section */}
+          <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none" />
+        </div>
+
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
+          {/* Section Header: Aligned Upper-Right above Taj Mahal */}
+          <div className="mb-6 sm:mb-10 flex flex-col items-end text-right fade-up">
+            <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-600">
+              What We Do
+            </h2>
+            <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2" />
+          </div>
+
+          {/* 2-Column Arrangement: Left 42% editorial content, Right 58% clear for Taj Mahal */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[460px] sm:min-h-[520px]">
+            {/* Left Column: Curated Services Summary, Key Capabilities & Station Formats */}
+            <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start">
+              <div className="w-full max-w-lg xl:max-w-xl space-y-8 sm:space-y-10 bg-white/85 lg:bg-transparent p-6 sm:p-8 lg:p-0 rounded-none backdrop-blur-sm lg:backdrop-blur-none shadow-sm lg:shadow-none border border-white/60 lg:border-0 fade-up fade-delay-1">
+                {/* Lead Editorial Intro */}
+                <div className="space-y-3">
+                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-medium">
+                    <strong className="font-bold text-neutral-700">
+                      EVION handles every step of a charging station, from finding the site to running it day and night.
+                    </strong>{" "}
+                    Partners invest; we do the rest — delivering public DC fast charging up to 120 kW, turnkey station set-up, 24x7 central network operations, fleet plans, and the EVION app.
+                  </p>
+                </div>
+
+                {/* Two Prominent Action Links with Arrows & Grey Underlines (Matching Why EVION) */}
+                <div className="flex flex-col space-y-5 sm:space-y-6">
+                  <Link
+                    href="/franchise"
+                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
+                  >
+                    <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
+                      TURNKEY SET-UP &amp; 24x7 OPS
+                    </span>
+                    <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
+                  </Link>
+
+                  <Link
+                    href="/franchise"
+                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
+                  >
+                    <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
+                      120kW DC &amp; FLEET CHARGING
+                    </span>
+                    <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
+                  </Link>
+                </div>
+
+                {/* Compact Station Formats Selector (Class A - D) */}
+                <div className="pt-2 w-full space-y-2">
+                  <div className="flex items-center justify-between border border-neutral-300 bg-white shadow-sm overflow-hidden">
+                    <div className="flex items-center flex-1 divide-x divide-neutral-200">
+                      {(["A", "B", "C", "D"] as const).map((cls) => (
+                        <button
+                          key={cls}
+                          type="button"
+                          onClick={() => setSelectedClass(cls)}
+                          className={`flex-1 py-3 text-xs sm:text-sm font-display font-black uppercase tracking-wider transition-colors cursor-pointer ${
+                            selectedClass === cls
+                              ? "bg-[#00b4d8] text-white"
+                              : "bg-white text-neutral-600 hover:bg-neutral-50"
+                          }`}
+                        >
+                          Class {cls}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onOpenFranchiseModal}
+                      className="px-4 sm:px-6 py-3 bg-neutral-500 hover:bg-neutral-600 text-white font-display font-black text-xs sm:text-sm tracking-widest uppercase cursor-pointer transition-colors shrink-0"
+                    >
+                      INVEST
+                    </button>
+                  </div>
+
+                  <div className="p-3 border border-neutral-200 bg-white/95 shadow-xs text-xs text-neutral-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                    <div>
+                      <span className="font-display font-black uppercase text-neutral-700 mr-1.5">
+                        Class {selectedClass} — {STATION_FORMATS[selectedClass].name}:
+                      </span>
+                      <span>{STATION_FORMATS[selectedClass].offers}</span>
+                    </div>
+                    <span className="text-[11px] font-mono text-neutral-500 shrink-0">
+                      {STATION_FORMATS[selectedClass].where}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column Spacer: Keeps the entire right 50%-58% clear for Taj Mahal */}
+            <div className="hidden lg:block lg:col-span-6 xl:col-span-7" />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
       {/* 4. SECTION: STATS & RECOGNITION MOSAIC (Exact Reference Layout)            */}
       {/* ========================================================================= */}
       <section className="pt-12 sm:pt-20 pb-0 bg-white relative">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pb-10 sm:pb-16">
-          {/* Asymmetric 6-Card Mosaic Grid (Exact 1:1 Reference Architecture) */}
+          {/* Asymmetric 6-Card Mosaic Grid (Full Paper Cut Design) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
             {/* ----------------------------------------------------------------- */}
             {/* LEFT CLUSTER: Top Wide Turquoise Card + Bottom [Photo + White Card] */}
             {/* ----------------------------------------------------------------- */}
             <div className="flex flex-col gap-5 sm:gap-6 justify-between">
-              {/* Box 1: Solid Vibrant Turquoise Card with Thick White Border Overlapping Why EVION (Exact Reference) */}
-              <div className="relative -mt-16 sm:-mt-24 lg:-mt-32 z-20 overflow-hidden bg-[#00b4d8] text-white p-8 sm:p-12 flex flex-col justify-center items-center text-center rounded-none border-4 sm:border-[6px] lg:border-[8px] border-white shadow-2xl min-h-[220px] sm:min-h-[260px] fade-up">
-                <Image
-                  src="/images/evion-station-cafe-plaza-travelers-desktop-wide.jpg"
-                  alt="Top 50 Fast-Charging Superhubs in South India"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 700px"
-                  className="object-cover mix-blend-multiply opacity-25"
-                />
-                <div className="relative z-10 max-w-md mx-auto space-y-3">
-                  <h3 className="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight leading-[0.95] text-white">
-                    Top 50 Fast-Charging Superhubs in South India
-                  </h3>
-                  <p className="text-xs sm:text-sm font-semibold tracking-normal text-white">
-                    <span className="underline decoration-1 underline-offset-4">EV Infra Report, 2026</span>
-                  </p>
+              {/* Box 1: Solid Vibrant Turquoise Paper Cutout with Thick White Deckle Matte */}
+              <TornPaperCard
+                variant={1}
+                borderPadding="p-2.5 sm:p-3.5"
+                outerBgClassName="bg-white"
+                innerBgClassName="bg-[#00b4d8]"
+                shadowClassName="drop-shadow-[0_18px_36px_rgba(0,0,0,0.22)]"
+                className="relative -mt-16 sm:-mt-24 lg:-mt-32 z-20 min-h-[220px] sm:min-h-[260px] fade-up"
+              >
+                <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
+                  <Image
+                    src="/images/evion-station-cafe-plaza-travelers-desktop-wide.jpg"
+                    alt="Top 50 Fast-Charging Superhubs in South India"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 700px"
+                    className="object-cover mix-blend-multiply opacity-25"
+                  />
+                  <div className="relative z-10 max-w-md mx-auto space-y-3">
+                    <h3 className="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight leading-[0.95] text-white">
+                      Easy to charge
+                    </h3>
+                    <p className="text-xs sm:text-sm font-semibold tracking-normal text-white">
+                      <span className="underline decoration-1 underline-offset-4">Simple, guided charging from plug-in to payment.</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </TornPaperCard>
 
               {/* Bottom Row: Photo Tile (col-span-5) + White Framed Card (col-span-7) */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 flex-1 items-stretch">
-                {/* Box 2: Portrait Photo Tile */}
-                <div className="sm:col-span-5 relative min-h-[240px] sm:min-h-[270px] overflow-hidden rounded-none shadow-sm bg-neutral-900 group fade-up fade-delay-1">
+                {/* Box 2: Portrait Photo Tile with Hand-Torn Paper Border */}
+                <TornPaperCard
+                  variant={2}
+                  borderPadding="p-2 sm:p-2.5"
+                  shadowClassName="drop-shadow-[0_12px_24px_rgba(0,0,0,0.16)]"
+                  className="sm:col-span-5 min-h-[240px] sm:min-h-[270px] group fade-up fade-delay-1"
+                >
                   <Image
                     src="/images/evion-family-fast-charging-2.jpg"
                     alt="EV Drivers in Kerala"
@@ -435,19 +680,28 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     sizes="(max-width: 640px) 100vw, 320px"
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   />
-                </div>
+                </TornPaperCard>
 
-                {/* Box 3: White Card with Thick Turquoise Border */}
-                <div className="sm:col-span-7 bg-white border-4 sm:border-[5px] border-[#00b4d8] p-6 sm:p-8 flex flex-col justify-center items-center text-center rounded-none shadow-sm min-h-[240px] sm:min-h-[270px] fade-up fade-delay-2">
-                  <div className="max-w-xs mx-auto space-y-3">
-                    <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
-                      Named best value in Kerala EV charging
-                    </h3>
-                    <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
-                      <span className="underline decoration-1 underline-offset-4">Clean Mobility Index, 2026</span>
-                    </p>
+                {/* Box 3: Two-Layer Turquoise + White Torn Paper Cutout */}
+                <TornPaperCard
+                  variant={3}
+                  borderPadding="p-2 sm:p-2.5"
+                  outerBgClassName="bg-[#00b4d8]"
+                  innerBgClassName="bg-white"
+                  shadowClassName="drop-shadow-[0_12px_24px_rgba(0,180,216,0.22)]"
+                  className="sm:col-span-7 min-h-[240px] sm:min-h-[270px] fade-up fade-delay-2"
+                >
+                  <div className="flex-1 flex flex-col justify-center items-center text-center p-6 sm:p-8">
+                    <div className="max-w-xs mx-auto space-y-3">
+                      <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
+                        Clear pricing
+                      </h3>
+                      <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
+                        <span className="underline decoration-1 underline-offset-4">Price per kWh shown before you plug in. No hidden costs.</span>
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </TornPaperCard>
               </div>
             </div>
 
@@ -457,8 +711,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             <div className="flex flex-col gap-5 sm:gap-6 justify-between">
               {/* Top Row: Tall Vertical Portrait Photo (col-span-5) + White Framed Card (col-span-7) */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 flex-1 items-stretch">
-                {/* Box 4: Tall Vertical Portrait Photo (Highway Corridor / Lamppost Avenue) */}
-                <div className="sm:col-span-5 relative min-h-[260px] sm:min-h-[300px] overflow-hidden rounded-none shadow-sm bg-neutral-900 group fade-up fade-delay-1">
+                {/* Box 4: Tall Vertical Portrait Photo with Hand-Torn Paper Border */}
+                <TornPaperCard
+                  variant={4}
+                  borderPadding="p-2 sm:p-2.5"
+                  shadowClassName="drop-shadow-[0_12px_24px_rgba(0,0,0,0.16)]"
+                  className="sm:col-span-5 min-h-[260px] sm:min-h-[300px] group fade-up fade-delay-1"
+                >
                   <Image
                     src="/images/hero-station-charger-mobile-optimized.jpg"
                     alt="Kerala EV Highway Superhub Corridor"
@@ -466,39 +725,57 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     sizes="(max-width: 640px) 100vw, 320px"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                </div>
+                </TornPaperCard>
 
-                {/* Box 5: White Card with Thick Turquoise Border (Offset to align cleanly) */}
-                <div className="sm:col-span-7 sm:self-end bg-white border-4 sm:border-[5px] border-[#00b4d8] p-6 sm:p-8 flex flex-col justify-center items-center text-center rounded-none shadow-sm min-h-[240px] sm:min-h-[270px] fade-up fade-delay-2">
-                  <div className="max-w-xs mx-auto space-y-3">
-                    <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
-                      Online cloud CMS earns national recognition
+                {/* Box 5: Two-Layer Turquoise + White Torn Paper Cutout */}
+                <TornPaperCard
+                  variant={1}
+                  borderPadding="p-2 sm:p-2.5"
+                  outerBgClassName="bg-[#00b4d8]"
+                  innerBgClassName="bg-white"
+                  shadowClassName="drop-shadow-[0_12px_24px_rgba(0,180,216,0.22)]"
+                  className="sm:col-span-7 sm:self-end min-h-[240px] sm:min-h-[270px] fade-up fade-delay-2"
+                >
+                  <div className="flex-1 flex flex-col justify-center items-center text-center p-6 sm:p-8">
+                    <div className="max-w-xs mx-auto space-y-3">
+                      <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
+                        Reliable service
+                      </h3>
+                      <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
+                        <span className="underline decoration-1 underline-offset-4">Stations monitored 24x7 from our central control room.</span>
+                      </p>
+                    </div>
+                  </div>
+                </TornPaperCard>
+              </div>
+
+              {/* Box 6: Wide Dark Paper Cutout with White Deckle Matte */}
+              <TornPaperCard
+                variant={2}
+                borderPadding="p-2 sm:p-2.5"
+                outerBgClassName="bg-white"
+                innerBgClassName="bg-neutral-950"
+                shadowClassName="drop-shadow-[0_14px_28px_rgba(0,0,0,0.22)]"
+                className="min-h-[200px] sm:min-h-[220px] fade-up fade-delay-3"
+              >
+                <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
+                  <Image
+                    src="/images/evion-station-evening-travelers-hero-wide.jpg"
+                    alt="EVION Sustainability Recognition"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 700px"
+                    className="object-cover grayscale opacity-25"
+                  />
+                  <div className="relative z-10 max-w-md mx-auto space-y-3">
+                    <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-white">
+                      Real support
                     </h3>
-                    <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
-                      <span className="underline decoration-1 underline-offset-4">Central Electricity Authority, 2026</span>
+                    <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-300">
+                      <span className="underline decoration-1 underline-offset-4">Real people on call, 24x7.</span>
                     </p>
                   </div>
                 </div>
-              </div>
-
-              {/* Box 6: Wide Dark/Black Card with Grayscale Photo Texture */}
-              <div className="relative overflow-hidden bg-neutral-950 text-white p-8 sm:p-12 flex flex-col justify-center items-center text-center rounded-none shadow-sm min-h-[200px] sm:min-h-[220px] fade-up fade-delay-3">
-                <Image
-                  src="/images/evion-station-evening-travelers-hero-wide.jpg"
-                  alt="EVION Sustainability Recognition"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 700px"
-                  className="object-cover grayscale opacity-25"
-                />
-                <div className="relative z-10 max-w-md mx-auto space-y-3">
-                  <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-white">
-                    Recognized with two national sustainability rankings
-                  </h3>
-                  <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-300">
-                    <span className="underline decoration-1 underline-offset-4">BEE &amp; KSEB Green Grid Certified, 2026</span>
-                  </p>
-                </div>
-              </div>
+              </TornPaperCard>
             </div>
           </div>
         </div>
@@ -510,123 +787,109 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. SECTION: LIFE ON THE GRID / 4-VIDEO CAROUSEL (Exact Reference Design)   */}
+      {/* 5. SECTION: LIFE ON THE GRID (Torn-Open Paper Reveal over Google Maps)    */}
       {/* ========================================================================= */}
-      <section id="stories" className="pt-20 sm:pt-28 pb-16 sm:pb-20 lg:pb-24 bg-[#7ec8e3] relative overflow-hidden">
+      <section id="stories" className="pt-20 sm:pt-28 pb-0 bg-[#7ec8e3] relative overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Centered Header (Exact Reference Typography & Accent Bar) */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 fade-up">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 fade-up">
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
               Life on the Grid
             </h2>
-            <p className="text-sm sm:text-base text-white/95 font-medium max-w-2xl mx-auto mt-3 sm:mt-4 leading-relaxed">
-              EVION stands not only as the backbone of Kerala’s EV highway corridors but as a community of forward-looking pioneers. Through these firsthand conversations, we uncover the stories of commuters, commercial operators, and station hosts powering their daily journeys on the grid.
-            </p>
             {/* Small Horizontal Accent Bar Directly Under Header Text (Exact Reference Style) */}
             <div className="w-14 sm:w-16 h-1 sm:h-1.5 bg-white mx-auto mt-4 sm:mt-5 shadow-sm" />
           </div>
 
-          {/* 4 Video Cards with Authentic Hand-Torn Papercut Borders & Vertical Rhythm */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start">
-            {/* Card 1 (Upper - Variant 1 Papercut) */}
-            <div className="flex flex-col group cursor-pointer sm:translate-y-0 lg:translate-y-0 transition-transform duration-300 fade-up fade-delay-1" onClick={onOpenFranchiseModal}>
-              {/* Hand-Torn Paper Cut Photo Frame */}
-              <TornPaperCard className="w-full aspect-[4/5]" variant={1} borderPadding="p-2 sm:p-2.5">
-                <Image
-                  src="/images/evion-family-fast-charging-3.jpg"
-                  alt="EV Driver Interview"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 300px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
-              </TornPaperCard>
-
-              {/* Text Sits Directly on Section Background (No white card box, no border) */}
-              <div className="mt-4">
-                <h4 className="font-display font-black text-lg sm:text-xl text-neutral-700 leading-snug tracking-tight group-hover:text-neutral-900 transition-colors">
-                  What&apos;s your charging speed?
-                </h4>
-                <p className="text-xs sm:text-sm text-white font-medium leading-relaxed mt-2">
-                  Curious about real highway charging times? Hear from daily commuters on Kerala&apos;s NH-66 corridor.
-                </p>
-              </div>
+          {/* Open Paper-Cut Hub Selector & Unboxed Telemetry Header Bar */}
+          <div className="space-y-5 pb-8 fade-up fade-delay-1">
+            {/* Slanted Hand-Cut Paper Pennant Tabs */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {GRID_STATIONS.map((station, idx) => {
+                const isActive = idx === activeStationIdx;
+                return (
+                  <button
+                    key={station.id}
+                    type="button"
+                    onClick={() => setActiveStationIdx(idx)}
+                    className={`px-5 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-[#06283d] text-[#7ee3ce] scale-105 shadow-lg"
+                        : "bg-white/90 text-neutral-700 hover:bg-white hover:scale-[1.03] shadow-sm"
+                    }`}
+                    style={{
+                      clipPath: "polygon(0 0, 93% 0, 100% 50%, 93% 100%, 0 100%, 5% 50%)",
+                    }}
+                  >
+                    {station.city === "Thiruvananthapuram"
+                      ? "Trivandrum"
+                      : station.city === "Kochi (Kakkanad)"
+                      ? "Infopark"
+                      : station.city}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Card 2 (Lower - Variant 2 Papercut) */}
-            <div className="flex flex-col group cursor-pointer sm:translate-y-8 lg:translate-y-16 transition-transform duration-300 fade-up fade-delay-2" onClick={onOpenFranchiseModal}>
-              {/* Hand-Torn Paper Cut Photo Frame */}
-              <TornPaperCard className="w-full aspect-[4/5]" variant={2} borderPadding="p-2 sm:p-2.5">
-                <Image
-                  src="/images/evion-family-plug-and-charge.jpg"
-                  alt="Hotel and Resort EV Charger Host"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 300px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
-              </TornPaperCard>
-
-              <div className="mt-4">
-                <h4 className="font-display font-black text-lg sm:text-xl text-neutral-700 leading-snug tracking-tight group-hover:text-neutral-900 transition-colors">
-                  Why partner with EVION?
-                </h4>
-                <p className="text-xs sm:text-sm text-white font-medium leading-relaxed mt-2">
-                  Resort and retail hosts share how dual-gun fast chargers attracted premium travelers and recurring footfall.
+            {/* Open Typographic Hub Readout Strip (Zero Boxes — Hairline Rules Only) */}
+            <div className="border-t border-white/40 pt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h3 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-white leading-none">
+                  {activeStation.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#06283d] font-semibold flex items-center gap-1.5 pt-0.5">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  <span>{activeStation.address}</span>
                 </p>
               </div>
-            </div>
 
-            {/* Card 3 (Upper - Variant 3 Papercut) */}
-            <div className="flex flex-col group cursor-pointer sm:translate-y-0 lg:translate-y-0 transition-transform duration-300 fade-up fade-delay-3" onClick={onOpenFranchiseModal}>
-              {/* Hand-Torn Paper Cut Photo Frame */}
-              <TornPaperCard className="w-full aspect-[4/5]" variant={3} borderPadding="p-2 sm:p-2.5">
-                <Image
-                  src="/images/evion-station-young-travelers-hero-wide.jpg"
-                  alt="Young Travelers Fast Charging"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 300px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
-              </TornPaperCard>
-
-              <div className="mt-4">
-                <h4 className="font-display font-black text-lg sm:text-xl text-neutral-700 leading-snug tracking-tight group-hover:text-neutral-900 transition-colors">
-                  What makes hill trips seamless?
-                </h4>
-                <p className="text-xs sm:text-sm text-white font-medium leading-relaxed mt-2">
-                  We asked EV owners how strategic fast chargers turn long weekend drives from Kochi to Wayanad into effortless journeys.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 4 (Lower - Variant 4 Papercut) */}
-            <div className="flex flex-col group cursor-pointer sm:translate-y-8 lg:translate-y-16 transition-transform duration-300 fade-up fade-delay-4" onClick={onOpenFranchiseModal}>
-              {/* Hand-Torn Paper Cut Photo Frame */}
-              <TornPaperCard className="w-full aspect-[4/5]" variant={4} borderPadding="p-2 sm:p-2.5">
-                <Image
-                  src="/images/evion-station-evening-travelers-hero-wide.jpg"
-                  alt="Weekly automated franchise payouts"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 300px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
-              </TornPaperCard>
-
-              <div className="mt-4">
-                <h4 className="font-display font-black text-lg sm:text-xl text-neutral-700 leading-snug tracking-tight group-hover:text-neutral-900 transition-colors">
-                  How do weekly payouts work?
-                </h4>
-                <p className="text-xs sm:text-sm text-white font-medium leading-relaxed mt-2">
-                  Hear directly from station partners on how automated weekly bank payouts give them complete financial transparency.
-                </p>
+              <div className="flex flex-wrap items-center gap-5 shrink-0">
+                <a
+                  href={`https://maps.google.com/?q=${encodeURIComponent(activeStation.mapQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-display font-black text-sm uppercase tracking-wider text-white border-b-2 border-white hover:text-[#06283d] hover:border-[#06283d] pb-0.5 transition-colors"
+                >
+                  <span>Open in Google Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <PaperCutBox
+                  as="button"
+                  onClick={onOpenFranchiseModal}
+                  fillColor="#06283d"
+                  className="px-5 py-2.5 text-[#7ee3ce] font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-110"
+                >
+                  Partner Near This Hub
+                </PaperCutBox>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Full-Width Torn-Open Paper Window Revealing Live Google Maps Underneath */}
+        <div className="w-full relative fade-up fade-delay-2">
+          {/* Upper Sky-Blue Torn Paper Overhang Casting Shadow onto Google Map */}
+          <div className="w-full leading-none -mb-6 sm:-mb-9 pointer-events-none relative z-20">
+            <TornPaperEdge fillColor="#7ec8e3" flipY={true} heightClass="h-10 sm:h-14" />
+          </div>
+
+          {/* Interactive Live Google Map */}
+          <div className="w-full bg-neutral-100 relative z-10">
+            <iframe
+              key={activeStation.id}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(activeStation.mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+              title={`Google Map - ${activeStation.name}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[420px] sm:h-[480px] lg:h-[520px] border-0 block"
+            />
+          </div>
+        </div>
       </section>
+
+      {/* Authentic Torn Paper Cutting Edge Directly Transitioning Google Map into The State's Network */}
+      <div className="w-full leading-none -mt-7 sm:-mt-10 -mb-[1px] pointer-events-none relative z-30">
+        <TornPaperEdge fillColor="#00b7dc" flipX={true} heightClass="h-10 sm:h-14" />
+      </div>
 
       {/* ========================================================================= */}
       {/* 6. SECTION: BECOME A FRANCHISEE (The State's Network Banner in Brand Colors)*/}
@@ -635,18 +898,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         {/* Full-Bleed Artwork Banner Image in Website Color Scheme */}
         <div className="relative w-full min-h-[500px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[700px] flex items-center">
           <Image
-            src="/images/the-states-network-banner-blue.jpg"
+            src="/images/the-states-network-banner-evion.jpg"
             alt="The State's Network - Become a Franchisee"
             fill
             priority
             sizes="100vw"
             className="object-cover object-right md:object-center pointer-events-none"
           />
-
-          {/* Authentic Sharp Vector Torn Paper Cut Edge Transition at Upper Border of OUR FOUNDER (Cuts directly into artwork with zero straight seam line) */}
-          <div className="absolute top-0 left-0 right-0 z-20 leading-none pointer-events-none -mt-[1px]">
-            <TornPaperEdge fillColor="#7ec8e3" flipY={true} heightClass="h-10 sm:h-14 lg:h-18" />
-          </div>
 
           {/* Directional Softening on Small Screens (ensures text readability over artwork on mobile) */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#00b4d8] via-[#00b4d8]/85 to-transparent md:hidden pointer-events-none" />
@@ -703,7 +961,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
           {/* Authentic Torn Paper Cutting Edge directly at the bottom of the banner artwork (no straight line) */}
           <div className="absolute bottom-0 left-0 right-0 z-20 leading-none pointer-events-none -mb-[1px]">
-            <TornPaperEdge fillColor="#7ec8e3" heightClass="h-8 sm:h-12 lg:h-16" />
+            <TornPaperEdge fillColor="#ffffff" heightClass="h-8 sm:h-12 lg:h-16" />
           </div>
         </div>
       </section>
@@ -712,11 +970,11 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       {/* 10. SECTION: WE ARE ALL CHARGING FORWARD (Collegiate Poster Finale)       */}
       {/* ========================================================================= */}
       <section className="w-full">
-        {/* Upper Sky-Blue Strip with Subtle Dry-Brush Scrambles */}
-        <div className="bg-[#7ec8e3] py-6 px-4 sm:px-8 relative overflow-hidden -mt-[1px]">
+        {/* Upper White Strip with Subtle Dry-Brush Scrambles */}
+        <div className="bg-white py-6 px-4 sm:px-8 relative overflow-hidden -mt-[1px]">
           {/* Subtle Painterly Chalk / Brush Scrambles in Upper Left (Echoing Reference Poster) */}
-          <div className="absolute top-1 left-4 sm:left-12 pointer-events-none opacity-40">
-            <svg viewBox="0 0 200 60" fill="none" stroke="currentColor" className="w-40 sm:w-56 h-12 text-white">
+          <div className="absolute top-1 left-4 sm:left-12 pointer-events-none opacity-45">
+            <svg viewBox="0 0 200 60" fill="none" stroke="currentColor" className="w-40 sm:w-56 h-12 text-[#7ec8e3]">
               <path d="M5,18 C30,8 55,28 85,14 S130,26 155,10 S185,22 198,12" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 3 10 3" />
               <path d="M18,30 C42,16 68,36 98,22 S142,32 168,18 S190,30 199,22" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 2 8 3" />
               <path d="M30,42 C52,30 80,48 110,32 S155,42 180,28" strokeWidth="1" strokeLinecap="round" strokeDasharray="3 2 6 2" />
@@ -741,61 +999,161 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           </div>
         </div>
 
-        {/* Authentic Torn Paper Cutting Edge Transition into Turquoise Banner */}
-        <div className="w-full bg-[#7ec8e3] leading-none -mb-[1px] pointer-events-none">
+        {/* Authentic Torn Paper Cutting Edge Transition into Turquoise Ways to Charge Section */}
+        <div className="w-full bg-white leading-none -mb-[1px] pointer-events-none">
           <TornPaperEdge fillColor="#00b4d8" heightClass="h-10 sm:h-16" />
         </div>
 
-        {/* Lower Solid ChargeZone Banner with Massive Condensed Typography & Localized Scrambles */}
-        <div className="bg-[#00b4d8] py-16 sm:py-20 px-4 sm:px-8 relative overflow-hidden text-white">
-          {/* Localized Paper Crease Fold Line cutting across part of the field */}
+        {/* Lower Section: Asymmetric Open Editorial Ways to Charge + Preserved RFID Card */}
+        <div className="bg-[#00b4d8] py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden text-white">
+          {/* Localized Paper Crease Fold Line cutting across field */}
           <div
-            className="absolute top-0 left-[20%] w-80 h-full pointer-events-none opacity-20"
+            className="absolute top-0 left-[22%] w-80 h-full pointer-events-none opacity-20"
             style={{
               background: "linear-gradient(115deg, transparent 48%, rgba(0,0,0,0.3) 49.5%, rgba(255,255,255,0.55) 50.5%, transparent 52%)",
             }}
           />
 
-          <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
-            <div className="fade-up fade-delay-1">
-              <h2 className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl uppercase tracking-tighter leading-[0.88] text-white">
-                <span className="relative inline-block">
-                  WE ARE ALL
-                  {/* Subtle Etched Hatch Scratches over part of "ALL" */}
-                  <span className="absolute -top-3 right-0 sm:right-2 w-16 h-6 pointer-events-none text-white/45">
-                    <svg viewBox="0 0 60 20" fill="none" stroke="currentColor">
-                      <path d="M4,16 L18,4 M14,18 L28,5 M24,16 L38,3 M34,17 L48,4 M44,15 L56,3" strokeWidth="1.2" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </span>
-                <br />
-                <span className="relative inline-block">
-                  CHARGING FORWARD
-                  {/* Subtle Hand-Drawn Distressed Scribble Stroke Accent under "FORWARD" */}
-                  <span className="absolute -bottom-2 sm:-bottom-3 right-2 sm:right-6 w-36 sm:w-52 h-4 pointer-events-none text-white/50">
-                    <svg viewBox="0 0 160 14" fill="none" stroke="currentColor">
-                      <path d="M2,8 Q40,2 80,9 T158,6 M16,11 Q55,4 95,12 T145,9" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="8 4 18 5" />
-                    </svg>
-                  </span>
-                </span>
+          <div className="max-w-[1360px] mx-auto relative z-10 fade-up">
+            {/* Open Section Eyebrow & Headline Directly on Turquoise Paper */}
+            <div className="mb-10 sm:mb-14 max-w-2xl">
+              <span className="text-xs font-mono font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
+                EFFORTLESS ACCESS • THREE WAYS TO START
+              </span>
+              <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.94] text-white">
+                Plug In. Tap. Or Go.
               </h2>
-              <p className="text-sm sm:text-base font-bold text-white/90 mt-4 max-w-lg">
-                Join India&apos;s fast charging movement. Own an EVION Superhub along high-traffic corridors.
-              </p>
+              <div className="w-16 h-1.5 bg-[#7ee3ce] mt-3 shadow-xs" />
             </div>
 
-            {/* EVION 180kW DC Dual Gun CCS Fast Charger Unit */}
-            <div className="relative w-72 sm:w-80 md:w-96 lg:w-[400px] xl:w-[440px] h-[360px] sm:h-[420px] md:h-[480px] lg:h-[520px] flex items-center justify-center shrink-0 fade-up-slow fade-delay-2">
-              {/* Subtle Stencil Accent Glow behind charger */}
-              <div className="absolute inset-4 bg-white/15 rounded-full blur-2xl pointer-events-none" />
-              <Image
-                src="/images/evion-dc-dual-gun-charger.png"
-                alt="EVION DC Dual Gun CCS 180kW Fast Charger"
-                fill
-                sizes="(max-width: 768px) 320px, 450px"
-                className="object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.35)] relative z-10 hover:scale-105 transition-transform duration-500"
-                priority
-              />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left 7 Columns: Unboxed Open Paper-Cut Editorial Rows (Mobile App + Auto Charge) */}
+              <div className="lg:col-span-7 divide-y divide-white/30 border-y border-white/30">
+                {/* Row 1: MOBILE APP (Open Horizontal Layout — Zero Box Card) */}
+                <div className="py-8 sm:py-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 group">
+                  {/* Cropped Smartphone Silhouette Peeking Upward */}
+                  <div className="shrink-0 w-28 sm:w-32 h-32 sm:h-36 flex items-end justify-center overflow-hidden border-b-2 border-white/40">
+                    <div className="w-26 sm:w-28 h-28 sm:h-32 rounded-t-[22px] bg-[#0a141f] border-t-[3px] border-x-[3px] border-white/80 p-1.5 pb-0 shadow-xl group-hover:-translate-y-1 transition-transform duration-300">
+                      <div className="w-full h-full rounded-t-[16px] bg-gradient-to-b from-[#0077b6] via-[#0096c7] to-[#061523] flex flex-col items-center pt-2 px-2.5">
+                        <div className="w-9 h-2 bg-black rounded-full mb-5" />
+                        <Image
+                          src="/images/evion-logo-white.png"
+                          alt="EVION Mobile App"
+                          width={84}
+                          height={22}
+                          className="w-16 h-auto object-contain"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Open Typography + Store Badges */}
+                  <div className="flex-1 text-center sm:text-left space-y-2.5">
+                    <div className="flex items-center justify-center sm:justify-start gap-2.5">
+                      <span className="font-mono text-xs font-black text-[#06283d] bg-[#7ee3ce] px-2 py-0.5">
+                        01
+                      </span>
+                      <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                        MOBILE APP
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+                      Select The Charger Connect Your Vehicle. Click Start Charging.
+                    </p>
+
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2">
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                          <path d="M3.609 1.814L13.793 12 3.61 22.186A1.854 1.854 0 0 1 3 20.88V3.12c0-.528.225-.996.609-1.306z" fill="#00E676" />
+                          <path d="M17.18 8.613l-3.387 3.387 3.387 3.387 3.82-2.17a1.69 1.69 0 0 0 0-2.434l-3.82-2.17z" fill="#FFD600" />
+                          <path d="M13.793 12L3.609 1.814A1.85 1.85 0 0 1 4.887 1.5c.57 0 1.13.167 1.61.44l10.683 6.073-3.387 3.387z" fill="#00B0FF" />
+                          <path d="M13.793 12l3.387 3.387L6.497 21.46a2.825 2.825 0 0 1-1.61.44 1.85 1.85 0 0 1-1.278-.314L13.793 12z" fill="#FF3D00" />
+                        </svg>
+                        <div className="text-left">
+                          <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
+                            GET IT ON
+                          </div>
+                          <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
+                            Google Play
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
+                        <svg className="w-4 h-4 shrink-0 fill-white" viewBox="0 0 24 24">
+                          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1 .08 2.02-.48 2.63-1.23z" />
+                        </svg>
+                        <div className="text-left">
+                          <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
+                            Download on the
+                          </div>
+                          <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
+                            App Store
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Row 2: JUST - PLUG & CHARGE (Open Horizontal Layout — Zero Box Card) */}
+                <div className="py-8 sm:py-10 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 group">
+                  {/* Skewed Neon AUTO CHARGE Emblem */}
+                  <div className="shrink-0 w-36 sm:w-44 flex items-center justify-center">
+                    <div className="relative group-hover:scale-105 transition-transform duration-300">
+                      <span className="block text-right text-[9px] font-display font-black italic tracking-widest text-[#06283d] mb-0.5 pr-1">
+                        EVION
+                      </span>
+                      <div className="-skew-x-12 px-4 py-2 bg-[#06121d] border-2 border-white shadow-[0_12px_28px_rgba(6,40,61,0.35)]">
+                        <span className="font-display font-black italic text-xl sm:text-2xl tracking-wide text-[#7ee3ce] uppercase block whitespace-nowrap">
+                          AUTO CHARGE
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Open Typography */}
+                  <div className="flex-1 text-center sm:text-left space-y-2">
+                    <div className="flex items-center justify-center sm:justify-start gap-2.5">
+                      <span className="font-mono text-xs font-black text-[#06283d] bg-[#7ee3ce] px-2 py-0.5">
+                        02
+                      </span>
+                      <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                        JUST - PLUG &amp; CHARGE
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+                      Avoid The Hassle Just Start Charging!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right 5 Columns: Preserved RFID CARD Design (White Card Background) */}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl bg-white border border-white/80 px-6 sm:px-8 pt-9 pb-8 flex flex-col items-center text-center shadow-[0_20px_50px_rgba(6,40,61,0.22)] group hover:border-[#7ee3ce] transition-all duration-300 relative overflow-hidden">
+                  {/* Official EVION Dual RFID Smart Cards */}
+                  <div className="h-32 sm:h-36 w-full flex items-center justify-center mb-6 relative">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,180,216,0.16),transparent_70%)] blur-lg pointer-events-none" />
+                    <Image
+                      src="/images/evion-rfid-card-transparent.png"
+                      alt="Official EVION Dual RFID Smart Cards"
+                      width={1024}
+                      height={652}
+                      className="w-44 sm:w-48 h-auto object-contain -rotate-6 group-hover:rotate-0 group-hover:scale-105 drop-shadow-[0_14px_24px_rgba(0,0,0,0.24)] transition-all duration-500 relative z-10"
+                    />
+                  </div>
+
+                  <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-wide text-neutral-800">
+                    RFID CARD
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-2.5">
+                    Connect Your Vehicle
+                    <br />
+                    Tap Your RFID Card To Start
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -853,7 +1211,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 Charging Network
               </h5>
               <ul className="space-y-2 text-xs text-neutral-600">
+                <li><Link href="/service" className="hover:text-[#00b4d8] transition-colors">Services &amp; Station Formats</Link></li>
+                <li><Link href="/about" className="hover:text-[#00b4d8] transition-colors">About Us &amp; Our Story</Link></li>
                 <li><a href="#why-evion" className="hover:text-[#00b4d8] transition-colors">Why EVION Charging</a></li>
+                <li><a href="#what-we-do" className="hover:text-[#00b4d8] transition-colors">What We Do &amp; Services</a></li>
                 <li><a href="#network" className="hover:text-[#00b4d8] transition-colors">NH-66 Arterial Corridors</a></li>
                 <li><a href="#network" className="hover:text-[#00b4d8] transition-colors">NH-544 Bypass Superhubs</a></li>
                 <li><a href="#stories" className="hover:text-[#00b4d8] transition-colors">180kW DC Dual Gun Specs</a></li>

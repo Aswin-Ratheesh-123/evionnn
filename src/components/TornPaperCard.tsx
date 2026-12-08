@@ -7,6 +7,9 @@ interface TornPaperCardProps {
   className?: string;
   borderPadding?: string;
   variant?: 1 | 2 | 3 | 4;
+  outerBgClassName?: string;
+  innerBgClassName?: string;
+  shadowClassName?: string;
 }
 
 // 4 distinct organic hand-torn paper perimeters (0..1 coordinates)
@@ -34,6 +37,9 @@ export default function TornPaperCard({
   className = "",
   borderPadding = "p-2 sm:p-2.5 md:p-3",
   variant = 1,
+  outerBgClassName = "bg-white",
+  innerBgClassName = "bg-neutral-900",
+  shadowClassName = "drop-shadow-[0_20px_40px_rgba(0,0,0,0.40)]",
 }: TornPaperCardProps) {
   const rawId = useId();
   const safeId = rawId.replace(/[^a-zA-Z0-9]/g, "_");
@@ -43,7 +49,7 @@ export default function TornPaperCard({
 
   return (
     <div
-      className={`relative filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.40)] select-none transition-transform duration-500 hover:scale-[1.01] ${className}`}
+      className={`relative flex flex-col filter ${shadowClassName} select-none transition-transform duration-500 hover:scale-[1.01] ${className}`}
     >
       {/* Hidden SVG defs for CSS clip-path */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
@@ -57,17 +63,19 @@ export default function TornPaperCard({
         </defs>
       </svg>
 
-      {/* Outer White Paper Matte Layer with Torn Paper Cut Silhouette */}
+      {/* Outer Paper Matte Layer with Torn Paper Cut Silhouette */}
       <div
-        className={`relative w-full h-full bg-white ${borderPadding}`}
+        className={`relative flex-1 flex flex-col w-full ${outerBgClassName} ${borderPadding}`}
         style={{ clipPath: `url(#${outerClipId})` }}
       >
-        {/* Subtle deckle paper texture / ambient warmth */}
-        <div className="absolute inset-0 bg-[#faf9f6] opacity-60 pointer-events-none" />
+        {/* Subtle deckle paper texture / ambient warmth on white matte */}
+        {outerBgClassName === "bg-white" && (
+          <div className="absolute inset-0 bg-[#faf9f6] opacity-60 pointer-events-none" />
+        )}
 
         {/* Inner Content / Image Layer with Matching Organic Torn Edge */}
         <div
-          className="relative w-full h-full overflow-hidden bg-neutral-900 shadow-inner"
+          className={`relative flex-1 flex flex-col w-full overflow-hidden ${innerBgClassName} shadow-inner`}
           style={{ clipPath: `url(#${innerClipId})` }}
         >
           {children}
