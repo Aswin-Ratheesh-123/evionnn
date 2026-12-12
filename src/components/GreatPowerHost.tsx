@@ -117,7 +117,7 @@ export default function GreatPowerHost({ onOpenCallbackModal }: GreatPowerHostPr
                     <div className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
                       Est. Partner Monthly Net
                     </div>
-                    <div className="text-3xl font-black text-white mt-1 font-mono">
+                    <div className="text-3xl font-black text-white mt-1 font-sans">
                       ₹{partnerNetProfit.toLocaleString("en-IN")}
                     </div>
                     <div className="text-[11px] text-neutral-300 mt-1">

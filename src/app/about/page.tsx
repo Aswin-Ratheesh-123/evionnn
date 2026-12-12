@@ -396,7 +396,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6 fade-up">
               {/* Hand-Cut Notched Paper Tape Eyebrow */}
               <div
-                className="inline-block bg-[#06283d]/80 text-[#7ee3ce] font-mono font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-2 shadow-md"
+                className="inline-block bg-[#06283d]/80 text-[#7ee3ce] font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-2 shadow-md"
                 style={{
                   clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
                 }}
@@ -424,7 +424,7 @@ export default function AboutPage() {
                   <span className="font-display font-black text-2xl sm:text-3xl text-[#7ee3ce] block leading-none">
                     25 → 500
                   </span>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/80">
+                  <span className="text-[11px] font-sans uppercase tracking-wider text-white/80">
                     Stations • Kerala to India
                   </span>
                 </div>
@@ -432,7 +432,7 @@ export default function AboutPage() {
                   <span className="font-display font-black text-2xl sm:text-3xl text-white block leading-none">
                     120 kW DC
                   </span>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/80">
+                  <span className="text-[11px] font-sans uppercase tracking-wider text-white/80">
                     Unmanned • Monitored 24x7
                   </span>
                 </div>
@@ -539,14 +539,14 @@ export default function AboutPage() {
                   <div className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight leading-none text-white">
                     Sayanth Suresh
                   </div>
-                  <div className="text-xs font-mono uppercase tracking-widest text-[#7ee3ce] mt-1">
+                  <div className="text-xs font-sans uppercase tracking-widest text-[#7ee3ce] mt-1">
                     Founder &amp; Managing Director
                   </div>
                 </div>
               </div>
 
               {/* Photo & LinkedIn Metadata Directly on Paper (No Box) */}
-              <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-500 pl-2">
+              <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-sans text-neutral-500 pl-2">
                 <span>Photo: [To be supplied]</span>
                 <span>•</span>
                 <button
@@ -559,7 +559,7 @@ export default function AboutPage() {
                 </button>
               </div>
               {linkedInNotice && (
-                <p className="mt-2 pl-2 text-[11px] font-mono text-[#0086a8]">
+                <p className="mt-2 pl-2 text-[11px] font-sans text-[#0086a8]">
                   Official LinkedIn profile link is to be supplied by EVION.
                 </p>
               )}
@@ -568,7 +568,7 @@ export default function AboutPage() {
             {/* Right: Our Story + Founder Line Open Editorial Flow */}
             <div className="lg:col-span-7 space-y-8 fade-up fade-delay-1">
               <div className="space-y-4">
-                <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#00b4d8] block">
+                <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#00b4d8] block">
                   OUR STORY
                 </span>
                 <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95] text-neutral-800">
@@ -597,7 +597,7 @@ export default function AboutPage() {
                 <blockquote className="font-montserrat font-extrabold text-xl sm:text-2xl lg:text-[1.65rem] text-neutral-800 leading-snug tracking-tight">
                   Building businesses today. Powering India&apos;s electric future tomorrow.
                 </blockquote>
-                <cite className="block not-italic text-xs font-mono font-bold uppercase tracking-widest text-neutral-500 mt-3">
+                <cite className="block not-italic text-xs font-sans font-bold uppercase tracking-widest text-neutral-500 mt-3">
                   — Sayanth Suresh, Founder &amp; Managing Director
                 </cite>
               </div>
@@ -623,14 +623,14 @@ export default function AboutPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-neutral-300/80">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
+              <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
                 COMPANY FACTS STRIP
               </span>
               <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-neutral-800 mt-1">
                 At a Glance
               </h2>
             </div>
-            <p className="text-xs sm:text-sm font-mono text-neutral-500">
+            <p className="text-xs sm:text-sm font-sans text-neutral-500">
               EVION Charging Private Limited • Kerala, India
             </p>
           </div>
@@ -642,13 +642,13 @@ export default function AboutPage() {
                 key={fact.label}
                 className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-6"
               >
-                <dt className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500 shrink-0">
+                <dt className="text-xs font-sans font-bold uppercase tracking-wider text-neutral-500 shrink-0">
                   {fact.label}
                 </dt>
                 <dd
                   className={`text-sm sm:text-base font-bold sm:text-right ${
                     fact.value === "[To be supplied]"
-                      ? "font-mono text-xs text-neutral-400"
+                      ? "font-sans text-xs text-neutral-400"
                       : "text-neutral-800"
                   }`}
                 >
@@ -685,7 +685,7 @@ export default function AboutPage() {
           <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
               <div className="lg:col-span-4">
-                <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#06283d] block mb-2">
+                <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#06283d] block mb-2">
                   02 • MISSION, VISION AND VALUES
                 </span>
                 <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.88] text-white">
@@ -724,7 +724,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="lg:col-span-4 lg:text-right order-1 lg:order-2">
-                <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#06283d]/70 block mb-2">
+                <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#06283d]/70 block mb-2">
                   SCALE ROADMAP
                 </span>
                 <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.88] text-[#06283d]">
@@ -748,7 +748,7 @@ export default function AboutPage() {
         />
         <div className="bg-[#06283d] text-white py-14 sm:py-20 relative overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-8 text-center relative z-10 fade-up">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#7ee3ce] block mb-4">
+            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#7ee3ce] block mb-4">
               BRAND LINE
             </span>
             <p className="font-montserrat font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white leading-none">
@@ -775,7 +775,7 @@ export default function AboutPage() {
 
         {/* Intro Heading Directly on White Sheet */}
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-12 fade-up">
-          <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
+          <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
             OUR FIVE PROMISES
           </span>
           <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
@@ -887,7 +887,7 @@ export default function AboutPage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24 relative z-10 fade-up">
-          <span className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block mb-8 text-center">
+          <span className="text-xs font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block mb-8 text-center">
             CHARGE WHILE YOU...
           </span>
 
@@ -969,7 +969,7 @@ export default function AboutPage() {
       {/* 8. FOOTER                                                           */}
       {/* =================================================================== */}
       <footer className="bg-white text-neutral-600 py-10 px-4 sm:px-8">
-        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans">
           <div className="flex items-center gap-3">
             <Image
               src="/images/evion-logo.png"

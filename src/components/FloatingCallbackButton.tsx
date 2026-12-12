@@ -22,7 +22,7 @@ export default function FloatingCallbackButton({ onOpen }: FloatingCallbackButto
   if (!visible) return null;
 
   return (
-    <div className="fixed right-4 sm:right-6 bottom-6 z-40 animate-in fade-in slide-in-from-bottom-3 duration-300">
+    <div className="fixed right-4 sm:right-6 bottom-[90px] md:bottom-6 z-40 animate-in fade-in slide-in-from-bottom-3 duration-300">
       <button
         onClick={onOpen}
         suppressHydrationWarning

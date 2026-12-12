@@ -43,7 +43,6 @@ const SERVICES = [
     title: "Public DC fast charging",
     text: "Up to 120 kW charging for cars, taxis and fleets at highway, city and destination sites.",
     icon: Zap,
-    medallionBg: "#ffcb05",
     solidIcon: true,
   },
   {
@@ -51,7 +50,6 @@ const SERVICES = [
     title: "Turnkey station set-up",
     text: "Site study, design, approvals, installation and commissioning through our charging network partner.",
     icon: Wrench,
-    medallionBg: "#9bc935",
     solidIcon: false,
   },
   {
@@ -59,7 +57,6 @@ const SERVICES = [
     title: "24x7 network operations",
     text: "Our central control room watches every charger, every session and every fault, around the clock.",
     icon: Activity,
-    medallionBg: "#ff2e2e",
     solidIcon: false,
   },
   {
@@ -67,7 +64,6 @@ const SERVICES = [
     title: "Franchise and investment models",
     text: "Own a station, co-invest with EVION, or invest in an EVION-owned station.",
     icon: Handshake,
-    medallionBg: "#00b4d8",
     solidIcon: false,
   },
   {
@@ -75,7 +71,6 @@ const SERVICES = [
     title: "Fleet and corporate charging",
     text: "Charging plans and bulk arrangements for taxi, delivery, logistics and corporate fleets.",
     icon: Truck,
-    medallionBg: "#7ee3ce",
     solidIcon: false,
   },
   {
@@ -83,7 +78,6 @@ const SERVICES = [
     title: "EVION app",
     text: "Find a station, check availability, start charging and pay in one app.",
     icon: Smartphone,
-    medallionBg: "#ff8a1e",
     solidIcon: false,
   },
 ];
@@ -252,7 +246,7 @@ export default function ServicePage() {
             <div className="lg:col-span-7 space-y-6 fade-up">
               {/* Slanted Hand-Cut Kirigami Flag Eyebrow */}
               <div
-                className="inline-block bg-[#7ee3ce] text-[#06283d] font-mono font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
+                className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
                 style={{
                   clipPath: "polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%)",
                 }}
@@ -276,25 +270,25 @@ export default function ServicePage() {
               <div className="pt-3 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 max-w-xl">
                 <a
                   href="#services-list"
-                  className="pt-3 text-xs font-mono font-bold uppercase tracking-wider text-[#7ee3ce] hover:text-white transition-colors"
+                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-[#7ee3ce] hover:text-white transition-colors"
                 >
                   ↓ 6 Core Services
                 </a>
                 <a
                   href="#station-formats"
-                  className="pt-3 text-xs font-mono font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
+                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
                 >
                   ↓ 5 Station Formats
                 </a>
                 <a
                   href="#standard-station"
-                  className="pt-3 text-xs font-mono font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
+                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
                 >
                   ↓ 120 kW Spec
                 </a>
                 <a
                   href="#how-it-works"
-                  className="pt-3 text-xs font-mono font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
+                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
                 >
                   ↓ How Charging Works
                 </a>
@@ -374,14 +368,14 @@ export default function ServicePage() {
           {/* Open Section Heading */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b-2 border-neutral-300/75 fade-up">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
+              <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
                 END-TO-END CAPABILITIES
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
                 Our Services
               </h2>
             </div>
-            <p className="text-xs sm:text-sm font-mono text-neutral-500 max-w-sm">
+            <p className="text-xs sm:text-sm font-sans text-neutral-500 max-w-sm">
               Six core pillars powering every EVION charging hub across Kerala and India.
             </p>
           </div>
@@ -396,18 +390,12 @@ export default function ServicePage() {
                   className={`group flex items-start gap-6 sm:gap-8 fade-up ${idx % 2 === 1 ? "md:translate-y-6" : ""
                     }`}
                 >
-                  {/* Layered Double-Circle Outlined Sticker Badge */}
+                  {/* Layered Double-Circle Outlined Sticker Badge (EVION Brand Palette) */}
                   <div className="relative shrink-0 w-[74px] h-[72px] sm:w-[84px] sm:h-[82px] mt-0.5">
-                    <div
-                      className="absolute bottom-0 right-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-neutral-950"
-                      style={{ backgroundColor: svc.medallionBg }}
-                    />
-                    <div
-                      className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-neutral-950 flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-                      style={{ backgroundColor: svc.medallionBg }}
-                    >
+                    <div className="absolute bottom-0 right-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-[#06283d] bg-[#7ee3ce]" />
+                    <div className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-[#06283d] bg-[#00b4d8] flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                       <Icon
-                        className="w-7 h-7 sm:w-8 sm:h-8 text-neutral-950"
+                        className="w-7 h-7 sm:w-8 sm:h-8 text-white"
                         strokeWidth={2.4}
                         fill={svc.solidIcon ? "currentColor" : "none"}
                       />
@@ -463,7 +451,7 @@ export default function ServicePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
+              <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
                 STATION FORMATS
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
@@ -523,17 +511,17 @@ export default function ServicePage() {
 
                   {/* Where */}
                   <div className="lg:col-span-4">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0086a8] block">
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#0086a8] block">
                       Where
                     </span>
-                    <p className="text-sm sm:text-base font-semibold text-neutral-700 mt-0.5">
+                    <p className="text-sm sm:text-base font-bold text-neutral-800 mt-0.5">
                       {fmt.where}
                     </p>
                   </div>
 
                   {/* What it offers */}
                   <div className="lg:col-span-4">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-400 block">
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400 block">
                       What it offers
                     </span>
                     <p className="text-sm sm:text-base font-bold text-neutral-800 mt-0.5">
@@ -570,13 +558,13 @@ export default function ServicePage() {
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 fade-up">
-            <span className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block">
+            <span className="text-xs font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block">
               HARDWARE &amp; SITE CONFIGURATION
             </span>
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white mt-1">
               Standard Station
             </h2>
-            <p className="text-xs sm:text-sm font-mono text-white/70 mt-2">
+            <p className="text-xs sm:text-sm font-sans text-white/70 mt-2">
               Every standard EVION site is engineered around a unified 120 kW footprint.
             </p>
           </div>
@@ -590,7 +578,7 @@ export default function ServicePage() {
                   key={spec}
                   className="lg:text-right border-b border-dashed border-[#7ee3ce]/35 pb-4 relative"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[#7ee3ce] uppercase tracking-widest block mb-1">
+                  <span className="font-sans text-[11px] font-bold text-[#7ee3ce] uppercase tracking-widest block mb-1">
                     Spec 0{idx + 1}
                   </span>
                   <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug">
@@ -616,7 +604,7 @@ export default function ServicePage() {
                   className="object-contain drop-shadow-[0_26px_45px_rgba(0,0,0,0.55)]"
                 />
               </div>
-              <span className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7ee3ce]">
+              <span className="mt-4 font-sans text-[11px] uppercase tracking-[0.2em] text-[#7ee3ce]">
                 120 kW DC Standard Footprint
               </span>
             </div>
@@ -628,7 +616,7 @@ export default function ServicePage() {
                   key={spec}
                   className="border-b border-dashed border-[#7ee3ce]/35 pb-4 relative"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[#7ee3ce] uppercase tracking-widest block mb-1">
+                  <span className="font-sans text-[11px] font-bold text-[#7ee3ce] uppercase tracking-widest block mb-1">
                     Spec 0{idx + 5}
                   </span>
                   <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug">
@@ -656,7 +644,7 @@ export default function ServicePage() {
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="max-w-2xl mb-14 sm:mb-16 fade-up">
-            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#06283d]/75 block">
+            <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#06283d]/75 block">
               DRIVER EXPERIENCE
             </span>
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#06283d] mt-1">
@@ -714,7 +702,7 @@ export default function ServicePage() {
           {/* Perforated Open Strip: Accepted Connectors & Payment Methods */}
           <div className="mt-16 sm:mt-24 pt-8 border-t-2 border-dashed border-[#06283d]/30 flex flex-col md:flex-row md:items-center justify-between gap-6 fade-up">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#06283d]/70 block">
+              <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#06283d]/70 block">
                 COMPATIBILITY &amp; CHECKOUT
               </span>
               <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d] mt-1">
@@ -722,7 +710,7 @@ export default function ServicePage() {
               </h3>
             </div>
             <div
-              className="inline-block bg-white text-[#06283d] font-mono font-bold text-xs sm:text-sm px-7 py-3 shadow-md"
+              className="inline-block bg-white text-[#06283d] font-sans font-bold text-xs sm:text-sm px-7 py-3 shadow-md"
               style={{
                 clipPath: "polygon(3% 0, 100% 4%, 97% 100%, 0 95%)",
               }}
@@ -765,7 +753,7 @@ export default function ServicePage() {
       {/* 7. FOOTER                                                           */}
       {/* =================================================================== */}
       <footer className="bg-white text-neutral-600 py-10 px-4 sm:px-8">
-        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans">
           <div className="flex items-center gap-3">
             <Image
               src="/images/evion-logo.png"

@@ -451,7 +451,7 @@ export default function EvGrowthShowcase({ onOpenCallbackModal }: EvGrowthShowca
                             fontSize={b.isPeak ? "8" : "7"}
                             fontWeight="800"
                             fill={b.isPeak ? "#ffffff" : "#0f172a"}
-                            fontFamily="monospace"
+                            fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif"
                           >
                             {b.growth}
                           </text>
@@ -465,7 +465,7 @@ export default function EvGrowthShowcase({ onOpenCallbackModal }: EvGrowthShowca
                           fontSize="8.5"
                           fontWeight="700"
                           fill={b.isPeak ? "#0052cc" : isHovered ? "#0077b6" : "#64748b"}
-                          fontFamily="monospace"
+                          fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif"
                         >
                           {b.year}
                         </text>
@@ -490,7 +490,7 @@ export default function EvGrowthShowcase({ onOpenCallbackModal }: EvGrowthShowca
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-neutral-500 font-mono">2026 EV Infrastructure Outlook</span>
+            <span className="text-[11px] text-neutral-500 font-sans">2026 EV Infrastructure Outlook</span>
           </div>
         </div>
       </div>

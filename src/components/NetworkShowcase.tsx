@@ -219,7 +219,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                         <div className="text-[8.5px] sm:text-[9.5px] font-black text-neutral-900 tracking-tight leading-tight">
                           Tesla Model S Plaid
                         </div>
-                        <div className="text-[5px] sm:text-[5.5px] font-mono text-neutral-400 leading-none mt-0.5">
+                        <div className="text-[5px] sm:text-[5.5px] font-sans text-neutral-400 leading-none mt-0.5">
                           Evion Fast Network • Stall 02
                         </div>
                       </div>
@@ -335,7 +335,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                                 <span className="relative inline-flex rounded-full h-1 w-1 bg-emerald-500" />
                               </span>
-                              <span className="text-[4.5px] font-bold text-emerald-600 font-mono tracking-wider">LIVE</span>
+                              <span className="text-[4.5px] font-bold text-emerald-600 font-sans tracking-wider">LIVE</span>
                             </div>
                           </div>
 
@@ -348,14 +348,14 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                               <span className="w-1.5 h-3 rounded-[1px] bg-[#00b4d8]/35 border border-[#00b4d8]/60 animate-pulse" />
                             </div>
                             <div className="flex items-baseline ml-auto">
-                              <span className="text-[10px] sm:text-[11px] font-black text-neutral-900 font-mono leading-none">
+                              <span className="text-[10px] sm:text-[11px] font-black text-neutral-900 font-sans leading-none">
                                 80%
                               </span>
                             </div>
                           </div>
 
                           <div className="flex items-center justify-between text-[4.5px] font-medium leading-none pt-0.5 border-t border-neutral-100">
-                            <span className="text-neutral-500 font-mono">180kW</span>
+                            <span className="text-neutral-500 font-sans">180kW</span>
                             <span className="text-[#0077b6] font-bold flex items-center gap-0.5">
                               Fast ↗
                             </span>
@@ -366,7 +366,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                         <div className="bg-white rounded-lg p-1.5 shadow-xs border border-neutral-200/80 flex flex-col justify-between text-left relative overflow-hidden group/climate">
                           <div className="flex items-center justify-between text-[5px] text-neutral-400 font-bold leading-none">
                             <span className="flex items-center gap-0.5">❄ Climate</span>
-                            <span className="text-[5px] text-neutral-600 font-mono">21°C</span>
+                            <span className="text-[5px] text-neutral-600 font-sans">21°C</span>
                           </div>
 
                           <div className="flex items-center justify-between my-0.5">
@@ -376,7 +376,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                             </div>
                             <div className="flex items-center gap-1 px-1 py-0.5 rounded-full bg-neutral-100 text-[5.5px] font-bold text-neutral-800 shadow-inner">
                               <span className="text-neutral-400">−</span>
-                              <span className="font-mono">21°</span>
+                              <span className="font-sans">21°</span>
                               <span className="text-neutral-400">+</span>
                             </div>
                           </div>
@@ -400,7 +400,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                             <div className="text-[6.5px] sm:text-[7px] font-bold text-neutral-900 leading-tight">
                               Charging port
                             </div>
-                            <div className="text-[4.5px] sm:text-[5px] text-neutral-400 leading-none mt-0.5 font-mono">
+                            <div className="text-[4.5px] sm:text-[5px] text-neutral-400 leading-none mt-0.5 font-sans">
                               CCS2 Fast DC Gun
                             </div>
                           </div>
@@ -449,7 +449,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                       <div className="bg-white rounded-lg p-1.5 shadow-xs border border-neutral-200/80">
                         <div className="flex items-center justify-between text-[6.5px] font-bold text-neutral-900 mb-0.5">
                           <span>Boost Charge</span>
-                          <span className="text-[5.5px] text-[#0077e6] font-mono">180kW • Available</span>
+                          <span className="text-[5.5px] text-[#0077e6] font-sans">180kW • Available</span>
                         </div>
                         <div className="grid grid-cols-2 gap-1 text-[5px] text-neutral-500">
                           <div className="bg-neutral-50 p-1 rounded-md">

@@ -236,7 +236,7 @@ export default function FranchisePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 fade-up">
-              <span className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
+              <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
                 PARTNER WITH EVION • FRANCHISE &amp; INVEST
               </span>
               <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98]">
@@ -298,7 +298,7 @@ export default function FranchisePage() {
           <section id="models" className="space-y-6 fade-up">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#00b4d8]">
+                <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
                   CHOOSE YOUR STRUCTURE
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
@@ -355,7 +355,7 @@ export default function FranchisePage() {
                               {m.title}
                             </span>
                             {m.highlight && (
-                              <span className="px-2 py-0.5 bg-[#00b4d8] text-white text-[10px] font-mono font-bold uppercase">
+                              <span className="px-2 py-0.5 bg-[#00b4d8] text-white text-[10px] font-sans font-bold uppercase">
                                 Popular
                               </span>
                             )}
@@ -554,14 +554,14 @@ export default function FranchisePage() {
           <section id="steps" className="space-y-12 fade-up">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-300/80 pb-4">
               <div>
-                <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#00b4d8]">
+                <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
                   12 TO 16 WEEKS AFTER SITE APPROVAL
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
                   How to Become a Partner
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-neutral-600">
+              <span className="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-neutral-600">
                 <Clock className="w-3.5 h-3.5 text-[#00b4d8]" />
                 4 Simple Steps
               </span>
@@ -619,7 +619,7 @@ export default function FranchisePage() {
                         </div>
                       </div>
 
-                      <div className="pt-3 border-t border-dashed border-neutral-200 flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-400">
+                      <div className="pt-3 border-t border-dashed border-neutral-200 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400">
                         <span>Stage {idx + 1} / 4</span>
                         {idx < PARTNER_STEPS.length - 1 ? (
                           <span className="inline-flex items-center gap-1 text-[#0086a8]">
@@ -672,14 +672,14 @@ export default function FranchisePage() {
                       <CheckCircle2 className="w-4 h-4 text-[#00b4d8] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                       <span className="font-medium text-neutral-700 leading-snug">{d.doc}</span>
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0077b6] shrink-0">
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#0077b6] shrink-0">
                       {d.purpose}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-[11px] font-mono text-neutral-400 pt-1">
+              <p className="text-[11px] font-sans text-neutral-400 pt-1">
                 Final document list: [To be confirmed by EVION]
               </p>
             </div>
@@ -691,7 +691,7 @@ export default function FranchisePage() {
               {/* Left Column: Open Editorial Helpline Context */}
               <div className="lg:col-span-4 space-y-5">
                 <div>
-                  <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#00b4d8]">
+                  <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
                     PARTNER ONBOARDING
                   </span>
                   <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
@@ -741,7 +741,7 @@ export default function FranchisePage() {
                           Thank you. Our team will call you within 24 hours.
                         </h3>
                         <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-                          Your enquiry for <strong>{interest}</strong> ({investmentRange}) has been logged to the EVION CRM. An SMS and WhatsApp confirmation has been sent to <span className="font-mono font-bold text-neutral-800">{mobile}</span>.
+                          Your enquiry for <strong>{interest}</strong> ({investmentRange}) has been logged to the EVION CRM. An SMS and WhatsApp confirmation has been sent to <span className="font-sans font-bold text-neutral-800">{mobile}</span>.
                         </p>
                         <button
                           type="button"
@@ -755,7 +755,7 @@ export default function FranchisePage() {
                       <form onSubmit={handleApplySubmit} className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Full Name *
                             </label>
                             <input
@@ -769,7 +769,7 @@ export default function FranchisePage() {
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Mobile Number (OTP Verified) *
                             </label>
                             <div className="flex border border-neutral-300 bg-[#f8fbfd]">
@@ -789,7 +789,7 @@ export default function FranchisePage() {
                                     setOtpVerified(true);
                                   }
                                 }}
-                                className={`px-3 text-[10px] font-mono font-bold uppercase shrink-0 cursor-pointer transition-colors ${otpVerified
+                                className={`px-3 text-[10px] font-sans font-bold uppercase shrink-0 cursor-pointer transition-colors ${otpVerified
                                   ? "bg-emerald-600 text-white"
                                   : "bg-neutral-700 hover:bg-[#00b4d8] text-white"
                                   }`}
@@ -802,7 +802,7 @@ export default function FranchisePage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Email *
                             </label>
                             <input
@@ -816,7 +816,7 @@ export default function FranchisePage() {
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               District / City *
                             </label>
                             <select
@@ -850,7 +850,7 @@ export default function FranchisePage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               I am interested in *
                             </label>
                             <select
@@ -867,7 +867,7 @@ export default function FranchisePage() {
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Investment I can make *
                             </label>
                             <select
@@ -883,7 +883,7 @@ export default function FranchisePage() {
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Do you have a site? *
                             </label>
                             <div className="grid grid-cols-2 border border-neutral-300 bg-[#f8fbfd]">
@@ -907,7 +907,7 @@ export default function FranchisePage() {
                         {hasSite === "Yes" && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 bg-[#f1f6fa] border border-neutral-200">
                             <div>
-                              <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                              <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                                 Site Location (Map Pin or Address)
                               </label>
                               <input
@@ -919,7 +919,7 @@ export default function FranchisePage() {
                               />
                             </div>
                             <div>
-                              <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                              <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                                 Site Type
                               </label>
                               <select
@@ -942,7 +942,7 @@ export default function FranchisePage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Best Time to Call
                             </label>
                             <select
@@ -958,7 +958,7 @@ export default function FranchisePage() {
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-mono font-bold uppercase text-neutral-600 mb-1">
+                            <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               How did you hear about us?
                             </label>
                             <select

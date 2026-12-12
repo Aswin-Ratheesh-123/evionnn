@@ -247,7 +247,7 @@ export default function KeralaInteractiveMap({
                       }`}
                   >
                     <div className="text-[11px] font-black text-white">{station.name}</div>
-                    <div className="text-[9px] font-mono text-[#00b4d8] mt-0.5">{station.city} • {station.power} • Dual CCS2</div>
+                    <div className="text-[9px] font-sans text-[#00b4d8] mt-0.5">{station.city} • {station.power} • Dual CCS2</div>
                   </div>
                 </button>
               );

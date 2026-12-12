@@ -18,7 +18,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
-import TornPaperEdge from "@/components/TornPaperEdge";
+import TornPaperEdge, { TORN_TOP_LINE_PATH, getTornTopClipPath } from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperCard from "@/components/TornPaperCard";
 import FloatingHeader from "@/components/FloatingHeader";
@@ -28,7 +28,6 @@ interface ChargeZoneHomeProps {
 }
 
 export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeProps) {
-  const [selectedClass, setSelectedClass] = useState<"A" | "B" | "C" | "D" | "E">("A");
   const [activeStationIdx, setActiveStationIdx] = useState(0);
   const [mapWidthBucket, setMapWidthBucket] = useState(0);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -213,33 +212,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
   const activeStation = GRID_STATIONS[activeStationIdx] || GRID_STATIONS[0];
 
-  const STATION_FORMATS = {
-    A: {
-      name: "Evion Hub",
-      where: "Large sites on highways and city edges",
-      offers: "Charging plus food court, shops, ATM and parking",
-    },
-    B: {
-      name: "Evion Express",
-      where: "Roadside, city and highway-edge sites",
-      offers: "Fast charging, petrol-pump style, open to all",
-    },
-    C: {
-      name: "Host Premises",
-      where: "Malls, hotels, offices, hospitals, apartments",
-      offers: "Charging while you dine, shop, stay or work",
-    },
-    D: {
-      name: "Fleet & Depot",
-      where: "Taxi, delivery and bus depots",
-      offers: "High-power and overnight charging for fleets",
-    },
-    E: {
-      name: "Evion Spark",
-      where: "Cafes, colleges, markets and high-footfall spots",
-      offers: "Dedicated two-wheeler charging on specific spots",
-    },
-  } as const;
+  const statesTopClip = getTornTopClipPath(52);
 
   // Luxury Slow Fade-Up Scroll & Entrance Animation Observer
   useEffect(() => {
@@ -418,19 +391,19 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <span className="block text-white mt-1.5 sm:mt-2 lg:mt-2.5 animate-hero-line animate-hero-line-2">
                     fast-growing
                   </span>
-                  <span className="block text-[#7ee3ce] drop-shadow-sm whitespace-nowrap mt-2 sm:mt-2.5 lg:mt-3.5 animate-hero-line animate-hero-line-3">
+                  <span className="block text-white drop-shadow-sm whitespace-nowrap mt-2 sm:mt-2.5 lg:mt-3.5 animate-hero-line animate-hero-line-3">
                     EV Charging Network
                   </span>
                 </h1>
 
                 {/* Mobile Only: Reference Poster Stacked Black Cutouts + White APPLY Button + Links */}
                 <div className="lg:hidden mt-3 space-y-5 relative z-10">
-                  {/* Two Stacked Black Cutout Strips */}
+                  {/* Two Stacked Gray Cutout Strips (Matching Why EVION #525252) */}
                   <div className="flex flex-col items-start gap-2.5">
-                    <span className="inline-block bg-[#111111] text-white font-mono font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 -rotate-[0.6deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-1">
+                    <span className="inline-block bg-[#525252] text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 -rotate-[0.6deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-1">
                       HOW WILL
                     </span>
-                    <span className="inline-block bg-[#111111] text-white font-mono font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 rotate-[0.4deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-2">
+                    <span className="inline-block bg-[#525252] text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 rotate-[0.4deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-2">
                       YOU CHARGE?
                     </span>
                   </div>
@@ -445,7 +418,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       APPLY
                     </button>
 
-                    <div className="flex flex-col gap-1.5 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white">
+                    <div className="flex flex-col gap-1.5 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider text-white">
                       <a href="#network" className="inline-flex items-center gap-1.5 hover:text-[#7ee3ce] transition-colors">
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                         <span>EXPLORE STATIONS</span>
@@ -702,55 +675,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
                   </Link>
-                </div>
-
-                {/* Compact Station Formats Selector */}
-                <div className="pt-2 w-full space-y-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {(["A", "B", "C", "D", "E"] as const).map((cls) => {
-                      const active = selectedClass === cls;
-                      return (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => setSelectedClass(cls)}
-                          className={`pl-4 pr-6 py-2 text-[11px] sm:text-xs font-display font-black uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-xs ${active
-                            ? "bg-[#00b4d8] text-white shadow-md scale-[1.03]"
-                            : "bg-white text-neutral-700 hover:bg-neutral-100"
-                            }`}
-                          style={{
-                            clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 6% 50%)",
-                          }}
-                        >
-                          {STATION_FORMATS[cls].name}
-                        </button>
-                      );
-                    })}
-                    <button
-                      type="button"
-                      onClick={onOpenFranchiseModal}
-                      className="px-4 sm:px-5 py-2 bg-neutral-600 hover:bg-neutral-700 text-white font-display font-black text-[11px] sm:text-xs tracking-widest uppercase cursor-pointer transition-colors shrink-0 shadow-xs"
-                    >
-                      INVEST
-                    </button>
-                  </div>
-
-                  <div className="p-3 border border-neutral-200 bg-white/95 shadow-xs text-xs text-neutral-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                    <div>
-                      <span
-                        className="inline-block pl-3 pr-5 py-0.5 mr-2 bg-[#06283d] text-white font-display font-black uppercase tracking-wider text-[11px]"
-                        style={{
-                          clipPath: "polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%)",
-                        }}
-                      >
-                        {STATION_FORMATS[selectedClass].name}
-                      </span>
-                      <span>{STATION_FORMATS[selectedClass].offers}</span>
-                    </div>
-                    <span className="text-[11px] font-mono text-neutral-500 shrink-0">
-                      {STATION_FORMATS[selectedClass].where}
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -1036,36 +960,61 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         </div>
       </section>
 
-      {/* Authentic Torn Paper Cutting Edge Directly Transitioning Google Map into The State's Network */}
-      <div className="w-full leading-none -mt-7 sm:-mt-10 -mb-[1px] pointer-events-none relative z-30">
-        <TornPaperEdge fillColor="#ffffff" flipX={true} heightClass="h-10 sm:h-14" />
-      </div>
-
       {/* ========================================================================= */}
-      {/* 6. SECTION: BECOME A FRANCHISEE (The State's Network Banner in Brand Colors)*/}
+      {/* 6. SECTION: BECOME A FRANCHISEE (Direct Torn Paper Overlap — Zero Gap)    */}
       {/* ========================================================================= */}
-      <section id="states-network" className="relative w-full overflow-hidden bg-white">
-        {/* Full-Bleed Artwork Banner Image in Website Color Scheme */}
-        <div className="relative w-full min-h-[500px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[700px] flex items-center">
-          <Image
-            src="/images/the-states-network-banner-evion.jpg"
-            alt="The State's Network - Become a Franchisee"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right md:object-center pointer-events-none"
+      <section
+        id="states-network"
+        className="relative w-full overflow-hidden bg-white -mt-9 sm:-mt-10 z-30"
+        style={{ clipPath: statesTopClip }}
+      >
+        {/* Authentic Multi-Layer White Paper Fiber Pulp / Deckle Fringe (Exact TornPaperEdge Contour) */}
+        <svg
+          viewBox="0 0 1024 62"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute top-0 inset-x-0 w-full h-[52px] pointer-events-none z-30"
+          style={{ filter: "drop-shadow(0 -2.5px 2.5px rgba(0, 0, 0, 0.14))" }}
+        >
+          <path
+            d={TORN_TOP_LINE_PATH}
+            stroke="rgba(255, 255, 255, 0.55)"
+            strokeWidth="4.5"
+            transform="translate(0, 0.8)"
+            vectorEffect="non-scaling-stroke"
           />
+          <path
+            d={TORN_TOP_LINE_PATH}
+            stroke="rgba(255, 255, 255, 0.95)"
+            strokeWidth="2.5"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        {/* Full-Bleed Artwork Banner Image in Website Color Scheme */}
+        <div className="relative w-full min-h-[500px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[700px] flex items-center overflow-hidden">
+          <div className="absolute inset-x-0 bottom-0 -top-10 sm:-top-14 lg:-top-16 pointer-events-none">
+            <Image
+              src="/images/the-states-network-banner-evion.jpg"
+              alt="The State's Network - Become a Franchisee"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-right md:object-center"
+            />
+          </div>
 
           {/* Directional Softening on Small Screens (ensures text readability over artwork on mobile) */}
           <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent md:hidden pointer-events-none" />
 
           {/* Content Container Aligned to the Left & Founder Portrait on the Right (Light Blue Area) */}
-          <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 md:pt-28 pb-20 sm:pb-24 md:pb-28 relative z-10">
+          <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-28 relative z-10">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
               {/* Left Column: Heading & Button */}
               <div className="max-w-xl lg:max-w-xl space-y-6 sm:space-y-8 w-full fade-up fade-delay-1">
                 <div>
-                  <span className="text-xs sm:text-sm font-mono font-black tracking-widest text-neutral-700 uppercase block mb-3">
+                  <span className="text-xs sm:text-sm font-sans font-black tracking-widest text-neutral-700 uppercase block mb-3">
                     THE STATE&apos;S NETWORK • KERALA ARTERIAL CORRIDORS
                   </span>
                   <h2 className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.9] text-neutral-700">
@@ -1162,7 +1111,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         <div className="bg-[#06283d] py-14 sm:py-20 px-4 sm:px-8 text-white">
           <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8 fade-up">
             <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-mono font-black uppercase tracking-[0.22em] text-[#7ee3ce] block">
+              <span className="text-xs font-sans font-black uppercase tracking-[0.22em] text-[#7ee3ce] block">
                 PARTNER WITH EVION
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-white">
@@ -1214,13 +1163,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             {/* Section Header + Interactive Cut-Paper Mode Selector */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 fade-up">
               <div className="max-w-2xl">
-                <span className="text-xs font-mono font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
+                <span className="text-xs font-sans font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
                   EFFORTLESS ACCESS • THREE WAYS TO START
                 </span>
                 <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.94] text-white">
                   Plug In. Tap. Or Go.
                 </h2>
-                <div className="w-16 h-1.5 bg-[#7ee3ce] mt-3 shadow-xs" />
+                <div className="w-16 h-1.5 bg-white mt-3 shadow-xs" />
               </div>
 
               {/* Cut-Paper Arrow Mode Selector */}
@@ -1306,13 +1255,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </div>
                   </div>
 
-                  {/* Cut-Paper Arrow Tag */}
-                  <span
-                    className="inline-block pl-3.5 pr-6 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-[#06283d] bg-[#7ee3ce] mb-3 shadow-xs"
-                    style={{ clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)" }}
-                  >
-                    01 • APP CONTROL
-                  </span>
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     MOBILE APP
                   </h3>
@@ -1402,13 +1344,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </div>
                   </div>
 
-                  {/* Cut-Paper Arrow Tag */}
-                  <span
-                    className="inline-block pl-3.5 pr-6 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-[#06283d] bg-[#7ee3ce] mb-3 shadow-xs"
-                    style={{ clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)" }}
-                  >
-                    02 • ZERO HASSLE
-                  </span>
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     JUST - PLUG &amp; CHARGE
                   </h3>
@@ -1417,7 +1352,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </p>
 
                   {/* Open Editorial Micro Flow (No Box) */}
-                  <div className="pt-5 inline-flex items-center justify-center gap-2 text-[11px] font-mono font-black uppercase tracking-wider text-[#06283d]">
+                  <div className="pt-5 inline-flex items-center justify-center gap-2 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
                     <span>Plug In</span>
                     <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
                     <span>Auto Auth</span>
@@ -1463,13 +1398,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     />
                   </div>
 
-                  {/* Cut-Paper Arrow Tag */}
-                  <span
-                    className="inline-block pl-3.5 pr-6 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-[#06283d] bg-[#7ee3ce] mb-3 shadow-xs"
-                    style={{ clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)" }}
-                  >
-                    03 • TAP &amp; GO
-                  </span>
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     RFID CARD
                   </h3>
@@ -1477,7 +1405,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     Connect Your Vehicle. Tap Your RFID Card To Start.
                   </p>
 
-                  <div className="pt-5 text-[11px] font-mono font-black uppercase tracking-wider text-[#06283d]">
+                  <div className="pt-5 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
                     Tap &amp; Go <span className="text-white">• Fleet Ready</span>
                   </div>
                 </div>
@@ -1513,7 +1441,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm">
                 Evion Power Solutions Pvt. Ltd. Powering Kerala&apos;s highway EV charging revolution.
               </p>
-              <div className="space-y-2 text-xs text-neutral-600 font-mono pt-2">
+              <div className="space-y-2 text-xs text-neutral-600 font-sans pt-2">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
                   <span>Infopark Expressway, Kakkanad, Kochi, Kerala 682042</span>
@@ -1574,20 +1502,20 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 {["X", "IN", "IG", "YT"].map((social) => (
                   <div
                     key={social}
-                    className="w-9 h-9 border border-neutral-300 bg-neutral-100 text-neutral-700 flex items-center justify-center font-mono font-bold text-xs hover:border-[#00b4d8] hover:text-[#00b4d8] hover:bg-white transition-colors cursor-pointer"
+                    className="w-9 h-9 border border-neutral-300 bg-neutral-100 text-neutral-700 flex items-center justify-center font-sans font-bold text-xs hover:border-[#00b4d8] hover:text-[#00b4d8] hover:bg-white transition-colors cursor-pointer"
                   >
                     {social}
                   </div>
                 ))}
               </div>
-              <p className="text-[11px] text-neutral-500 font-mono pt-2">
+              <p className="text-[11px] text-neutral-500 font-sans pt-2">
                 EVION EV Partner Network
               </p>
             </div>
           </div>
 
           {/* Bottom Copyright */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono fade-up fade-delay-2">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-sans fade-up fade-delay-2">
             <p>© 2026 EVION Power Solutions Pvt. Ltd. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <a href="#" className="hover:text-neutral-800 transition-colors">Privacy Policy</a>

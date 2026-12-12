@@ -126,7 +126,7 @@ export default function ContactPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-3 fade-up">
-              <span className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
+              <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
                 CONTACT EVION • SUPPORT &amp; HEAD OFFICE
               </span>
               <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]">
@@ -168,7 +168,7 @@ export default function ContactPage() {
       <main className="bg-[#f1f6fa]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
           {pendingNotice && (
-            <div className="p-3 bg-white border-l-4 border-[#00b4d8] text-xs font-mono font-semibold text-neutral-700 shadow-xs">
+            <div className="p-3 bg-white border-l-4 border-[#00b4d8] text-xs font-sans font-semibold text-neutral-700 shadow-xs">
               {pendingNotice}
             </div>
           )}
@@ -178,7 +178,7 @@ export default function ContactPage() {
             {/* Left Column: Phone, WhatsApp, Email, Address & Hours */}
             <div className="lg:col-span-6 space-y-8">
               <div>
-                <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#00b4d8]">
+                <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
                   DIRECT CHANNELS
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-neutral-700 mt-1">
@@ -195,7 +195,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-[#00b4d8] shrink-0 mt-1" />
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 block">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
                         Phone / Helpline
                       </span>
                       <a
@@ -206,7 +206,7 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-400 shrink-0 mt-1">
+                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
                     [To be supplied]
                   </span>
                 </div>
@@ -216,7 +216,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 block">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
                         WhatsApp Support
                       </span>
                       <a
@@ -230,7 +230,7 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-400 shrink-0 mt-1">
+                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
                     [To be supplied]
                   </span>
                 </div>
@@ -240,7 +240,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Mail className="w-4 h-4 text-[#00b4d8] shrink-0 mt-1" />
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 block">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
                         Email
                       </span>
                       <a
@@ -251,7 +251,7 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-400 shrink-0 mt-1">
+                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
                     [To be supplied]
                   </span>
                 </div>
@@ -261,7 +261,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-[#00b4d8] shrink-0 mt-1" />
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 block">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
                         Head Office Address
                       </span>
                       <p className="text-sm font-bold text-neutral-800">
@@ -272,7 +272,7 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-400 shrink-0 mt-1">
+                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
                     {CONTACT_DETAILS.officeNote}
                   </span>
                 </div>
@@ -283,10 +283,10 @@ export default function ContactPage() {
                     <Clock className="w-4 h-4 text-[#00b4d8] shrink-0 mt-1" />
                     <div className="w-full space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">
+                        <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400">
                           Office Hours
                         </span>
-                        <span className="text-[10px] font-mono text-neutral-400">
+                        <span className="text-[10px] font-sans text-neutral-400">
                           [To be supplied]
                         </span>
                       </div>
@@ -294,7 +294,7 @@ export default function ContactPage() {
                         {CONTACT_DETAILS.officeHours.map((item) => (
                           <div key={item.day} className="flex items-center justify-between gap-2">
                             <span className="font-semibold text-neutral-700">{item.day}</span>
-                            <span className="font-mono text-xs text-neutral-600">{item.time}</span>
+                            <span className="font-sans text-xs text-neutral-600">{item.time}</span>
                           </div>
                         ))}
                       </div>
@@ -308,11 +308,11 @@ export default function ContactPage() {
                 {/* Social Links */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-600">
                       <Share2 className="w-3.5 h-3.5 text-[#00b4d8]" />
                       Social Links
                     </span>
-                    <span className="text-[10px] font-mono text-neutral-400">[To be supplied]</span>
+                    <span className="text-[10px] font-sans text-neutral-400">[To be supplied]</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     {CONTACT_DETAILS.socials.map((s) => (
@@ -321,7 +321,7 @@ export default function ContactPage() {
                         type="button"
                         onClick={() => handlePlaceholderClick(s.name)}
                         title={`${s.name} (${s.status})`}
-                        className="w-10 h-10 bg-white border border-neutral-300 text-neutral-700 font-mono font-bold text-xs flex items-center justify-center hover:border-[#00b4d8] hover:text-[#00b4d8] hover:-translate-y-0.5 transition-all cursor-pointer"
+                        className="w-10 h-10 bg-white border border-neutral-300 text-neutral-700 font-sans font-bold text-xs flex items-center justify-center hover:border-[#00b4d8] hover:text-[#00b4d8] hover:-translate-y-0.5 transition-all cursor-pointer"
                       >
                         {s.code}
                       </button>
@@ -332,11 +332,11 @@ export default function ContactPage() {
                 {/* App Store Links */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-600">
                       <Smartphone className="w-3.5 h-3.5 text-[#00b4d8]" />
                       EVION App
                     </span>
-                    <span className="text-[10px] font-mono text-neutral-400">[To be supplied]</span>
+                    <span className="text-[10px] font-sans text-neutral-400">[To be supplied]</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {CONTACT_DETAILS.appStores.map((app) => (
@@ -348,7 +348,7 @@ export default function ContactPage() {
                       >
                         <Smartphone className="w-3.5 h-3.5 shrink-0" />
                         <div>
-                          <span className="block text-[9px] font-mono uppercase text-white/75 leading-none">
+                          <span className="block text-[9px] font-sans uppercase text-white/75 leading-none">
                             {app.subtitle}
                           </span>
                           <span className="block text-xs font-display font-black uppercase tracking-wide leading-tight">
@@ -434,7 +434,7 @@ export default function ContactPage() {
                         <h3 className="font-display font-black text-lg uppercase text-neutral-800">
                           Send a Quick Message
                         </h3>
-                        <span className="text-[10px] font-mono text-neutral-400">
+                        <span className="text-[10px] font-sans text-neutral-400">
                           Response within 24 hrs
                         </span>
                       </div>

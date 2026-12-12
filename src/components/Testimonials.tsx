@@ -60,7 +60,7 @@ export default function Testimonials() {
                     <TrendingUp className="w-5 h-5 text-black" />
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-black text-black font-mono">
+                    <div className="text-xl font-black text-black font-sans">
                       {rev.stat}
                     </div>
                     <div className="text-[10px] text-neutral-500 uppercase font-bold">

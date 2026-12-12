@@ -236,7 +236,7 @@ export default function KeralaNetworkMap({ onOpenModal, selectedCity }: KeralaNe
                 </p>
 
                 <div className="flex items-center space-x-2 text-xs">
-                  <span className="px-2.5 py-1 rounded-lg bg-white border border-neutral-200 text-black font-mono font-bold">
+                  <span className="px-2.5 py-1 rounded-lg bg-white border border-neutral-200 text-black font-sans font-bold">
                     ⚡ {station.power}
                   </span>
                   <div className="flex space-x-1">

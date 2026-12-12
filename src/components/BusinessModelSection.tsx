@@ -22,7 +22,7 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
     <section className="w-full py-12 sm:py-16 border-t border-neutral-200">
       {/* 1. Section Header */}
       <div className="max-w-3xl mb-10 sm:mb-14">
-        <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider uppercase text-[#0077e6] mb-3">
+        <div className="inline-flex items-center gap-1.5 text-xs font-sans font-bold tracking-wider uppercase text-[#0077e6] mb-3">
           <span>4/6</span>
           <span>·</span>
           <span>BUSINESS MODELS</span>
@@ -44,11 +44,11 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
           <div className="space-y-5">
             {/* Top Highlight Badge */}
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0077e6] text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0077e6] text-white text-[11px] font-sans font-bold uppercase tracking-wider shadow-sm">
                 <Crown className="w-3.5 h-3.5 stroke-[2.2]" />
                 <span>Flagship Model</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0077e6]/15 text-[#0077e6] text-[11px] font-mono font-black uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#0077e6]/15 text-[#0077e6] text-[11px] font-sans font-black uppercase tracking-wider">
                 70% Share
               </span>
             </div>
@@ -73,7 +73,7 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
                 <div className="w-[70%] bg-[#0077e6] rounded-full flex items-center justify-center text-[10px] font-black text-white" />
                 <div className="w-[30%] bg-neutral-900 rounded-full flex items-center justify-center text-[10px] font-black text-neutral-300" />
               </div>
-              <div className="flex justify-between items-center text-xs font-mono font-bold pt-0.5">
+              <div className="flex justify-between items-center text-xs font-sans font-bold pt-0.5">
                 <span className="text-[#0077e6] font-black">70% Partner</span>
                 <span className="text-neutral-700">30% EVION</span>
               </div>
@@ -116,11 +116,11 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
           <div className="space-y-5">
             {/* Top Highlight Badge */}
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-700 text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-700 text-white text-[11px] font-sans font-bold uppercase tracking-wider shadow-sm">
                 <UserCheck className="w-3 h-3" />
                 <span>Partner Model</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-mono font-bold uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-sans font-bold uppercase tracking-wider">
                 Passive
               </span>
             </div>
@@ -140,7 +140,7 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
             </p>
 
             {/* Highlighted Responsibilities Badges */}
-            <div className="p-3.5 rounded-2xl bg-purple-50/60 border border-purple-100 space-y-1.5 text-xs font-mono">
+            <div className="p-3.5 rounded-2xl bg-purple-50/60 border border-purple-100 space-y-1.5 text-xs font-sans">
               <div className="flex items-center justify-between">
                 <span className="text-neutral-600">Invests:</span>
                 <span className="px-2 py-0.5 rounded-md bg-purple-200/80 text-purple-900 font-bold">Partner</span>
@@ -198,11 +198,11 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
           <div className="space-y-5">
             {/* Top Highlight Badge */}
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-sans font-bold uppercase tracking-wider shadow-sm">
                 <Building2 className="w-3 h-3" />
                 <span>Company Model</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-sans font-bold uppercase tracking-wider">
                 Turnkey
               </span>
             </div>
@@ -222,7 +222,7 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
             </p>
 
             {/* Highlighted Responsibilities Badges */}
-            <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100 space-y-1.5 text-xs font-mono">
+            <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100 space-y-1.5 text-xs font-sans">
               <div className="flex items-center justify-between">
                 <span className="text-neutral-600">Invests:</span>
                 <span className="px-2 py-0.5 rounded-md bg-emerald-200/80 text-emerald-900 font-bold">EVION</span>
@@ -283,7 +283,7 @@ export default function BusinessModelSection({ onSelectModel }: BusinessModelSec
             <Landmark className="w-6 h-6 stroke-[2]" />
           </div>
           <div>
-            <span className="block text-[#0077e6] text-[11px] font-mono font-bold tracking-wider uppercase mb-1">
+            <span className="block text-[#0077e6] text-[11px] font-sans font-bold tracking-wider uppercase mb-1">
               NEED FUNDING?
             </span>
             <h4 className="text-lg sm:text-xl font-bold text-neutral-700 tracking-tight leading-snug mb-1">

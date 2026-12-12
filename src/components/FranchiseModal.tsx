@@ -314,7 +314,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
               </div>
 
               <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 font-bold">
+                <span className="text-xs font-sans uppercase tracking-widest text-neutral-500 font-bold">
                   Application Logged • Ref #EV-KL-2026-8492
                 </span>
                 <h4 className="text-2xl font-black text-neutral-700 mt-1">

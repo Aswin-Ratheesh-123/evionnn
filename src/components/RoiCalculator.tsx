@@ -46,7 +46,7 @@ function StepperNumberField({
 
   return (
     <div>
-      <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+      <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
         {label}
       </label>
       <div className="flex items-center border border-neutral-300 bg-white">
@@ -83,7 +83,7 @@ function StepperNumberField({
           }}
           className="w-full text-center text-sm font-black text-neutral-800 py-1.5 focus:outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
         />
-        <span className="pr-2.5 text-[11px] font-mono text-neutral-500 shrink-0">
+        <span className="pr-2.5 text-[11px] font-sans text-neutral-500 shrink-0">
           {unit}
         </span>
         <button
@@ -95,7 +95,7 @@ function StepperNumberField({
           +
         </button>
       </div>
-      <div className="text-[10px] font-mono text-neutral-400 mt-1">{hint}</div>
+      <div className="text-[10px] font-sans text-neutral-400 mt-1">{hint}</div>
     </div>
   );
 }
@@ -233,7 +233,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
   return (
     <section id="calculator" className="py-12 sm:py-16 relative fade-up">
       <div className="max-w-3xl mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-[#00b4d8] mb-2">
+        <div className="inline-flex items-center gap-2 text-xs font-sans font-bold tracking-widest uppercase text-[#00b4d8] mb-2">
           <Calculator className="w-3.5 h-3.5" />
           <span>FINANCIAL MODEL SIMULATOR</span>
         </div>
@@ -249,13 +249,13 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
         innerBgClassName="bg-white"
         shadowClassName="drop-shadow-[0_14px_30px_rgba(0,180,216,0.16)]"
       >
-        <div className="p-5 sm:p-8 lg:p-10">
+        <div className="px-5 pt-7 pb-7 sm:px-8 sm:pt-10 sm:pb-10 lg:px-10 lg:pt-12 lg:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: 7 Specification Inputs */}
             <div className="lg:col-span-5 space-y-5">
               {/* 1. Model */}
-              <div>
-                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+              <div className="pt-2 sm:pt-3">
+                <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                   1. Partnership Model
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -283,7 +283,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               {/* 2. Transformer + 6. Bank Loan (Compact Row) */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                     2. Transformer
                   </label>
                   <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
@@ -307,7 +307,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                     6. Bank Loan (8%)
                   </label>
                   <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
@@ -356,7 +356,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               {/* 5. Tariff & 7. Returns Basis */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                     5. Tariff (₹18–₹28/kWh)
                   </label>
                   <div className="flex items-center border border-neutral-300 bg-white">
@@ -389,7 +389,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                     7. Show Returns
                   </label>
                   <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
@@ -431,7 +431,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-[#00b4d8] text-white p-5 border-2 border-[#0096b7] shadow-sm transition-all duration-300">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-white/90">
+                    <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-white/90">
                       Year-1 Return ({showAfterTax ? "After Tax" : "EBITDA"})
                     </span>
                     {projection.isAssuredActive && (
@@ -455,7 +455,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 </div>
 
                 <div className="bg-[#f1f6fa] text-neutral-800 p-5 border border-neutral-300 shadow-xs transition-all duration-300">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 block">
                     Estimated Payback
                   </span>
                   <div className="mt-1 font-display font-black text-3xl sm:text-4xl text-neutral-800 tracking-tight">
@@ -470,7 +470,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               {/* Compact Monthly Breakdown Row */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-3 bg-white border border-neutral-200">
-                  <span className="text-[10px] font-mono uppercase text-neutral-400 block">
+                  <span className="text-[10px] font-sans uppercase text-neutral-400 block">
                     Y1 Monthly Revenue
                   </span>
                   <span className="text-base font-black text-neutral-800">
@@ -478,7 +478,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                   </span>
                 </div>
                 <div className="p-3 bg-white border border-neutral-200">
-                  <span className="text-[10px] font-mono uppercase text-neutral-400 block">
+                  <span className="text-[10px] font-sans uppercase text-neutral-400 block">
                     Y1 Partner Earnings/mo
                   </span>
                   <span className="text-base font-black text-[#0077b6]">
@@ -499,7 +499,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                   <span className="text-xs font-display font-black uppercase tracking-wider text-neutral-700">
                     Annual Partner Earnings (Years 1 – 7)
                   </span>
-                  <span className="text-[10px] font-mono text-neutral-500">
+                  <span className="text-[10px] font-sans text-neutral-500">
                     {showAfterTax ? "After-Tax Net" : "EBITDA Basis"}
                   </span>
                 </div>
@@ -512,7 +512,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                     );
                     return (
                       <div key={bar.year} className="flex flex-col items-center h-full justify-end group">
-                        <span className="text-[9px] sm:text-[10px] font-mono font-bold text-neutral-600 mb-1 transition-transform group-hover:-translate-y-0.5">
+                        <span className="text-[9px] sm:text-[10px] font-sans font-bold text-neutral-600 mb-1 transition-transform group-hover:-translate-y-0.5">
                           ₹{(bar.partnerEarnings / 100000).toFixed(1)}L
                         </span>
                         <div className="w-full max-w-[36px] flex-1 flex items-end">
@@ -524,7 +524,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                               }`}
                           />
                         </div>
-                        <span className="text-[10px] font-mono font-bold text-neutral-500 mt-1.5">
+                        <span className="text-[10px] font-sans font-bold text-neutral-500 mt-1.5">
                           Y{bar.year}
                         </span>
                       </div>
@@ -534,7 +534,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               </div>
 
               {/* CTA & Disclaimer */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1 pb-2 sm:pb-3">
                 <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md">
                   For the first 12 months only, investor receives either 10% of their total investment or the actual profit for that year, whichever is higher. Only the higher amount is paid, not both. From Year 2 onwards, returns are based on actual profit only. (Excluding taxes and statutory charges.)
                 </p>

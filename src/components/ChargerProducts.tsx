@@ -117,7 +117,7 @@ export default function ChargerProducts({ onOpenModal }: ChargerProductsProps) {
                 className="object-cover object-center"
               />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs">
-                <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white font-mono font-bold">
+                <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white font-sans font-bold">
                   {chargers[activeCharger].power}
                 </span>
                 <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white font-medium">

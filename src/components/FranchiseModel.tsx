@@ -287,7 +287,7 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
                 key={idx}
                 className="bg-white border border-neutral-200 rounded-2xl p-6 relative hover:border-black transition-colors"
               >
-                <div className="text-2xl font-mono font-black text-neutral-300 mb-2">
+                <div className="text-2xl font-sans font-black text-neutral-300 mb-2">
                   {step.step}
                 </div>
                 <h4 className="text-base font-bold text-black mb-1.5">

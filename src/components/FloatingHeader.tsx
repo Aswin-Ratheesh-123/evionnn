@@ -3,8 +3,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, X } from "lucide-react";
-import TornPaperEdge from "@/components/TornPaperEdge";
+import {
+  Briefcase,
+  Calculator,
+  ClipboardList,
+  Handshake,
+  Home,
+  Layers,
+  Phone,
+  Users,
+} from "lucide-react";
 
 export interface FloatingNavItem {
   label: string;
@@ -27,7 +35,6 @@ export default function FloatingHeader({
 }: FloatingHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
   const lastScrollYRef = useRef(0);
 
@@ -61,20 +68,6 @@ export default function FloatingHeader({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [mobileOpen]);
-
   const isItemActive = (item: FloatingNavItem) => {
     if (activeAnchor && item.href.startsWith("#")) {
       return activeAnchor === item.href;
@@ -82,11 +75,61 @@ export default function FloatingHeader({
     return Boolean(item.active);
   };
 
+  const renderMobileIcon = (item: FloatingNavItem, active: boolean) => {
+    const stroke = active ? 2.2 : 1.9;
+    if (item.href === "/") {
+      return (
+        <Home
+          className="w-[18px] h-[18px]"
+          strokeWidth={stroke}
+          fill={active ? "currentColor" : "none"}
+        />
+      );
+    }
+    if (item.href === "/service") {
+      return (
+        <Briefcase
+          className="w-[18px] h-[18px]"
+          strokeWidth={stroke}
+          fill={active ? "currentColor" : "none"}
+        />
+      );
+    }
+    if (item.href === "/about") {
+      return <Users className="w-[18px] h-[18px]" strokeWidth={stroke} />;
+    }
+    if (item.href === "/franchise") {
+      return <Handshake className="w-[18px] h-[18px]" strokeWidth={stroke} />;
+    }
+    if (item.href === "/contact") {
+      return (
+        <Phone
+          className="w-[18px] h-[18px]"
+          strokeWidth={stroke}
+          fill={active ? "currentColor" : "none"}
+        />
+      );
+    }
+    if (item.href === "#models") {
+      return <Layers className="w-[18px] h-[18px]" strokeWidth={stroke} />;
+    }
+    if (item.href === "#calculator") {
+      return <Calculator className="w-[18px] h-[18px]" strokeWidth={stroke} />;
+    }
+    return <ClipboardList className="w-[18px] h-[18px]" strokeWidth={stroke} />;
+  };
+
+  const getMobileShortLabel = (item: FloatingNavItem) => {
+    if (item.href === "#calculator") return "ROI Calc";
+    if (item.href === "#steps") return "Steps";
+    return item.label;
+  };
+
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 bg-transparent pointer-events-none transition-transform duration-300 ease-in-out ${
-          hidden && !mobileOpen ? "-translate-y-full" : "translate-y-0"
+          hidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4 relative">
@@ -103,7 +146,7 @@ export default function FloatingHeader({
             />
           </Link>
 
-          {/* Center: Frosted Glass Pill Capsule */}
+          {/* Center: Frosted Glass Pill Capsule (Desktop) */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-1 rounded-full bg-[#dbe4ee]/85 backdrop-blur-md p-1.5 shadow-[0_8px_24px_rgba(6,40,61,0.14)] border border-white/60 md:absolute md:left-1/2 md:-translate-x-1/2 pointer-events-auto"
@@ -137,7 +180,7 @@ export default function FloatingHeader({
             })}
           </nav>
 
-          {/* Right Actions + Mobile Toggle */}
+          {/* Right CTA Action */}
           <div className="flex items-center gap-2.5 sm:gap-3 relative z-10 pointer-events-auto">
             {ctaLabel &&
               (onCtaClick ? (
@@ -164,167 +207,72 @@ export default function FloatingHeader({
                   {ctaLabel}
                 </Link>
               ) : null)}
-
-            {/* Morphing Hamburger Button */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden w-10 h-10 rounded-full bg-[#dbe4ee]/90 backdrop-blur-md border border-white/70 flex items-center justify-center text-[#0c2340] hover:bg-white shadow-sm cursor-pointer transition-all duration-300"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileOpen}
-            >
-              <span className="relative w-4 h-3.5 flex flex-col justify-between items-center">
-                <span
-                  className={`block h-[2px] w-4 rounded-full bg-current transition-all duration-300 origin-center ${
-                    mobileOpen ? "translate-y-[6px] rotate-45" : ""
-                  }`}
-                />
-                <span
-                  className={`block h-[2px] w-3 rounded-full bg-current transition-all duration-200 ${
-                    mobileOpen ? "opacity-0 scale-x-0" : "opacity-100"
-                  }`}
-                />
-                <span
-                  className={`block h-[2px] w-4 rounded-full bg-current transition-all duration-300 origin-center ${
-                    mobileOpen ? "-translate-y-[6px] -rotate-45" : ""
-                  }`}
-                />
-              </span>
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Full-View Mobile Navigation Overlay (Minimal White & Soft Paper-Cut Design) */}
-      <div
-        aria-hidden={!mobileOpen}
-        className={`md:hidden fixed inset-0 z-[60] bg-[#f1f6fa] text-[#0c2340] flex flex-col justify-between overflow-y-auto transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        style={{
-          clipPath: mobileOpen
-            ? "circle(150% at calc(100% - 36px) 40px)"
-            : "circle(0% at calc(100% - 36px) 40px)",
-        }}
+      {/* Mobile Floating Bottom Pill Navbar (Frosted Glassmorphism) */}
+      <nav
+        aria-label="Mobile Bottom Navigation"
+        className={`md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.25rem)] ${
+          items.length <= 4 ? "max-w-[296px]" : "max-w-[348px]"
+        } rounded-full bg-neutral-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 px-1 py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.08)] flex items-center justify-between overflow-hidden`}
       >
-        {/* Top White Paper Header + Single Torn Paper Edge */}
-        <div className="relative z-10 shrink-0 bg-white">
-          <div className="px-4 sm:px-8 h-20 flex items-center justify-between">
-            <Link
-              href="/"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center"
-            >
-              <Image
-                src="/images/evion-logo.png"
-                alt="EVION"
-                width={150}
-                height={26}
-                className="h-6 w-auto object-contain"
-                style={{ width: "auto" }}
-              />
-            </Link>
+        {/* Subtle Specular Glass Sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/15 via-white/[0.03] to-black/15"
+        />
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              className="w-10 h-10 rounded-full bg-[#f1f6fa] border border-neutral-200 text-[#0c2340] hover:bg-neutral-200/70 flex items-center justify-center transition-all duration-300 cursor-pointer active:scale-95"
-              aria-label="Close navigation menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+        {items.map((item) => {
+          const active = isItemActive(item);
+          const shortLabel = getMobileShortLabel(item);
+          const pillClasses = `relative z-10 h-[44px] flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all duration-200 ${
+            active
+              ? "bg-white/25 border border-white/30 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_8px_rgba(0,0,0,0.16)]"
+              : "border border-transparent text-white/90 hover:text-white hover:bg-white/12"
+          }`;
+          const content = (
+            <>
+              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
+                {renderMobileIcon(item, active)}
+              </span>
+              <span
+                className={`text-[9.5px] leading-none tracking-tight whitespace-nowrap drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] ${
+                  active ? "font-bold text-white" : "font-medium text-white/90"
+                }`}
+              >
+                {shortLabel}
+              </span>
+            </>
+          );
 
-          <div className="w-full leading-none -mb-[1px] pointer-events-none">
-            <TornPaperEdge fillColor="#f1f6fa" heightClass="h-7" />
-          </div>
-        </div>
-
-        {/* Center: Clean Editorial Navigation List */}
-        <nav
-          aria-label="Mobile Fullscreen Navigation"
-          className="relative z-10 flex-1 flex flex-col justify-center px-6 py-6 divide-y divide-neutral-300/70"
-        >
-          {items.map((item, idx) => {
-            const active = isItemActive(item);
-            const num = String(idx + 1).padStart(2, "0");
-            const classes = `group py-4 flex items-center justify-between transition-all duration-500 ${
-              mobileOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`;
-
-            const style = {
-              transitionDelay: mobileOpen ? `${110 + idx * 55}ms` : "0ms",
-            };
-
-            const inner = (
-              <>
-                <div className="flex items-baseline gap-4">
-                  <span
-                    className={`font-mono text-xs font-bold tracking-widest transition-colors ${
-                      active ? "text-[#00b4d8]" : "text-neutral-400"
-                    }`}
-                  >
-                    {num}
-                  </span>
-                  <span
-                    className={`font-display font-black text-3xl sm:text-4xl uppercase tracking-tight transition-colors ${
-                      active
-                        ? "text-[#00b4d8]"
-                        : "text-[#0c2340] group-hover:text-[#00b4d8]"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </div>
-                <ArrowRight
-                  className={`w-5 h-5 transition-transform duration-300 ${
-                    active
-                      ? "text-[#00b4d8] translate-x-0.5"
-                      : "text-neutral-400 group-hover:text-[#00b4d8] group-hover:translate-x-1.5"
-                  }`}
-                />
-              </>
-            );
-
-            if (item.href.startsWith("#")) {
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  style={style}
-                  onClick={() => {
-                    setActiveAnchor(item.href);
-                    setMobileOpen(false);
-                  }}
-                  className={classes}
-                >
-                  {inner}
-                </a>
-              );
-            }
-
+          if (item.href.startsWith("#")) {
             return (
-              <Link
+              <a
                 key={item.label}
                 href={item.href}
-                style={style}
-                onClick={() => setMobileOpen(false)}
-                className={classes}
+                aria-label={item.label}
+                onClick={() => setActiveAnchor(item.href)}
+                className={pillClasses}
               >
-                {inner}
-              </Link>
+                {content}
+              </a>
             );
-          })}
-        </nav>
+          }
 
-        {/* Bottom Clean White Torn Paper Edge */}
-        <div className="relative z-10 shrink-0 pointer-events-none">
-          <div className="w-full bg-[#f1f6fa] leading-none -mb-[1px]">
-            <TornPaperEdge fillColor="#ffffff" flipX heightClass="h-8" />
-          </div>
-          <div className="bg-white h-6" />
-        </div>
-      </div>
+          return (
+            <Link
+              key={item.label}
+              href={item.href}
+              aria-label={item.label}
+              className={pillClasses}
+            >
+              {content}
+            </Link>
+          );
+        })}
+      </nav>
     </>
   );
 }

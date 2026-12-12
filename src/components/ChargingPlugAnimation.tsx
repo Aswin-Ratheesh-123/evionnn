@@ -80,12 +80,12 @@ export default function ChargingPlugAnimation() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span className="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase font-mono">
+          <span className="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase font-sans">
             {isPlugged ? "CCS2 DOCKED • CHARGING" : "DISCONNECTED"}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 text-[9.5px] sm:text-[10.5px] font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-500/30 px-2.5 py-0.5 rounded-full shadow-inner">
+        <div className="flex items-center gap-1.5 text-[9.5px] sm:text-[10.5px] font-sans text-cyan-300 bg-cyan-950/70 border border-cyan-500/30 px-2.5 py-0.5 rounded-full shadow-inner">
           <Zap className="w-3 h-3 text-cyan-400 animate-pulse" />
           <span className="font-bold">{kw} kW</span>
         </div>
@@ -306,7 +306,7 @@ export default function ChargingPlugAnimation() {
       {/* ===================================================================== */}
       {/* 3. BOTTOM TELEMETRY HUD BAR */}
       {/* ===================================================================== */}
-      <div className="relative z-20 flex items-center justify-between pt-2 border-t border-white/10 px-1 text-[8px] sm:text-[9px] font-mono">
+      <div className="relative z-20 flex items-center justify-between pt-2 border-t border-white/10 px-1 text-[8px] sm:text-[9px] font-sans">
         <div className="flex items-center gap-1.5 text-neutral-300">
           <ShieldCheck className="w-3 h-3 text-[#00b4d8]" />
           <span>ISO 15118 PROTOCOL</span>
