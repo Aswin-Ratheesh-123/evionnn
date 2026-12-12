@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -19,6 +19,13 @@ export interface FloatingNavItem {
   href: string;
   active?: boolean;
 }
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// Persist previous dock position across Next.js App Router route transitions
+let prevMobileDockKey: string | null = null;
+let prevMobileDockIndex: number | null = null;
 
 interface FloatingHeaderProps {
   items: FloatingNavItem[];
@@ -74,6 +81,57 @@ export default function FloatingHeader({
     }
     return Boolean(item.active);
   };
+
+  const dockKey = items.map((i) => i.href).join("|");
+  const rawActiveIndex = items.findIndex((item) => isItemActive(item));
+  const activeIndex = rawActiveIndex >= 0 ? rawActiveIndex : 0;
+
+  const [displayIndex, setDisplayIndex] = useState(activeIndex);
+  const [animateSlider, setAnimateSlider] = useState(false);
+  const hasMountedRef = useRef(false);
+
+  useIsomorphicLayoutEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      const shouldSlideFromPrev =
+        prevMobileDockKey === dockKey &&
+        prevMobileDockIndex !== null &&
+        prevMobileDockIndex !== activeIndex;
+
+      if (shouldSlideFromPrev && prevMobileDockIndex !== null) {
+        setAnimateSlider(false);
+        setDisplayIndex(prevMobileDockIndex);
+        raf1 = requestAnimationFrame(() => {
+          raf2 = requestAnimationFrame(() => {
+            setAnimateSlider(true);
+            setDisplayIndex(activeIndex);
+          });
+        });
+      } else {
+        setAnimateSlider(false);
+        setDisplayIndex(activeIndex);
+        raf1 = requestAnimationFrame(() => {
+          setAnimateSlider(true);
+        });
+      }
+
+      prevMobileDockKey = dockKey;
+      prevMobileDockIndex = activeIndex;
+    } else {
+      setAnimateSlider(true);
+      setDisplayIndex(activeIndex);
+      prevMobileDockKey = dockKey;
+      prevMobileDockIndex = activeIndex;
+    }
+
+    return () => {
+      if (raf1) cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [activeIndex, dockKey]);
 
   const renderMobileIcon = (item: FloatingNavItem, active: boolean) => {
     const stroke = active ? 2.2 : 1.9;
@@ -211,12 +269,12 @@ export default function FloatingHeader({
         </div>
       </header>
 
-      {/* Mobile Floating Bottom Pill Navbar (Frosted Glassmorphism) */}
+      {/* Mobile Floating Bottom Pill Navbar (Frosted Glassmorphism with Sliding Pill) */}
       <nav
         aria-label="Mobile Bottom Navigation"
         className={`md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.25rem)] ${
           items.length <= 4 ? "max-w-[296px]" : "max-w-[348px]"
-        } rounded-full bg-neutral-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 px-1 py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.08)] flex items-center justify-between overflow-hidden`}
+        } rounded-full bg-neutral-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 px-1 py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.08)] overflow-hidden`}
       >
         {/* Subtle Specular Glass Sheen */}
         <div
@@ -224,54 +282,71 @@ export default function FloatingHeader({
           className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/15 via-white/[0.03] to-black/15"
         />
 
-        {items.map((item) => {
-          const active = isItemActive(item);
-          const shortLabel = getMobileShortLabel(item);
-          const pillClasses = `relative z-10 h-[44px] flex-1 min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all duration-200 ${
-            active
-              ? "bg-white/25 border border-white/30 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_8px_rgba(0,0,0,0.16)]"
-              : "border border-transparent text-white/90 hover:text-white hover:bg-white/12"
-          }`;
-          const content = (
-            <>
-              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
-                {renderMobileIcon(item, active)}
-              </span>
-              <span
-                className={`text-[9.5px] leading-none tracking-tight whitespace-nowrap drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] ${
-                  active ? "font-bold text-white" : "font-medium text-white/90"
-                }`}
-              >
-                {shortLabel}
-              </span>
-            </>
-          );
+        <div
+          className="relative grid w-full items-center"
+          style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+        >
+          {/* Smooth Sliding Frosted Active Capsule */}
+          <div
+            aria-hidden="true"
+            style={{
+              width: `${100 / Math.max(items.length, 1)}%`,
+              transform: `translateX(${displayIndex * 100}%)`,
+            }}
+            className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-white/25 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_8px_rgba(0,0,0,0.16)] ${
+              animateSlider
+                ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                : ""
+            }`}
+          />
 
-          if (item.href.startsWith("#")) {
+          {items.map((item, idx) => {
+            const active = idx === displayIndex;
+            const shortLabel = getMobileShortLabel(item);
+            const pillClasses = `relative z-10 h-[44px] w-full min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all duration-300 ease-out active:scale-95 ${
+              active ? "text-white scale-[1.04]" : "text-white/80 hover:text-white scale-100"
+            }`;
+            const content = (
+              <>
+                <span className="transition-transform duration-300 ease-out drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
+                  {renderMobileIcon(item, active)}
+                </span>
+                <span
+                  className={`text-[9.5px] leading-none tracking-tight whitespace-nowrap transition-all duration-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] ${
+                    active ? "font-bold text-white" : "font-medium text-white/85"
+                  }`}
+                >
+                  {shortLabel}
+                </span>
+              </>
+            );
+
+            if (item.href.startsWith("#")) {
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  onClick={() => setActiveAnchor(item.href)}
+                  className={pillClasses}
+                >
+                  {content}
+                </a>
+              );
+            }
+
             return (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 aria-label={item.label}
-                onClick={() => setActiveAnchor(item.href)}
                 className={pillClasses}
               >
                 {content}
-              </a>
+              </Link>
             );
-          }
-
-          return (
-            <Link
-              key={item.label}
-              href={item.href}
-              aria-label={item.label}
-              className={pillClasses}
-            >
-              {content}
-            </Link>
-          );
-        })}
+          })}
+        </div>
       </nav>
     </>
   );
