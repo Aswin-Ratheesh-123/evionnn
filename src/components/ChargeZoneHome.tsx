@@ -1011,9 +1011,9 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
         {/* Full-Width Torn-Open Paper Window Revealing Live Google Maps Underneath */}
         <div className="w-full relative">
-          {/* Upper Sky-Blue Torn Paper Overhang (Clean edge on mobile to avoid WebGL/iframe compositing issues) */}
-          <div className="w-full leading-none md:-mb-9 pointer-events-none relative z-20">
-            <TornPaperEdge fillColor="#7ec8e3" flipY={true} heightClass="h-8 sm:h-10 md:h-14" />
+          {/* Upper Sky-Blue Torn Paper Overhang Casting Shadow onto Google Map */}
+          <div className="w-full leading-none -mb-6 sm:-mb-9 pointer-events-none relative z-20">
+            <TornPaperEdge fillColor="#7ec8e3" flipY={true} heightClass="h-10 sm:h-14" />
           </div>
 
           {/* Interactive Live Google Map (Modern Responsive Vector Embed) */}
@@ -1037,8 +1037,8 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       </section>
 
       {/* Authentic Torn Paper Cutting Edge Directly Transitioning Google Map into The State's Network */}
-      <div className="w-full leading-none md:-mt-10 -mb-[1px] pointer-events-none relative z-30">
-        <TornPaperEdge fillColor="#ffffff" flipX={true} heightClass="h-8 sm:h-10 md:h-14" />
+      <div className="w-full leading-none -mt-7 sm:-mt-10 -mb-[1px] pointer-events-none relative z-30">
+        <TornPaperEdge fillColor="#ffffff" flipX={true} heightClass="h-10 sm:h-14" />
       </div>
 
       {/* ========================================================================= */}
