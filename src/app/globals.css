@@ -202,6 +202,37 @@ html {
   animation: energyShimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Auto Charge Subtle Ambient Breath & Light Sheen */
+@keyframes autoChargeSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-autocharge-sheen {
+  animation: autoChargeSheen 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes autoChargeBreath {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+.animate-autocharge-breath {
+  animation: autoChargeBreath 4s ease-in-out infinite;
+}
+
 /* Authentic Tactile Paper Grain Utility */
 .paper-grain {
   background-image: url('/images/paper-texture.png');

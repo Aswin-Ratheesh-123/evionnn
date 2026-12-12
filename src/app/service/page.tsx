@@ -4,7 +4,6 @@ import React, { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowLeft,
   ArrowRight,
   Zap,
   Wrench,
@@ -19,15 +18,12 @@ import {
 } from "lucide-react";
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperEdge from "@/components/TornPaperEdge";
+import FloatingHeader from "@/components/FloatingHeader";
 
 /* -------------------------------------------------------------------------- */
 /* Authentic Normal Torn-Paper Contours & Freeform Paper Cutouts              */
 /* (Distinct Editorial Accordion/Blueprint Layout — Zero Box-Model Design)    */
 /* -------------------------------------------------------------------------- */
-
-/* Organic Hand-Torn Pebble / Paper-Cut Seal (Non-Box Badge) */
-const SCALLOP_CLIP =
-  "polygon(48% 2%, 66% 4%, 82% 14%, 93% 29%, 98% 48%, 94% 68%, 84% 84%, 68% 95%, 50% 98%, 31% 94%, 15% 84%, 5% 68%, 2% 49%, 6% 30%, 17% 14%, 32% 5%)";
 
 /* Hand-Cut Rough Torn Disc for Step Numbers (Non-Box) */
 const TORN_DISC_CLIP =
@@ -47,55 +43,55 @@ const SERVICES = [
     title: "Public DC fast charging",
     text: "Up to 120 kW charging for cars, taxis and fleets at highway, city and destination sites.",
     icon: Zap,
-    medallionBg: "#00b4d8",
-    medallionInk: "#ffffff",
+    medallionBg: "#ffcb05",
+    solidIcon: true,
   },
   {
     num: "02",
     title: "Turnkey station set-up",
     text: "Site study, design, approvals, installation and commissioning through our charging network partner.",
     icon: Wrench,
-    medallionBg: "#06283d",
-    medallionInk: "#7ee3ce",
+    medallionBg: "#9bc935",
+    solidIcon: false,
   },
   {
     num: "03",
     title: "24x7 network operations",
     text: "Our central control room watches every charger, every session and every fault, around the clock.",
     icon: Activity,
-    medallionBg: "#7ee3ce",
-    medallionInk: "#06283d",
+    medallionBg: "#ff2e2e",
+    solidIcon: false,
   },
   {
     num: "04",
     title: "Franchise and investment models",
     text: "Own a station, co-invest with EVION, or invest in an EVION-owned station.",
     icon: Handshake,
-    medallionBg: "#0086a8",
-    medallionInk: "#ffffff",
+    medallionBg: "#00b4d8",
+    solidIcon: false,
   },
   {
     num: "05",
     title: "Fleet and corporate charging",
     text: "Charging plans and bulk arrangements for taxi, delivery, logistics and corporate fleets.",
     icon: Truck,
-    medallionBg: "#06283d",
-    medallionInk: "#ffffff",
+    medallionBg: "#7ee3ce",
+    solidIcon: false,
   },
   {
     num: "06",
     title: "EVION app",
     text: "Find a station, check availability, start charging and pay in one app.",
     icon: Smartphone,
-    medallionBg: "#00b4d8",
-    medallionInk: "#ffffff",
+    medallionBg: "#ff8a1e",
+    solidIcon: false,
   },
 ];
 
 const STATION_FORMATS = [
   {
     cls: "A",
-    name: "Mobility Hub",
+    name: "Evion Hub",
     where: "Large sites on highways and city edges",
     offers: "Charging plus food court, shops, ATM and parking",
     pennantColor: "#00b4d8",
@@ -103,7 +99,7 @@ const STATION_FORMATS = [
   },
   {
     cls: "B",
-    name: "Public Charging Station",
+    name: "Evion Express",
     where: "Roadside, city and highway-edge sites",
     offers: "Fast charging, petrol-pump style, open to all",
     pennantColor: "#06283d",
@@ -123,6 +119,14 @@ const STATION_FORMATS = [
     where: "Taxi, delivery and bus depots",
     offers: "High-power and overnight charging for fleets",
     pennantColor: "#0086a8",
+    pennantText: "#ffffff",
+  },
+  {
+    cls: "E",
+    name: "Evion Spark",
+    where: "Cafes, colleges, markets and high-footfall spots",
+    offers: "Dedicated two-wheeler charging on specific spots",
+    pennantColor: "#0c2340",
     pennantText: "#ffffff",
   },
 ] as const;
@@ -170,7 +174,7 @@ const CHARGING_STEPS = [
 ];
 
 export default function ServicePage() {
-  const [activeFormat, setActiveFormat] = useState<"A" | "B" | "C" | "D">("A");
+  const [activeFormat, setActiveFormat] = useState<"A" | "B" | "C" | "D" | "E">("A");
   const archClipId = useId().replace(/[^a-zA-Z0-9]/g, "_");
 
   useEffect(() => {
@@ -203,63 +207,24 @@ export default function ServicePage() {
   return (
     <div className="min-h-screen bg-white text-neutral-700 selection:bg-[#00b4d8] selection:text-white font-sans antialiased overflow-x-hidden">
       {/* =================================================================== */}
-      {/* 1. STICKY NAVBAR                                                    */}
+      {/* 1. FLOATING FROSTED GLASS PILL NAVBAR                               */}
       {/* =================================================================== */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-neutral-600 hover:text-[#00b4d8] transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 text-neutral-400 group-hover:text-[#00b4d8] group-hover:-translate-x-1 transition-all" />
-              <span>Home</span>
-            </Link>
-            <span className="hidden sm:inline-block h-4 w-px bg-neutral-200" />
-            <Link href="/" className="hidden sm:flex items-center">
-              <Image
-                src="/images/evion-logo.png"
-                alt="EVION"
-                width={130}
-                height={24}
-                className="h-5 sm:h-6 w-auto object-contain"
-                style={{ width: "auto" }}
-                priority
-              />
-            </Link>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-7 text-xs sm:text-sm font-bold text-neutral-600 uppercase tracking-wider">
-            <span className="text-[#00b4d8] border-b-2 border-[#00b4d8] pb-0.5">
-              Service
-            </span>
-            <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
-              About Us
-            </Link>
-            <Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">
-              Franchise
-            </Link>
-            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          <Link href="/franchise#apply">
-            <PaperCutBox
-              as="span"
-              fillColor="#00b4d8"
-              className="px-5 py-2.5 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-105"
-            >
-              PARTNER WITH US
-            </PaperCutBox>
-          </Link>
-        </div>
-      </header>
+      <FloatingHeader
+        items={[
+          { label: "Home", href: "/" },
+          { label: "What We Do", href: "/service", active: true },
+          { label: "About Us", href: "/about" },
+          { label: "Franchise", href: "/franchise" },
+          { label: "Contact", href: "/contact" },
+        ]}
+        ctaLabel="PARTNER WITH US"
+        ctaHref="/franchise#apply"
+      />
 
       {/* =================================================================== */}
       {/* 2. HERO: CONCENTRIC KIRIGAMI PAPER FAN ARCHES ("What we do")        */}
       {/* =================================================================== */}
-      <section className="relative bg-[#06283d] text-white pt-10 sm:pt-16 pb-0 overflow-hidden">
+      <section className="relative bg-[#06283d] text-white pt-28 sm:pt-32 pb-0 overflow-hidden">
         {/* Radial Layered Kirigami Paper Fan Petals in Background */}
         <svg
           viewBox="0 0 1440 600"
@@ -319,7 +284,7 @@ export default function ServicePage() {
                   href="#station-formats"
                   className="pt-3 text-xs font-mono font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
                 >
-                  ↓ 4 Site Classes
+                  ↓ 5 Station Formats
                 </a>
                 <a
                   href="#standard-station"
@@ -421,39 +386,44 @@ export default function ServicePage() {
             </p>
           </div>
 
-          {/* 6 Open Unboxed Editorial Streams with Hand-Cut Kirigami Scallop Seals */}
+          {/* 6 Open Unboxed Editorial Streams with Double-Circle Sticker Icon Badges */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 lg:gap-x-20 gap-y-12 sm:gap-y-16 pt-12 sm:pt-16">
             {SERVICES.map((svc, idx) => {
               const Icon = svc.icon;
               return (
                 <div
                   key={svc.num}
-                  className={`flex items-start gap-6 sm:gap-8 fade-up ${
-                    idx % 2 === 1 ? "md:translate-y-6" : ""
-                  }`}
+                  className={`group flex items-start gap-6 sm:gap-8 fade-up ${idx % 2 === 1 ? "md:translate-y-6" : ""
+                    }`}
                 >
-                  {/* Hand-Cut 12-Lobe Scalloped Kirigami Seal (NO Square Box!) */}
-                  <div className="relative shrink-0 pt-1">
+                  {/* Layered Double-Circle Outlined Sticker Badge */}
+                  <div className="relative shrink-0 w-[74px] h-[72px] sm:w-[84px] sm:h-[82px] mt-0.5">
                     <div
-                      className="w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center filter drop-shadow-[0_12px_18px_rgba(6,40,61,0.18)]"
-                      style={{
-                        backgroundColor: svc.medallionBg,
-                        color: svc.medallionInk,
-                        clipPath: SCALLOP_CLIP,
-                      }}
+                      className="absolute bottom-0 right-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-neutral-950"
+                      style={{ backgroundColor: svc.medallionBg }}
+                    />
+                    <div
+                      className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-neutral-950 flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                      style={{ backgroundColor: svc.medallionBg }}
                     >
-                      <Icon className="w-6 h-6 sm:w-7 sm:h-7 mb-0.5" />
-                      <span className="font-mono font-black text-[10px] tracking-widest opacity-90">
-                        {svc.num}
-                      </span>
+                      <Icon
+                        className="w-7 h-7 sm:w-8 sm:h-8 text-neutral-950"
+                        strokeWidth={2.4}
+                        fill={svc.solidIcon ? "currentColor" : "none"}
+                      />
                     </div>
                   </div>
 
                   {/* Open Flowing Copy Directly on Folded Paper Sheet */}
                   <div className="flex-1 space-y-2 border-b border-dashed border-neutral-300/85 pb-8">
-                    <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-800 leading-tight">
-                      {svc.title}
-                    </h3>
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-800 leading-tight">
+                        {svc.title}
+                      </h3>
+                      <span className="font-display font-black text-2xl sm:text-3xl text-neutral-300 select-none shrink-0 leading-none">
+                        {svc.num}
+                      </span>
+                    </div>
                     <p className="text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed">
                       {svc.text}
                     </p>
@@ -497,7 +467,7 @@ export default function ServicePage() {
                 STATION FORMATS
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
-                Four Site Classes
+                Five Station Formats
               </h2>
             </div>
 
@@ -510,23 +480,22 @@ export default function ServicePage() {
                     key={fmt.cls}
                     type="button"
                     onClick={() => setActiveFormat(fmt.cls)}
-                    className={`px-5 py-2 font-display font-black text-sm uppercase tracking-wider transition-all cursor-pointer ${
-                      active ? "scale-105 shadow-lg" : "opacity-65 hover:opacity-100"
-                    }`}
+                    className={`pl-5 pr-6 py-2 font-display font-black text-sm uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${active ? "scale-105 shadow-lg" : "opacity-65 hover:opacity-100"
+                      }`}
                     style={{
                       backgroundColor: active ? fmt.pennantColor : "#ffffff",
                       color: active ? fmt.pennantText : "#06283d",
                       clipPath: "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 6% 50%)",
                     }}
                   >
-                    Class {fmt.cls}
+                    {fmt.name}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Open 4-Lane Unboxed Editorial Rows (Divided ONLY by Hairline Ink Rules) */}
+          {/* Open Unboxed Editorial Rows (Divided ONLY by Hairline Ink Rules) */}
           <div className="divide-y divide-neutral-300/80 border-y-2 border-neutral-300/80">
             {STATION_FORMATS.map((fmt) => {
               const isSelected = activeFormat === fmt.cls;
@@ -535,36 +504,25 @@ export default function ServicePage() {
                   key={fmt.cls}
                   onMouseEnter={() => setActiveFormat(fmt.cls)}
                   onClick={() => setActiveFormat(fmt.cls)}
-                  className={`py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center transition-all duration-300 cursor-pointer ${
-                    isSelected ? "pl-3 sm:pl-5" : "opacity-85 hover:opacity-100"
-                  }`}
+                  className={`py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center transition-all duration-300 cursor-pointer ${isSelected ? "pl-3 sm:pl-5" : "opacity-85 hover:opacity-100"
+                    }`}
                 >
-                  {/* Hand-Cut Paper Pennant Class Flag */}
-                  <div className="lg:col-span-2 flex items-center gap-4">
-                    <span
-                      className="inline-flex items-center justify-center px-5 py-2 font-display font-black text-xl sm:text-2xl uppercase tracking-tight shadow-md transition-transform"
+                  {/* Format Name in Hand-Cut Paper Arrow Pennant */}
+                  <div className="lg:col-span-4 flex items-center">
+                    <h3
+                      className="inline-flex items-center justify-center pl-5 pr-9 py-2.5 font-display font-black text-xl sm:text-2xl uppercase tracking-tight shadow-md transition-transform whitespace-nowrap"
                       style={{
                         backgroundColor: fmt.pennantColor,
                         color: fmt.pennantText,
-                        clipPath: "polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%)",
+                        clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)",
                       }}
                     >
-                      Class {fmt.cls}
-                    </span>
-                  </div>
-
-                  {/* Format Name */}
-                  <div className="lg:col-span-3">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-400 block">
-                      Format Name
-                    </span>
-                    <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-800">
                       {fmt.name}
                     </h3>
                   </div>
 
                   {/* Where */}
-                  <div className="lg:col-span-3">
+                  <div className="lg:col-span-4">
                     <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0086a8] block">
                       Where
                     </span>
@@ -716,15 +674,14 @@ export default function ServicePage() {
               return (
                 <div
                   key={s.step}
-                  className={`flex flex-col items-start fade-up ${
-                    idx === 1
-                      ? "lg:mt-8"
-                      : idx === 2
+                  className={`flex flex-col items-start fade-up ${idx === 1
+                    ? "lg:mt-8"
+                    : idx === 2
                       ? "lg:mt-16"
                       : idx === 3
-                      ? "lg:mt-24"
-                      : ""
-                  }`}
+                        ? "lg:mt-24"
+                        : ""
+                    }`}
                 >
                   {/* Rough Torn Circular Disc (Zero Rectangular Card) */}
                   <div className="flex items-center gap-4 mb-5">

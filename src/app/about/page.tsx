@@ -4,7 +4,6 @@ import React, { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowLeft,
   ArrowRight,
   MapPin,
   Zap,
@@ -17,42 +16,74 @@ import {
   ExternalLink,
 } from "lucide-react";
 import PaperCutBox from "@/components/PaperCutBox";
-import TornPaperEdge from "@/components/TornPaperEdge";
+import FloatingHeader from "@/components/FloatingHeader";
 
 /* -------------------------------------------------------------------------- */
-/* Unique Full-Bleed Organic & Diagonal Torn-Paper Horizon Geometries         */
-/* (Zero Box-Model Design — Pure Layered Construction Paper Strata)           */
+/* High-Detail Multi-Layer Torn-Paper Horizon Contours & Cutout Silhouettes   */
+/* (Zero Box-Model Design — Stacked Cardstock Strata with Pulp Deckle Fringe) */
 /* -------------------------------------------------------------------------- */
+
+function seededNoise(i: number, seed: number): number {
+  const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function buildDetailedTornWave(
+  sweepFn: (t: number) => number,
+  seed: number,
+  steps = 220
+): string {
+  const pts: string[] = ["M0,110"];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const x = +(t * 1024).toFixed(1);
+    const micro =
+      (seededNoise(i, seed) - 0.5) * 7.5 +
+      (seededNoise(i * 2, seed + 19) - 0.5) * 4.5 +
+      Math.sin(t * Math.PI * 11 + seed) * 2.5;
+    const y = Math.max(8, Math.min(92, sweepFn(t) + micro));
+    pts.push(`L${x},${y.toFixed(1)}`);
+  }
+  pts.push("L1024,110 Z");
+  return pts.join(" ");
+}
 
 const WAVE_CONTOURS = [
-  // Asymmetric sweeping left-crest torn wave
-  "M0,96 L0,44 L18,40 L36,43 L58,36 L82,38 L108,31 L135,34 L162,28 L194,25 L226,27 L258,21 L292,23 L325,18 L360,21 L396,17 L432,21 L468,26 L504,24 L540,31 L578,34 L615,41 L654,44 L692,49 L730,54 L768,52 L805,57 L844,54 L882,58 L920,53 L958,49 L992,45 L1024,42 L1024,96 Z",
-  // Sweeping right-crest jagged valley tear
-  "M0,96 L0,52 L28,55 L58,50 L90,56 L124,52 L158,57 L194,53 L230,58 L268,54 L305,49 L342,52 L380,45 L418,41 L456,37 L494,31 L532,33 L570,26 L608,28 L646,22 L684,24 L722,19 L760,22 L798,18 L836,21 L874,26 L912,24 L950,29 L988,27 L1024,33 L1024,96 Z",
-  // Double-ridge topographic paper tear
-  "M0,96 L0,36 L30,32 L64,35 L98,28 L134,24 L170,27 L206,20 L242,23 L278,28 L314,33 L350,39 L386,44 L422,42 L458,47 L494,43 L530,38 L566,33 L602,27 L638,29 L674,23 L710,25 L746,21 L782,24 L818,29 L854,34 L890,39 L926,43 L962,40 L996,46 L1024,43 L1024,96 Z",
-  // Steep diagonal craft-knife paper tear
-  "M0,96 L0,18 L40,21 L82,25 L124,23 L166,29 L208,32 L250,37 L292,35 L334,41 L376,45 L418,49 L460,47 L502,52 L544,56 L586,54 L628,59 L670,63 L712,61 L754,66 L796,64 L838,68 L880,65 L922,69 L964,66 L1000,70 L1024,67 L1024,96 Z",
-  // Reverse steep diagonal craft-knife paper tear
-  "M0,96 L0,66 L38,69 L76,63 L114,67 L152,61 L190,64 L228,57 L266,59 L304,52 L342,54 L380,47 L418,49 L456,42 L494,44 L532,37 L570,39 L608,32 L646,34 L684,28 L722,31 L760,24 L798,27 L836,21 L874,23 L912,18 L950,21 L988,17 L1024,20 L1024,96 Z",
+  // 0: Sweeping left-crest hand-torn horizon
+  buildDetailedTornWave((t) => 42 - Math.sin(t * Math.PI * 1.35) * 16 + t * 14, 3),
+  // 1: Asymmetric right-crest valley tear
+  buildDetailedTornWave((t) => 56 - Math.pow(t, 1.4) * 26 + Math.sin(t * 9) * 5, 11),
+  // 2: Double-ridge topographic torn sheet
+  buildDetailedTornWave((t) => 40 + Math.sin(t * Math.PI * 2.2) * 13 + Math.cos(t * 13) * 3, 27),
+  // 3: Steep left-to-right diagonal torn craft sheet
+  buildDetailedTornWave((t) => 22 + t * 48 + Math.sin(t * 7) * 4, 41),
+  // 4: Reverse steep right-to-left diagonal torn craft sheet
+  buildDetailedTornWave((t) => 70 - t * 48 + Math.cos(t * 8) * 4, 59),
+  // 5: Backing layer offset wave (distinct tear profile for dual-sheet stacks)
+  buildDetailedTornWave((t) => 36 + Math.cos(t * Math.PI * 1.8) * 14 + t * 8, 73),
 ];
 
 function OrganicPaperHorizon({
   fillColor,
   bgColor = "transparent",
+  backingColor,
   variant = 0,
-  heightClass = "h-14 sm:h-20 lg:h-24",
+  heightClass = "h-16 sm:h-24 lg:h-28",
   className = "",
 }: {
   fillColor: string;
   bgColor?: string;
+  backingColor?: string;
   variant?: number;
   heightClass?: string;
   className?: string;
 }) {
   const rawId = useId();
-  const filterId = `horizon-shadow-${rawId.replace(/[^a-zA-Z0-9]/g, "_")}`;
-  const path = WAVE_CONTOURS[variant % WAVE_CONTOURS.length];
+  const safeId = rawId.replace(/[^a-zA-Z0-9]/g, "_");
+  const shadowFrontId = `horizon-front-${safeId}`;
+  const shadowBackId = `horizon-back-${safeId}`;
+  const frontPath = WAVE_CONTOURS[variant % WAVE_CONTOURS.length];
+  const backPath = WAVE_CONTOURS[(variant + 5) % WAVE_CONTOURS.length];
 
   return (
     <div
@@ -61,37 +92,75 @@ function OrganicPaperHorizon({
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 1024 96"
+        viewBox="0 0 1024 110"
         fill="none"
         preserveAspectRatio="none"
         className={`w-full ${heightClass} block`}
       >
         <defs>
-          <filter id={filterId} x="-4%" y="-40%" width="108%" height="180%">
+          <filter id={shadowBackId} x="-4%" y="-45%" width="108%" height="190%">
             <feDropShadow
               dx="0"
               dy="-4"
+              stdDeviation="4"
+              floodColor="#06283d"
+              floodOpacity="0.22"
+            />
+          </filter>
+          <filter id={shadowFrontId} x="-4%" y="-45%" width="108%" height="190%">
+            <feDropShadow
+              dx="0"
+              dy="-5"
               stdDeviation="4.5"
               floodColor="#06283d"
-              floodOpacity="0.16"
+              floodOpacity="0.28"
             />
           </filter>
         </defs>
-        {/* Ambient Shadow Cast onto Sheet Behind */}
-        <path d={path} fill={fillColor} filter={`url(#${filterId})`} />
-        {/* Torn Paper Pulp Deckle Rim */}
+
+        {/* Optional Secondary Torn Cardstock Sheet Peeking Behind Primary Tear */}
+        {backingColor && (
+          <g transform="translate(0, -13)">
+            <path
+              d={backPath}
+              fill={backingColor}
+              filter={`url(#${shadowBackId})`}
+            />
+            <path
+              d={backPath}
+              fill="rgba(255, 255, 255, 0.82)"
+              transform="translate(0, -1.8)"
+            />
+            <path d={backPath} fill={backingColor} />
+          </g>
+        )}
+
+        {/* Ambient Cast Shadow Onto Sheet Behind */}
         <path
-          d={path}
-          fill="rgba(255, 255, 255, 0.92)"
-          transform="translate(0, -1.8)"
+          d={frontPath}
+          fill={fillColor}
+          filter={`url(#${shadowFrontId})`}
+        />
+
+        {/* Exposed Fibrous Inner Paper Pulp Edge (Visible Over Dark & Light Sheets) */}
+        <path
+          d={frontPath}
+          fill="rgba(198, 224, 236, 0.78)"
+          transform="translate(0, -3.2)"
         />
         <path
-          d={path}
-          fill="rgba(255, 255, 255, 0.45)"
+          d={frontPath}
+          fill="rgba(255, 255, 255, 0.96)"
+          transform="translate(0, -2.0)"
+        />
+        <path
+          d={frontPath}
+          fill="rgba(255, 255, 255, 0.65)"
           transform="translate(0, -0.9)"
         />
-        {/* Primary Sheet */}
-        <path d={path} fill={fillColor} />
+
+        {/* Primary Foreground Paper Sheet */}
+        <path d={frontPath} fill={fillColor} />
       </svg>
     </div>
   );
@@ -273,63 +342,24 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-700 selection:bg-[#00b4d8] selection:text-white font-sans antialiased overflow-x-hidden">
       {/* =================================================================== */}
-      {/* 1. STICKY NAVBAR                                                    */}
+      {/* 1. FLOATING FROSTED GLASS PILL NAVBAR                               */}
       {/* =================================================================== */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-neutral-600 hover:text-[#00b4d8] transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 text-neutral-400 group-hover:text-[#00b4d8] group-hover:-translate-x-1 transition-all" />
-              <span>Home</span>
-            </Link>
-            <span className="hidden sm:inline-block h-4 w-px bg-neutral-200" />
-            <Link href="/" className="hidden sm:flex items-center">
-              <Image
-                src="/images/evion-logo.png"
-                alt="EVION"
-                width={130}
-                height={24}
-                className="h-5 sm:h-6 w-auto object-contain"
-                style={{ width: "auto" }}
-                priority
-              />
-            </Link>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-7 text-xs sm:text-sm font-bold text-neutral-600 uppercase tracking-wider">
-            <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
-              Service
-            </Link>
-            <span className="text-[#00b4d8] border-b-2 border-[#00b4d8] pb-0.5">
-              About Us
-            </span>
-            <Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">
-              Franchise
-            </Link>
-            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          <Link href="/franchise#apply">
-            <PaperCutBox
-              as="span"
-              fillColor="#00b4d8"
-              className="px-5 py-2.5 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-105"
-            >
-              PARTNER WITH US
-            </PaperCutBox>
-          </Link>
-        </div>
-      </header>
+      <FloatingHeader
+        items={[
+          { label: "Home", href: "/" },
+          { label: "What We Do", href: "/service" },
+          { label: "About Us", href: "/about", active: true },
+          { label: "Franchise", href: "/franchise" },
+          { label: "Contact", href: "/contact" },
+        ]}
+        ctaLabel="PARTNER WITH US"
+        ctaHref="/franchise#apply"
+      />
 
       {/* =================================================================== */}
       {/* 2. HERO: LAYERED PAPER DIORAMA HORIZON ("Who we are")               */}
       {/* =================================================================== */}
-      <section className="relative bg-[#00b4d8] text-white pt-10 sm:pt-16 pb-0 overflow-hidden">
+      <section className="relative bg-[#00b4d8] text-white pt-28 sm:pt-32 pb-0 overflow-hidden">
         {/* Stacked Background Paper Cut Waves & Kerala Cultural Texture */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
           <div className="absolute inset-0 opacity-25">
@@ -456,13 +486,13 @@ export default function AboutPage() {
         <OrganicPaperHorizon
           fillColor="#7ee3ce"
           variant={2}
-          heightClass="h-10 sm:h-14"
-          className="-mb-6 sm:-mb-9 z-10"
+          heightClass="h-12 sm:h-16"
+          className="-mb-7 sm:-mb-10 z-10"
         />
         <OrganicPaperHorizon
           fillColor="#ffffff"
           variant={0}
-          heightClass="h-12 sm:h-18 lg:h-20"
+          heightClass="h-14 sm:h-20 lg:h-24"
           className="z-20 -mb-[1px]"
         />
       </section>
@@ -576,12 +606,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Torn Horizon into Company Facts Paper Strip */}
+      {/* Torn Horizon into Company Facts Paper Strip (Double-Sheet Tear) */}
       <OrganicPaperHorizon
         fillColor="#f1f6fa"
         bgColor="#ffffff"
+        backingColor="#7ee3ce"
         variant={1}
-        heightClass="h-12 sm:h-16"
+        heightClass="h-16 sm:h-24"
         className="-mb-[1px]"
       />
 
@@ -637,8 +668,9 @@ export default function AboutPage() {
         <OrganicPaperHorizon
           fillColor="#00b4d8"
           bgColor="#f1f6fa"
+          backingColor="#7ee3ce"
           variant={3}
-          heightClass="h-14 sm:h-20"
+          heightClass="h-16 sm:h-24 lg:h-28"
           className="-mb-[1px]"
         />
         <div className="bg-[#00b4d8] text-white py-14 sm:py-20 relative overflow-hidden">
@@ -677,8 +709,9 @@ export default function AboutPage() {
         <OrganicPaperHorizon
           fillColor="#7ee3ce"
           bgColor="#00b4d8"
+          backingColor="#ffffff"
           variant={4}
-          heightClass="h-14 sm:h-20"
+          heightClass="h-16 sm:h-24 lg:h-28"
           className="-mb-[1px]"
         />
         <div className="bg-[#7ee3ce] text-[#06283d] py-14 sm:py-20 relative overflow-hidden">
@@ -708,8 +741,9 @@ export default function AboutPage() {
         <OrganicPaperHorizon
           fillColor="#06283d"
           bgColor="#7ee3ce"
+          backingColor="#00b4d8"
           variant={0}
-          heightClass="h-12 sm:h-16"
+          heightClass="h-16 sm:h-24"
           className="-mb-[1px]"
         />
         <div className="bg-[#06283d] text-white py-14 sm:py-20 relative overflow-hidden">
@@ -733,8 +767,9 @@ export default function AboutPage() {
         <OrganicPaperHorizon
           fillColor="#ffffff"
           bgColor="#06283d"
+          backingColor="#7ee3ce"
           variant={2}
-          heightClass="h-12 sm:h-16"
+          heightClass="h-16 sm:h-24 lg:h-28"
           className="-mb-[1px]"
         />
 
@@ -759,8 +794,9 @@ export default function AboutPage() {
                   <OrganicPaperHorizon
                     fillColor={item.bgColor}
                     bgColor={item.prevBg}
+                    backingColor={idx === 1 ? "#d9f2f9" : idx === 3 ? "#ffffff" : undefined}
                     variant={item.waveVariant}
-                    heightClass="h-12 sm:h-16 lg:h-20"
+                    heightClass="h-14 sm:h-20 lg:h-24"
                     className="-mb-[1px]"
                   />
                 )}
@@ -844,8 +880,9 @@ export default function AboutPage() {
         <OrganicPaperHorizon
           fillColor="#06283d"
           bgColor="#00b4d8"
+          backingColor="#7ee3ce"
           variant={1}
-          heightClass="h-14 sm:h-20"
+          heightClass="h-16 sm:h-24 lg:h-28"
           className="-mb-[1px]"
         />
 
@@ -917,10 +954,15 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Clean White Torn Edge Transition into Footer */}
-        <div className="w-full bg-[#06283d] leading-none -mb-[1px] pointer-events-none relative z-10">
-          <TornPaperEdge fillColor="#ffffff" heightClass="h-10 sm:h-14" />
-        </div>
+        {/* Multi-Layer Torn Paper Edge Transition into Footer */}
+        <OrganicPaperHorizon
+          fillColor="#ffffff"
+          bgColor="#06283d"
+          backingColor="#00b4d8"
+          variant={3}
+          heightClass="h-16 sm:h-24"
+          className="-mb-[1px]"
+        />
       </section>
 
       {/* =================================================================== */}

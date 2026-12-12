@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowLeft,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -16,13 +15,15 @@ import {
   Building2,
   Clock,
   Send,
+  Zap,
 } from "lucide-react";
 import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import RoiCalculator, { RoiModel } from "@/components/RoiCalculator";
+import FloatingHeader from "@/components/FloatingHeader";
 
-type ModelTab = "cards" | "matrix" | "breakdown" | "roles";
+type ModelTab = "cards" | "matrix" | "roles";
 type DocCategory = "All" | "KYC" | "Site & Power" | "Bank Loan" | "Agreement";
 
 const MODELS = [
@@ -88,21 +89,47 @@ const MODELS = [
   },
 ];
 
-const CAPEX_ROWS = [
-  { item: "120 kW station package", withoutTx: "₹17,50,000", withTx: "₹24,00,000" },
-  { item: "Branding and launch", withoutTx: "₹2,00,000", withTx: "₹2,00,000" },
-  { item: "Legal and statutory", withoutTx: "₹50,000", withTx: "₹50,000" },
-  { item: "Others", withoutTx: "₹10,000", withTx: "₹10,000" },
-  { item: "Working capital (6 months)", withoutTx: "₹1,56,000", withTx: "₹1,56,000" },
-];
-
 const PARTNER_STEPS = [
-  { step: "01", title: "Enquire", desc: "Fill in the form; our CRM team calls you within 24 hours." },
-  { step: "02", title: "Choose a model", desc: "We explain FICO, FICO-JV and I-COCO and share a station proposal." },
-  { step: "03", title: "Site check", desc: "Our team scores the site out of 100 on traffic, EV density, power and access." },
-  { step: "04", title: "Agreement", desc: "Sign the EVION partner agreement; arrange your investment or bank loan." },
-  { step: "05", title: "Build", desc: "Design, DISCOM approval, installation and testing by our network partner." },
-  { step: "06", title: "Go live", desc: "Launch, app listing and 24x7 monitoring with monthly statement & settlement." },
+  {
+    step: "01",
+    title: "Enquire",
+    desc: "Fill in the form; our CRM team calls you within 24 hours.",
+    icon: Phone,
+    badgeBg: "#00b4d8",
+    badgeText: "#ffffff",
+    circleBg: "#ffcb05",
+    variant: 1 as const,
+  },
+  {
+    step: "02",
+    title: "Choose a model",
+    desc: "We explain FICO, FICO-JV and I-COCO and share a station proposal.",
+    icon: Building2,
+    badgeBg: "#06283d",
+    badgeText: "#7ee3ce",
+    circleBg: "#9bc935",
+    variant: 2 as const,
+  },
+  {
+    step: "03",
+    title: "Build",
+    desc: "Design, DISCOM approval, installation and testing by our network partner.",
+    icon: Wrench,
+    badgeBg: "#0086a8",
+    badgeText: "#ffffff",
+    circleBg: "#7ee3ce",
+    variant: 3 as const,
+  },
+  {
+    step: "04",
+    title: "Go live",
+    desc: "Launch, app listing and 24x7 monitoring with monthly statement & settlement.",
+    icon: CheckCircle2,
+    badgeBg: "#7ee3ce",
+    badgeText: "#06283d",
+    circleBg: "#00b4d8",
+    variant: 4 as const,
+  },
 ];
 
 const DOCUMENTS: Array<{ doc: string; purpose: string; cat: Exclude<DocCategory, "All"> }> = [
@@ -192,62 +219,20 @@ export default function FranchisePage() {
 
   return (
     <div className="min-h-screen bg-white text-neutral-700 selection:bg-[#00b4d8] selection:text-white font-sans antialiased overflow-x-hidden">
-      {/* 1. Sticky Papercut Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-neutral-600 hover:text-[#00b4d8] transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 text-neutral-400 group-hover:text-[#00b4d8] group-hover:-translate-x-1 transition-all" />
-              <span>Home</span>
-            </Link>
-            <span className="hidden sm:inline-block h-4 w-px bg-neutral-200" />
-            <Image
-              src="/images/evion-logo.png"
-              alt="EVION"
-              width={110}
-              height={20}
-              className="hidden sm:block h-5 w-auto object-contain"
-              style={{ width: "auto" }}
-            />
-          </div>
-
-          <nav className="hidden md:flex items-center gap-6 text-xs font-bold text-neutral-600 uppercase tracking-wider">
-            <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
-              Service
-            </Link>
-            <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
-              About Us
-            </Link>
-            <a href="#models" className="hover:text-[#00b4d8] transition-colors">
-              Models
-            </a>
-            <a href="#calculator" className="hover:text-[#00b4d8] transition-colors">
-              ROI Calculator
-            </a>
-            <a href="#steps" className="hover:text-[#00b4d8] transition-colors">
-              Steps &amp; Docs
-            </a>
-            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          <PaperCutBox
-            as="button"
-            onClick={() => scrollToApply()}
-            fillColor="#00b4d8"
-            className="px-5 py-2 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-105"
-          >
-            ENQUIRE NOW
-          </PaperCutBox>
-        </div>
-      </header>
+      {/* 1. Floating Frosted Glass Pill Header */}
+      <FloatingHeader
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Models", href: "#models", active: true },
+          { label: "ROI Calculator", href: "#calculator" },
+          { label: "Steps & Docs", href: "#steps" },
+        ]}
+        ctaLabel="ENQUIRE NOW"
+        onCtaClick={() => scrollToApply()}
+      />
 
       {/* 2. Papercut Hero Section */}
-      <section className="relative bg-[#00b4d8] text-white pt-10 sm:pt-14 pb-8 sm:pb-12 overflow-hidden">
+      <section className="relative bg-[#00b4d8] text-white pt-28 sm:pt-32 pb-8 sm:pb-12 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 fade-up">
@@ -281,17 +266,19 @@ export default function FranchisePage() {
             {/* Open Unboxed Editorial Stat Strip */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-y border-white/25 py-4 fade-up fade-delay-1">
               {[
-                { val: "₹21.66 L", label: "FICO Starting Capex" },
-                { val: "10% Min.", label: "Year-1 Assured Return" },
+                { val: "₹21.66 L", label: "" },
+                { val: "10% Min.", label: "Assured Return" },
                 { val: "12–16 Wks", label: "Site to Live Hub" },
               ].map((stat) => (
-                <div key={stat.label} className="px-4 py-2 sm:py-1 text-left sm:text-center">
+                <div key={stat.val} className="px-4 py-2 sm:py-1 text-left sm:text-center flex flex-col justify-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-white leading-none">
                     {stat.val}
                   </div>
-                  <div className="text-[11px] font-semibold text-white/85 mt-1.5 leading-tight">
-                    {stat.label}
-                  </div>
+                  {stat.label && (
+                    <div className="text-[11px] font-semibold text-white/85 mt-1.5 leading-tight">
+                      {stat.label}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -325,7 +312,6 @@ export default function FranchisePage() {
                   [
                     { id: "cards", label: "4 Models" },
                     { id: "matrix", label: "Full Matrix" },
-                    { id: "breakdown", label: "Cost Breakdown" },
                     { id: "roles", label: "EVION vs Partner" },
                   ] as const
                 ).map((tab) => (
@@ -334,8 +320,8 @@ export default function FranchisePage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-3.5 sm:px-4 py-2 text-xs font-display font-black uppercase tracking-wider transition-colors cursor-pointer ${activeTab === tab.id
-                        ? "bg-[#00b4d8] text-white"
-                        : "bg-white text-neutral-600 hover:bg-neutral-50"
+                      ? "bg-[#00b4d8] text-white"
+                      : "bg-white text-neutral-600 hover:bg-neutral-50"
                       }`}
                   >
                     {tab.label}
@@ -406,8 +392,7 @@ export default function FranchisePage() {
                           </div>
                         </div>
 
-                        <div className="pt-2 space-y-2">
-                          <p className="text-[11px] text-neutral-500 italic">{m.bestFor}</p>
+                        <div className="pt-2">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -415,8 +400,8 @@ export default function FranchisePage() {
                               scrollToApply(m.id === "COCO" ? "FICO" : m.id);
                             }}
                             className={`w-full py-2 text-xs font-display font-black uppercase tracking-wider transition-colors cursor-pointer ${isSelected
-                                ? "bg-[#00b4d8] text-white"
-                                : "bg-neutral-100 text-neutral-700 hover:bg-[#00b4d8] hover:text-white"
+                              ? "bg-[#00b4d8] text-white"
+                              : "bg-neutral-100 text-neutral-700 hover:bg-[#00b4d8] hover:text-white"
                               }`}
                           >
                             {m.id === "COCO" ? "Enquire Site Lease" : `Choose ${m.id}`}
@@ -475,52 +460,7 @@ export default function FranchisePage() {
               </TornPaperCard>
             )}
 
-            {/* Tab 3: Station Investment Breakdown */}
-            {activeTab === "breakdown" && (
-              <TornPaperCard
-                variant={2}
-                borderPadding="p-2"
-                outerBgClassName="bg-white"
-                innerBgClassName="bg-white"
-                shadowClassName="drop-shadow-[0_10px_22px_rgba(0,0,0,0.08)]"
-              >
-                <div className="overflow-x-auto p-4 sm:p-6">
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display font-black text-lg uppercase text-neutral-800">
-                      120 kW Station Investment Breakdown (Per Station)
-                    </h3>
-                    <span className="text-[11px] font-mono text-neutral-500">
-                      FICO-JV investor contributes 70% of total
-                    </span>
-                  </div>
-                  <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[460px]">
-                    <thead>
-                      <tr className="bg-[#f1f6fa] text-neutral-700 font-display uppercase border-b-2 border-[#00b4d8]">
-                        <th className="p-3">Item</th>
-                        <th className="p-3">Without transformer (₹)</th>
-                        <th className="p-3">With transformer (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-neutral-200">
-                      {CAPEX_ROWS.map((r) => (
-                        <tr key={r.item}>
-                          <td className="p-3 font-medium text-neutral-700">{r.item}</td>
-                          <td className="p-3 font-mono text-neutral-700">{r.withoutTx}</td>
-                          <td className="p-3 font-mono text-neutral-700">{r.withTx}</td>
-                        </tr>
-                      ))}
-                      <tr className="bg-[#f1f6fa] font-black text-neutral-900">
-                        <td className="p-3">Total</td>
-                        <td className="p-3 font-mono text-[#0077b6]">₹21,66,000</td>
-                        <td className="p-3 font-mono text-[#0077b6]">₹28,16,000</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </TornPaperCard>
-            )}
-
-            {/* Tab 4: What EVION Does vs What Partner Provides */}
+            {/* Tab 3: What EVION Does vs What Partner Provides */}
             {activeTab === "roles" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <TornPaperCard
@@ -583,40 +523,32 @@ export default function FranchisePage() {
                 </TornPaperCard>
               </div>
             )}
-
-            {/* Footnote + Open Editorial Assured Return Callout */}
-            <div className="space-y-4 pt-2">
-              <p className="text-[11px] text-neutral-500 italic">
-                *Standard 120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.
-              </p>
-
-              <div className="border-l-4 border-[#00b4d8] pl-4 sm:pl-6 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-start gap-3 max-w-4xl">
-                  <ShieldCheck className="w-5 h-5 text-[#00b4d8] shrink-0 mt-0.5" />
-                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                    <strong className="font-display font-black uppercase tracking-wide text-neutral-800 mr-1.5">
-                      Assured Return Guarantee:
-                    </strong>
-                    EVION assures every FICO, FICO-JV and I-COCO investor a minimum return of{" "}
-                    <strong className="text-[#0077b6]">10% of the investment for the first 12 months</strong>, or the actual return, whichever is higher (excluding taxes and statutory charges).
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab(activeTab === "breakdown" ? "cards" : "breakdown")}
-                  className="inline-flex items-center gap-1.5 font-display font-black text-xs sm:text-sm uppercase tracking-wider text-[#0077b6] hover:text-neutral-800 border-b-2 border-[#00b4d8] pb-0.5 shrink-0 cursor-pointer transition-colors self-start sm:self-center"
-                >
-                  <span>{activeTab === "breakdown" ? "View 4 Models" : "See ₹21.66 L Breakdown"}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
           </section>
 
           {/* 4. Interactive EVION ROI Calculator */}
           <RoiCalculator
             onApplyWithPlan={(roiModel: RoiModel) => scrollToApply(roiModel)}
           />
+
+          {/* Footnote + Open Editorial Assured Return Callout */}
+          <div className="space-y-4 fade-up">
+            <p className="text-[11px] text-neutral-500 italic">
+              *Standard 120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.
+            </p>
+
+            <div className="border-l-4 border-[#00b4d8] pl-4 sm:pl-6 py-1.5">
+              <div className="flex items-start gap-3 max-w-4xl">
+                <ShieldCheck className="w-5 h-5 text-[#00b4d8] shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  <strong className="font-display font-black uppercase tracking-wide text-neutral-800 mr-1.5">
+                    Assured Return Guarantee:
+                  </strong>
+                  EVION assures every FICO, FICO-JV and I-COCO investor a minimum return of{" "}
+                  <strong className="text-[#0077b6]">10% of the investment for the first 12 months</strong>, or the actual return, whichever is higher (excluding taxes and statutory charges).
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* 5. How to Become a Partner + Documents Checklist (Unboxed Timeline & Ruled Index) */}
           <section id="steps" className="space-y-12 fade-up">
@@ -631,37 +563,76 @@ export default function FranchisePage() {
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-neutral-600">
                 <Clock className="w-3.5 h-3.5 text-[#00b4d8]" />
-                6 Simple Steps
+                4 Simple Steps
               </span>
             </div>
 
-            {/* Open Connected Editorial Timeline (Zero Boxes) */}
-            <div className="relative">
-              {/* Desktop horizontal dashed rail */}
-              <div className="hidden lg:block absolute top-5 left-4 right-4 border-t-2 border-dashed border-[#00b4d8]/45 pointer-events-none" />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 sm:gap-7 relative border-l-2 sm:border-l-0 border-dashed border-[#00b4d8]/40 pl-5 sm:pl-0">
-                {PARTNER_STEPS.map((st, idx) => (
-                  <div
+            {/* 4-Step Paper-Cut Journey Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+              {PARTNER_STEPS.map((st, idx) => {
+                const StepIcon = st.icon;
+                return (
+                  <TornPaperCard
                     key={st.step}
-                    className={`relative group transition-transform duration-300 hover:-translate-y-1 fade-up fade-delay-${Math.min(6, idx + 1)}`}
+                    variant={st.variant}
+                    borderPadding="p-1.5 sm:p-2"
+                    outerBgClassName="bg-white"
+                    innerBgClassName="bg-white"
+                    shadowClassName="drop-shadow-[0_10px_22px_rgba(6,40,61,0.10)]"
+                    className={`group transition-transform duration-300 hover:-translate-y-1.5 fade-up fade-delay-${Math.min(6, idx + 1)}`}
                   >
-                    <div className="flex items-center gap-3 sm:block">
-                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00b4d8] text-white font-display font-black text-base shadow-sm ring-4 ring-[#f1f6fa] group-hover:scale-110 transition-transform duration-300 shrink-0 -ml-[41px] sm:ml-0">
-                        {st.step}
-                      </span>
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <span
+                            className="inline-flex items-center pl-4 pr-6 py-1.5 font-display font-black text-base uppercase tracking-wider shadow-xs"
+                            style={{
+                              backgroundColor: st.badgeBg,
+                              color: st.badgeText,
+                              clipPath: "polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%)",
+                            }}
+                          >
+                            {st.step}
+                          </span>
+
+                          <div className="relative w-12 h-11 shrink-0">
+                            <div
+                              className="absolute bottom-0 right-0 w-10 h-10 rounded-full border-2 border-neutral-950"
+                              style={{ backgroundColor: st.circleBg }}
+                            />
+                            <div
+                              className="relative w-10 h-10 rounded-full border-2 border-neutral-950 flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                              style={{ backgroundColor: st.circleBg }}
+                            >
+                              <StepIcon className="w-4 h-4 text-neutral-950" strokeWidth={2.4} />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-800 leading-tight group-hover:text-[#0077b6] transition-colors">
+                            {st.title}
+                          </h3>
+                          <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
+                            {st.desc}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-dashed border-neutral-200 flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-400">
+                        <span>Stage {idx + 1} / 4</span>
+                        {idx < PARTNER_STEPS.length - 1 ? (
+                          <span className="inline-flex items-center gap-1 text-[#0086a8]">
+                            Next <ArrowRight className="w-3 h-3" />
+                          </span>
+                        ) : (
+                          <span className="text-[#0086a8]">Live Hub</span>
+                        )}
+                      </div>
                     </div>
-                    <div className="mt-2 sm:mt-4">
-                      <h3 className="font-display font-black text-lg sm:text-xl uppercase text-neutral-800 leading-tight group-hover:text-[#0077b6] transition-colors">
-                        {st.title}
-                      </h3>
-                      <p className="text-xs text-neutral-600 mt-1.5 leading-relaxed">
-                        {st.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  </TornPaperCard>
+                );
+              })}
             </div>
 
             {/* Open Ruled Checklist: Documents to Keep Ready (Zero Boxes) */}
@@ -680,11 +651,10 @@ export default function FranchisePage() {
                       key={cat}
                       type="button"
                       onClick={() => setDocFilter(cat)}
-                      className={`pb-1 border-b-2 transition-colors cursor-pointer ${
-                        docFilter === cat
-                          ? "border-[#00b4d8] text-[#0077b6]"
-                          : "border-transparent text-neutral-500 hover:text-neutral-800"
-                      }`}
+                      className={`pb-1 border-b-2 transition-colors cursor-pointer ${docFilter === cat
+                        ? "border-[#00b4d8] text-[#0077b6]"
+                        : "border-transparent text-neutral-500 hover:text-neutral-800"
+                        }`}
                     >
                       {cat}
                     </button>
@@ -820,8 +790,8 @@ export default function FranchisePage() {
                                   }
                                 }}
                                 className={`px-3 text-[10px] font-mono font-bold uppercase shrink-0 cursor-pointer transition-colors ${otpVerified
-                                    ? "bg-emerald-600 text-white"
-                                    : "bg-neutral-700 hover:bg-[#00b4d8] text-white"
+                                  ? "bg-emerald-600 text-white"
+                                  : "bg-neutral-700 hover:bg-[#00b4d8] text-white"
                                   }`}
                               >
                                 {otpVerified ? "Verified ✓" : otpSent ? "Verify OTP" : "Send OTP"}
@@ -923,8 +893,8 @@ export default function FranchisePage() {
                                   type="button"
                                   onClick={() => setHasSite(ans)}
                                   className={`py-2.5 text-xs font-bold cursor-pointer transition-colors ${hasSite === ans
-                                      ? "bg-[#00b4d8] text-white"
-                                      : "text-neutral-600 hover:bg-white"
+                                    ? "bg-[#00b4d8] text-white"
+                                    : "text-neutral-600 hover:bg-white"
                                     }`}
                                 >
                                   {ans}

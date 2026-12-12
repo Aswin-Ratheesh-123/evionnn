@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowLeft,
   Phone,
   MessageCircle,
   Mail,
@@ -19,6 +18,7 @@ import {
 import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
+import FloatingHeader from "@/components/FloatingHeader";
 
 // Centralized contact config — replace placeholder URLs/numbers when finalized by EVION
 const CONTACT_DETAILS = {
@@ -108,57 +108,21 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-white text-neutral-700 selection:bg-[#00b4d8] selection:text-white font-sans antialiased overflow-x-hidden">
-      {/* 1. Sticky Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-neutral-600 hover:text-[#00b4d8] transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 text-neutral-400 group-hover:text-[#00b4d8] group-hover:-translate-x-1 transition-all" />
-              <span>Home</span>
-            </Link>
-            <span className="hidden sm:inline-block h-4 w-px bg-neutral-200" />
-            <Image
-              src="/images/evion-logo.png"
-              alt="EVION"
-              width={110}
-              height={20}
-              className="hidden sm:block h-5 w-auto object-contain"
-              style={{ width: "auto" }}
-            />
-          </div>
-
-          <nav className="hidden md:flex items-center gap-6 text-xs font-bold text-neutral-600 uppercase tracking-wider">
-            <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
-              Service
-            </Link>
-            <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
-              About Us
-            </Link>
-            <Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">
-              Franchise
-            </Link>
-            <span className="text-[#00b4d8] border-b-2 border-[#00b4d8] pb-0.5">
-              Contact
-            </span>
-          </nav>
-
-          <Link href="/franchise#apply">
-            <PaperCutBox
-              as="span"
-              fillColor="#00b4d8"
-              className="px-5 py-2 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-105"
-            >
-              PARTNER WITH US
-            </PaperCutBox>
-          </Link>
-        </div>
-      </header>
+      {/* 1. Floating Frosted Glass Pill Header */}
+      <FloatingHeader
+        items={[
+          { label: "Home", href: "/" },
+          { label: "What We Do", href: "/service" },
+          { label: "About Us", href: "/about" },
+          { label: "Franchise", href: "/franchise" },
+          { label: "Contact", href: "/contact", active: true },
+        ]}
+        ctaLabel="PARTNER WITH US"
+        ctaHref="/franchise#apply"
+      />
 
       {/* 2. Hero Band */}
-      <section className="relative bg-[#00b4d8] text-white pt-10 sm:pt-14 pb-8 sm:pb-12 overflow-hidden">
+      <section className="relative bg-[#00b4d8] text-white pt-28 sm:pt-32 pb-8 sm:pb-12 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-3 fade-up">

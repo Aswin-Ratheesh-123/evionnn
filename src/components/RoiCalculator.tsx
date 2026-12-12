@@ -17,6 +17,89 @@ interface YearProjection {
   monthlyRevenue: number;
 }
 
+interface StepperNumberFieldProps {
+  label: string;
+  unit: string;
+  hint: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (next: number) => void;
+}
+
+function StepperNumberField({
+  label,
+  unit,
+  hint,
+  value,
+  min,
+  max,
+  onChange,
+}: StepperNumberFieldProps) {
+  const [draft, setDraft] = useState<string>(String(value));
+
+  const commit = (next: number) => {
+    const clamped = Math.min(max, Math.max(min, Math.round(next)));
+    setDraft(String(clamped));
+    onChange(clamped);
+  };
+
+  return (
+    <div>
+      <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+        {label}
+      </label>
+      <div className="flex items-center border border-neutral-300 bg-white">
+        <button
+          type="button"
+          onClick={() => commit(value - 1)}
+          className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
+          aria-label={`Decrease ${label}`}
+        >
+          −
+        </button>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          value={draft}
+          onChange={(e) => {
+            const raw = e.target.value;
+            setDraft(raw);
+            if (raw.trim() === "") return;
+            const parsed = Number(raw);
+            if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
+              onChange(Math.round(parsed));
+            }
+          }}
+          onBlur={() => {
+            const parsed = Number(draft);
+            if (draft.trim() === "" || !Number.isFinite(parsed)) {
+              setDraft(String(value));
+              return;
+            }
+            commit(parsed);
+          }}
+          className="w-full text-center text-sm font-black text-neutral-800 py-1.5 focus:outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        />
+        <span className="pr-2.5 text-[11px] font-mono text-neutral-500 shrink-0">
+          {unit}
+        </span>
+        <button
+          type="button"
+          onClick={() => commit(value + 1)}
+          className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 border-l border-neutral-200 cursor-pointer"
+          aria-label={`Increase ${label}`}
+        >
+          +
+        </button>
+      </div>
+      <div className="text-[10px] font-mono text-neutral-400 mt-1">{hint}</div>
+    </div>
+  );
+}
+
 export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
   const [model, setModel] = useState<RoiModel>("FICO");
   const [transformerNeeded, setTransformerNeeded] = useState<boolean>(false);
@@ -157,9 +240,6 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
         <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95]">
           ROI &amp; Payback Calculator
         </h2>
-        <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
-          Live month-by-month projection for a 120 kW EVION station, including annual utilisation growth (+1 car/yr) and 10% Year-1 assured return.
-        </p>
       </div>
 
       <TornPaperCard
@@ -189,11 +269,10 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                       key={item.id}
                       type="button"
                       onClick={() => setModel(item.id)}
-                      className={`py-2.5 px-3 text-xs font-display font-black uppercase tracking-wider border transition-all cursor-pointer ${
-                        model === item.id
-                          ? "bg-[#00b4d8] text-white border-[#00b4d8] shadow-sm"
-                          : "bg-white text-neutral-700 border-neutral-300 hover:border-neutral-500"
-                      }`}
+                      className={`py-2.5 px-3 text-xs font-display font-black uppercase tracking-wider border transition-all cursor-pointer ${model === item.id
+                        ? "bg-[#00b4d8] text-white border-[#00b4d8] shadow-sm"
+                        : "bg-white text-neutral-700 border-neutral-300 hover:border-neutral-500"
+                        }`}
                     >
                       {item.label}
                     </button>
@@ -211,18 +290,16 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                     <button
                       type="button"
                       onClick={() => setTransformerNeeded(false)}
-                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
-                        !transformerNeeded ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
-                      }`}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${!transformerNeeded ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                        }`}
                     >
                       No
                     </button>
                     <button
                       type="button"
                       onClick={() => setTransformerNeeded(true)}
-                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
-                        transformerNeeded ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
-                      }`}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${transformerNeeded ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                        }`}
                     >
                       Yes
                     </button>
@@ -237,18 +314,16 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                     <button
                       type="button"
                       onClick={() => setBankLoan(true)}
-                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
-                        bankLoan ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
-                      }`}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${bankLoan ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                        }`}
                     >
                       Yes
                     </button>
                     <button
                       type="button"
                       onClick={() => setBankLoan(false)}
-                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${
-                        !bankLoan ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
-                      }`}
+                      className={`py-2 text-xs font-bold transition-colors cursor-pointer ${!bankLoan ? "bg-neutral-700 text-white" : "text-neutral-600 hover:bg-neutral-50"
+                        }`}
                     >
                       No
                     </button>
@@ -256,56 +331,26 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 </div>
               </div>
 
-              {/* 3. Vehicles charged per day */}
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
-                    3. Vehicles / Day (Year 1)
-                  </label>
-                  <span className="text-sm font-black text-neutral-800">
-                    {vehiclesPerDay} <span className="text-[11px] font-normal text-neutral-500">EVs/day</span>
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={3}
-                  max={15}
-                  step={1}
+              {/* 3. Vehicles / Day (Year 1) & 4. Energy / Vehicle (Enterable Values) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <StepperNumberField
+                  label="3. Vehicles / Day (Yr 1)"
+                  unit="EVs"
+                  hint="Default: 6 EVs/day"
                   value={vehiclesPerDay}
-                  onChange={(e) => setVehiclesPerDay(Number(e.target.value))}
-                  className="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer accent-[#00b4d8]"
+                  min={1}
+                  max={100}
+                  onChange={setVehiclesPerDay}
                 />
-                <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-0.5">
-                  <span>3 EVs</span>
-                  <span>Default: 6</span>
-                  <span>15 EVs</span>
-                </div>
-              </div>
-
-              {/* 4. Energy per vehicle */}
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
-                    4. Energy / Vehicle
-                  </label>
-                  <span className="text-sm font-black text-neutral-800">
-                    {kwhPerVehicle} <span className="text-[11px] font-normal text-neutral-500">kWh</span>
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={20}
-                  max={60}
-                  step={1}
+                <StepperNumberField
+                  label="4. Energy / Vehicle"
+                  unit="kWh"
+                  hint="Default: 35 kWh"
                   value={kwhPerVehicle}
-                  onChange={(e) => setKwhPerVehicle(Number(e.target.value))}
-                  className="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer accent-[#00b4d8]"
+                  min={1}
+                  max={200}
+                  onChange={setKwhPerVehicle}
                 />
-                <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-0.5">
-                  <span>20 kWh</span>
-                  <span>Default: 35 kWh</span>
-                  <span>60 kWh</span>
-                </div>
               </div>
 
               {/* 5. Tariff & 7. Returns Basis */}
@@ -351,18 +396,16 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                     <button
                       type="button"
                       onClick={() => setShowAfterTax(true)}
-                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${
-                        showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
-                      }`}
+                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
+                        }`}
                     >
                       After tax
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowAfterTax(false)}
-                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${
-                        !showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
-                      }`}
+                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${!showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
+                        }`}
                     >
                       EBITDA
                     </button>
@@ -475,11 +518,10 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                         <div className="w-full max-w-[36px] flex-1 flex items-end">
                           <div
                             style={{ height: `${heightPct}%` }}
-                            className={`w-full transition-all duration-500 ease-out ${
-                              bar.year === 1 && projection.isAssuredActive
-                                ? "bg-neutral-500 group-hover:bg-neutral-600"
-                                : "bg-[#00b4d8] group-hover:bg-[#0096b7]"
-                            }`}
+                            className={`w-full transition-all duration-500 ease-out ${bar.year === 1 && projection.isAssuredActive
+                              ? "bg-neutral-500 group-hover:bg-neutral-600"
+                              : "bg-[#00b4d8] group-hover:bg-[#0096b7]"
+                              }`}
                           />
                         </div>
                         <span className="text-[10px] font-mono font-bold text-neutral-500 mt-1.5">
@@ -494,7 +536,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               {/* CTA & Disclaimer */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                 <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md">
-                  Figures are estimates from EVION&apos;s financial model and depend on site, utilisation and tariffs. Apart from the minimum 10% return assured for the first 12 months, returns are not guaranteed. Final terms are as per the signed agreement.
+                  For the first 12 months only, investor receives either 10% of their total investment or the actual profit for that year, whichever is higher. Only the higher amount is paid, not both. From Year 2 onwards, returns are based on actual profit only. (Excluding taxes and statutory charges.)
                 </p>
                 {onApplyWithPlan && (
                   <PaperCutBox

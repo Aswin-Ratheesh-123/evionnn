@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Search,
   ArrowRight,
   ExternalLink,
   MapPin,
@@ -22,52 +21,85 @@ import {
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperCard from "@/components/TornPaperCard";
+import FloatingHeader from "@/components/FloatingHeader";
 
 interface ChargeZoneHomeProps {
   onOpenFranchiseModal: () => void;
 }
 
 export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedClass, setSelectedClass] = useState<"A" | "B" | "C" | "D">("A");
+  const [selectedClass, setSelectedClass] = useState<"A" | "B" | "C" | "D" | "E">("A");
   const [activeStationIdx, setActiveStationIdx] = useState(0);
+  const [activeChargeMode, setActiveChargeMode] = useState<"app" | "auto" | "rfid">("app");
+  const chargeModeRefs = useRef<Record<"app" | "auto" | "rfid", HTMLDivElement | null>>({
+    app: null,
+    auto: null,
+    rfid: null,
+  });
 
   const GRID_STATIONS = [
     {
-      id: "kochi-edappally",
-      name: "Evion Superhub Edappally",
-      city: "Kochi",
-      highway: "NH-66 / NH-544 Junction",
-      power: "180kW DC",
-      guns: "3 / 4 Guns Online",
-      address: "Near Lulu Mall & Metro Pillar 382, Edappally, Kochi",
-      mapQuery: "Lulu Mall Edappally, Kochi, Kerala",
-      variant: 1 as const,
-    },
-    {
-      id: "kochi-infopark",
-      name: "Evion Tech Corridor",
-      city: "Kochi (Kakkanad)",
-      highway: "Seaport-Airport Road",
+      id: "kannur",
+      name: "Evion Kannur Superhub",
+      city: "Kannur",
+      highway: "NH-66 Malabar Spine",
       power: "120kW DC",
       guns: "2 / 2 Guns Online",
-      address: "Infopark Phase 1 Entrance, Kakkanad, Kochi",
-      mapQuery: "Infopark Phase 1, Kakkanad, Kochi, Kerala",
-      variant: 2 as const,
+      address: "NH-66 Thazhe Chovva, Kannur, Kerala",
+      mapQuery: "Kannur, Kerala",
     },
     {
-      id: "tvm-technopark",
-      name: "Evion Flagship Technopark",
-      city: "Thiruvananthapuram",
-      highway: "NH-66 Bypass",
+      id: "kasaragod",
+      name: "Evion Kasaragod Hub",
+      city: "Kasaragod",
+      highway: "NH-66 North Gateway",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "NH-66 Vidyanagar, Kasaragod, Kerala",
+      mapQuery: "Kasaragod, Kerala",
+    },
+    {
+      id: "wayanad",
+      name: "Evion Wayanad Gateway",
+      city: "Wayanad",
+      highway: "NH-766 Foothills",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "NH-766 Kalpetta Bypass, Wayanad, Kerala",
+      mapQuery: "Kalpetta, Wayanad, Kerala",
+    },
+    {
+      id: "kozhikode",
+      name: "Evion Malabar Coast Hub",
+      city: "Kozhikode",
+      highway: "NH-66 Malabar Spine",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "Beach Road & Mini Bypass, Kozhikode, Kerala",
+      mapQuery: "Kozhikode, Kerala",
+    },
+    {
+      id: "malappuram",
+      name: "Evion Malappuram Hub",
+      city: "Malappuram",
+      highway: "NH-66 Corridor",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "NH-66 Kottakkal Junction, Malappuram, Kerala",
+      mapQuery: "Malappuram, Kerala",
+    },
+    {
+      id: "palakkad",
+      name: "Evion Palakkad Gateway",
+      city: "Palakkad",
+      highway: "NH-544 Gateway",
       power: "180kW DC",
       guns: "3 / 4 Guns Online",
-      address: "Opposite Technopark Phase 3 Gate, Kazhakkoottam",
-      mapQuery: "Technopark Phase 3, Kazhakkoottam, Thiruvananthapuram, Kerala",
-      variant: 3 as const,
+      address: "NH-544 Chandranagar Bypass, Palakkad, Kerala",
+      mapQuery: "Palakkad, Kerala",
     },
     {
-      id: "thrissur-nh544",
+      id: "thrissur",
       name: "Evion Mannuthy Superhub",
       city: "Thrissur",
       highway: "NH-544 Corridor",
@@ -75,51 +107,76 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       guns: "4 / 4 Guns Online",
       address: "Highway Food Street Complex, Mannuthy, Thrissur",
       mapQuery: "Mannuthy, Thrissur, Kerala",
-      variant: 4 as const,
     },
     {
-      id: "calicut-beach",
-      name: "Evion Malabar Coast Hub",
-      city: "Kozhikode",
-      highway: "NH-66 Malabar Spine",
+      id: "ernakulam",
+      name: "Evion Superhub Edappally",
+      city: "Ernakulam",
+      highway: "NH-66 / NH-544 Junction",
+      power: "180kW DC",
+      guns: "3 / 4 Guns Online",
+      address: "Near Lulu Mall, Edappally, Kochi, Ernakulam",
+      mapQuery: "Edappally, Kochi, Ernakulam, Kerala",
+    },
+    {
+      id: "idukki",
+      name: "Evion Tea Highlands Hub",
+      city: "Idukki",
+      highway: "NH-85 Hill Corridor",
+      power: "60kW DC + 22kW AC",
+      guns: "2 / 3 Guns Online",
+      address: "Munnar Corridor, Idukki, Kerala",
+      mapQuery: "Munnar, Idukki, Kerala",
+    },
+    {
+      id: "kottayam",
+      name: "Evion Kottayam Hub",
+      city: "Kottayam",
+      highway: "MC Road Spine",
       power: "120kW DC",
-      guns: "1 / 2 Guns Online",
-      address: "South Beach Promenade, Kozhikode",
-      mapQuery: "Kozhikode Beach, Kozhikode, Kerala",
-      variant: 1 as const,
+      guns: "2 / 2 Guns Online",
+      address: "MC Road Nagampadam, Kottayam, Kerala",
+      mapQuery: "Kottayam, Kerala",
     },
     {
-      id: "alappuzha-nh66",
+      id: "alappuzha",
       name: "Evion Cherthala Waypoint",
       city: "Alappuzha",
       highway: "NH-66 Coastal Route",
       power: "120kW DC",
       guns: "2 / 2 Guns Online",
-      address: "Highway Plaza, Cherthala, NH-66",
-      mapQuery: "Cherthala, NH-66, Alappuzha, Kerala",
-      variant: 2 as const,
+      address: "NH-66 Cherthala Bypass, Alappuzha, Kerala",
+      mapQuery: "Alappuzha, Kerala",
     },
     {
-      id: "munnar-highlands",
-      name: "Evion Tea Highlands Hub",
-      city: "Munnar",
-      highway: "NH-85 Hill Corridor",
-      power: "60kW DC + 22kW AC",
-      guns: "2 / 3 Guns Online",
-      address: "Valley View Retreat, Pallivasal, Munnar",
-      mapQuery: "Pallivasal, Munnar, Kerala",
-      variant: 3 as const,
-    },
-    {
-      id: "wayanad-foothills",
-      name: "Evion Wayanad Gateway",
-      city: "Wayanad",
-      highway: "NH-766 Foothills",
+      id: "pathanamthitta",
+      name: "Evion Pathanamthitta Hub",
+      city: "Pathanamthitta",
+      highway: "Central Travancore Route",
       power: "120kW DC",
       guns: "2 / 2 Guns Online",
-      address: "Adivaram Highway Junction, Wayanad",
-      mapQuery: "Adivaram, Wayanad, Kerala",
-      variant: 4 as const,
+      address: "TK Road Junction, Pathanamthitta, Kerala",
+      mapQuery: "Pathanamthitta, Kerala",
+    },
+    {
+      id: "kollam",
+      name: "Evion Kollam Coastal Hub",
+      city: "Kollam",
+      highway: "NH-66 Bypass",
+      power: "120kW DC",
+      guns: "2 / 2 Guns Online",
+      address: "Chinnakada NH-66 Bypass, Kollam, Kerala",
+      mapQuery: "Kollam, Kerala",
+    },
+    {
+      id: "thiruvananthapuram",
+      name: "Evion Flagship Technopark",
+      city: "Thiruvananthapuram",
+      highway: "NH-66 Bypass",
+      power: "180kW DC",
+      guns: "3 / 4 Guns Online",
+      address: "Opposite Technopark Phase 3 Gate, Thiruvananthapuram",
+      mapQuery: "Technopark Phase 3, Thiruvananthapuram, Kerala",
     },
   ];
 
@@ -127,12 +184,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
   const STATION_FORMATS = {
     A: {
-      name: "Mobility Hub",
+      name: "Evion Hub",
       where: "Large sites on highways and city edges",
       offers: "Charging plus food court, shops, ATM and parking",
     },
     B: {
-      name: "Public Charging Station",
+      name: "Evion Express",
       where: "Roadside, city and highway-edge sites",
       offers: "Fast charging, petrol-pump style, open to all",
     },
@@ -146,23 +203,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       where: "Taxi, delivery and bus depots",
       offers: "High-power and overnight charging for fleets",
     },
+    E: {
+      name: "Evion Spark",
+      where: "Cafes, colleges, markets and high-footfall spots",
+      offers: "Dedicated two-wheeler charging on specific spots",
+    },
   } as const;
-
-  // Filtered charging hubs for search bar
-  const KERALA_HUBS = [
-    "Edappally Superhub, Kochi (180kW DC)",
-    "Vyttila Mobility Hub, Kochi (120kW DC)",
-    "Kazhakkoottam Technopark, Trivandrum (180kW DC)",
-    "Calicut Beach Road, Kozhikode (120kW DC)",
-    "NH-66 Highway Express Hub, Alappuzha (180kW DC)",
-    "NH-544 Bypass Hub, Thrissur (120kW DC)",
-    "Infopark Phase 2, Kakkanad (60kW DC)",
-    "Meppadi Wayanad Resort Corridor (60kW DC)",
-  ];
-
-  const searchResults = searchQuery.trim()
-    ? KERALA_HUBS.filter((h) => h.toLowerCase().includes(searchQuery.toLowerCase()))
-    : [];
 
   // Luxury Slow Fade-Up Scroll & Entrance Animation Observer
   useEffect(() => {
@@ -205,6 +251,38 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
     return () => observer.disconnect();
   }, []);
 
+  // Mobile scroll-linked spotlight for 01 / 02 / 03 in Plug In. Tap. Or Go.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mobileObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.innerWidth >= 768) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const mode = entry.target.getAttribute("data-charge-mode") as
+              | "app"
+              | "auto"
+              | "rfid"
+              | null;
+            if (mode) setActiveChargeMode(mode);
+          }
+        });
+      },
+      {
+        threshold: 0.35,
+        rootMargin: "-20% 0px -25% 0px",
+      }
+    );
+
+    (["app", "auto", "rfid"] as const).forEach((m) => {
+      const node = chargeModeRefs.current[m];
+      if (node) mobileObserver.observe(node);
+    });
+
+    return () => mobileObserver.disconnect();
+  }, []);
+
   // Reusable Hero Media Collage with Authentic Paper Cut Border & Deckle Edge
   const heroMediaCollage = (
     <div className="relative flex flex-col items-center lg:items-end w-full pt-8 sm:pt-12 lg:pt-16">
@@ -229,60 +307,19 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
   return (
     <div className="min-h-screen bg-white text-neutral-700 selection:bg-[#00b4d8] selection:text-white font-sans antialiased overflow-x-hidden">
       {/* ========================================================================= */}
-      {/* 1. TOP NAVBAR (Clean White, ChargeZone Red Brand Accent)                  */}
+      {/* 1. TOP NAVBAR (Floating Frosted Glass Pill matching Reference)            */}
       {/* ========================================================================= */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="flex items-center">
-              <Image
-                src="/images/evion-logo.png"
-                alt="EVION"
-                width={150}
-                height={26}
-                className="h-6 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
-                style={{ width: "auto" }}
-                priority
-              />
-            </div>
-          </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8 text-sm font-bold text-neutral-600 uppercase tracking-wider">
-            <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
-              Service
-            </Link>
-            <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
-              About Us
-            </Link>
-            <Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">
-              Franchise
-            </Link>
-            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          {/* Right Action Buttons */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <a
-              href="#search-bar"
-              className="w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:border-neutral-500 hover:text-neutral-700 transition-colors"
-              aria-label="Search charging locations"
-            >
-              <Search className="w-4 h-4" />
-            </a>
-
-            <button
-              onClick={onOpenFranchiseModal}
-              className="px-6 py-2.5 bg-[#00b4d8] hover:bg-[#0096b7] text-white font-display font-black text-sm tracking-wider uppercase transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              APPLY
-            </button>
-          </div>
-        </div>
-      </header>
+      <FloatingHeader
+        items={[
+          { label: "Home", href: "/", active: true },
+          { label: "What We Do", href: "/service" },
+          { label: "About Us", href: "/about" },
+          { label: "Franchise", href: "/franchise" },
+          { label: "Contact", href: "/contact" },
+        ]}
+        ctaLabel="PARTNER WITH US"
+        onCtaClick={onOpenFranchiseModal}
+      />
 
       {/* ========================================================================= */}
       {/* 2. HERO SECTION (Exact Reference: Red Block, Torn Edge, Sky Blue Wash)    */}
@@ -309,7 +346,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         </div>
 
         {/* Upper Turquoise Canvas: Bold Headline + Desktop Media Collage */}
-        <div className="max-w-[1480px] xl:max-w-[1520px] mx-auto px-4 sm:px-8 pt-7 sm:pt-9 lg:pt-12 pb-8 sm:pb-10 lg:pb-14 relative z-30">
+        <div className="max-w-[1480px] xl:max-w-[1520px] mx-auto px-4 sm:px-8 pt-24 sm:pt-28 lg:pt-28 pb-8 sm:pb-10 lg:pb-14 relative z-30">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             {/* Left Column: Bold Headline Typography matching User Reference */}
             <div className="lg:col-span-6 text-white fade-up fade-delay-1">
@@ -398,16 +435,20 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       <section id="why-evion" className="relative z-10 pt-20 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-[#f1f6fa]">
         {/* Full-Bleed Background Image (Exact User Artwork Filling the Entire Section) */}
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <Image
-            src="/images/why-evion-india-gate.jpg"
-            alt="India Gate Landmark Watercolor Background - EVION Infrastructure"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-bottom"
-          />
-          {/* Directional protective watercolor wash: clear on left (55%+) to showcase India Gate, soft on far right so text never mixes */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent via-55% to-white/90 lg:to-white/95" />
+          <div className="relative w-full h-full lg:translate-x-12 xl:translate-x-20">
+            <Image
+              src="/images/why-evion-india-gate.jpg"
+              alt="India Gate Landmark Watercolor Background - EVION Infrastructure"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-bottom"
+            />
+          </div>
+          {/* Soft Left Edge Blend so desktop rightward shift melts smoothly into #f1f6fa */}
+          <div className="hidden lg:block absolute inset-y-0 left-0 lg:w-36 xl:w-44 bg-gradient-to-r from-[#f1f6fa] via-[#f1f6fa] via-50% to-transparent pointer-events-none" />
+          {/* Directional protective watercolor wash: clear on left (58%+) to showcase India Gate, soft on far right so text never mixes */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent via-58% to-white/90 lg:to-white/95" />
           {/* Upper Section Fade: Smooth gradient fade from upper paper surface into India Gate artwork */}
           <div className="absolute inset-x-0 top-0 h-36 sm:h-48 md:h-60 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/80 to-transparent pointer-events-none" />
           {/* Lower Section Fade: Seamless watercolor mist blend into What We Do section */}
@@ -462,44 +503,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
                   </Link>
-                </div>
-
-                {/* Clean Rectangular Search Bar (Exact Reference Style: Input + Black SEARCH Button) */}
-                <div id="search-bar" className="pt-2 w-full space-y-2">
-                  <div className="flex items-center border border-neutral-300 bg-white shadow-sm overflow-hidden">
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search all 50+ Kerala charging locations & corridors..."
-                      className="w-full px-4 sm:px-5 py-3.5 text-sm sm:text-base font-normal text-neutral-600 placeholder-neutral-400 bg-transparent focus:outline-none"
-                    />
-                    <button
-                      onClick={() => {
-                        const el = document.getElementById("search-results");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }}
-                      className="px-6 sm:px-8 py-3.5 bg-neutral-500 hover:bg-neutral-600 text-white font-display font-black text-xs sm:text-sm tracking-widest uppercase flex items-center gap-2 cursor-pointer transition-colors shrink-0"
-                    >
-                      <span>SEARCH</span>
-                      <Search className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* Quick Search Autocomplete Results */}
-                  {searchQuery && searchResults.length > 0 && (
-                    <div id="search-results" className="p-3 rounded-none border border-neutral-200 bg-white shadow-md space-y-1.5 mt-2">
-                      <div className="text-[11px] font-mono font-bold text-neutral-500 uppercase">
-                        Matching Fast Chargers ({searchResults.length}):
-                      </div>
-                      {searchResults.map((hub, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-neutral-700 py-1 border-b border-neutral-200 last:border-0">
-                          <MapPin className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                          <span>{hub}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </div>
             </div>
@@ -576,29 +579,32 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </Link>
                 </div>
 
-                {/* Compact Station Formats Selector (Class A - D) */}
-                <div className="pt-2 w-full space-y-2">
-                  <div className="flex items-center justify-between border border-neutral-300 bg-white shadow-sm overflow-hidden">
-                    <div className="flex items-center flex-1 divide-x divide-neutral-200">
-                      {(["A", "B", "C", "D"] as const).map((cls) => (
+                {/* Compact Station Formats Selector */}
+                <div className="pt-2 w-full space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(["A", "B", "C", "D", "E"] as const).map((cls) => {
+                      const active = selectedClass === cls;
+                      return (
                         <button
                           key={cls}
                           type="button"
                           onClick={() => setSelectedClass(cls)}
-                          className={`flex-1 py-3 text-xs sm:text-sm font-display font-black uppercase tracking-wider transition-colors cursor-pointer ${
-                            selectedClass === cls
-                              ? "bg-[#00b4d8] text-white"
-                              : "bg-white text-neutral-600 hover:bg-neutral-50"
-                          }`}
+                          className={`pl-4 pr-6 py-2 text-[11px] sm:text-xs font-display font-black uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-xs ${active
+                            ? "bg-[#00b4d8] text-white shadow-md scale-[1.03]"
+                            : "bg-white text-neutral-700 hover:bg-neutral-100"
+                            }`}
+                          style={{
+                            clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 6% 50%)",
+                          }}
                         >
-                          Class {cls}
+                          {STATION_FORMATS[cls].name}
                         </button>
-                      ))}
-                    </div>
+                      );
+                    })}
                     <button
                       type="button"
                       onClick={onOpenFranchiseModal}
-                      className="px-4 sm:px-6 py-3 bg-neutral-500 hover:bg-neutral-600 text-white font-display font-black text-xs sm:text-sm tracking-widest uppercase cursor-pointer transition-colors shrink-0"
+                      className="px-4 sm:px-5 py-2 bg-neutral-600 hover:bg-neutral-700 text-white font-display font-black text-[11px] sm:text-xs tracking-widest uppercase cursor-pointer transition-colors shrink-0 shadow-xs"
                     >
                       INVEST
                     </button>
@@ -606,8 +612,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
                   <div className="p-3 border border-neutral-200 bg-white/95 shadow-xs text-xs text-neutral-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                     <div>
-                      <span className="font-display font-black uppercase text-neutral-700 mr-1.5">
-                        Class {selectedClass} — {STATION_FORMATS[selectedClass].name}:
+                      <span
+                        className="inline-block pl-3 pr-5 py-0.5 mr-2 bg-[#06283d] text-white font-display font-black uppercase tracking-wider text-[11px]"
+                        style={{
+                          clipPath: "polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%)",
+                        }}
+                      >
+                        {STATION_FORMATS[selectedClass].name}
                       </span>
                       <span>{STATION_FORMATS[selectedClass].offers}</span>
                     </div>
@@ -789,12 +800,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       {/* ========================================================================= */}
       {/* 5. SECTION: LIFE ON THE GRID (Torn-Open Paper Reveal over Google Maps)    */}
       {/* ========================================================================= */}
-      <section id="stories" className="pt-20 sm:pt-28 pb-0 bg-[#7ec8e3] relative overflow-hidden">
+      <section id="stories" className="pt-1 sm:pt-2 pb-0 bg-[#7ec8e3] relative overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Centered Header (Exact Reference Typography & Accent Bar) */}
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 fade-up">
-            <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
-              Life on the Grid
+          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20 fade-up">
+            <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-white tracking-tight">
+              Find evion Near You
             </h2>
             {/* Small Horizontal Accent Bar Directly Under Header Text (Exact Reference Style) */}
             <div className="w-14 sm:w-16 h-1 sm:h-1.5 bg-white mx-auto mt-4 sm:mt-5 shadow-sm" />
@@ -811,20 +822,15 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     key={station.id}
                     type="button"
                     onClick={() => setActiveStationIdx(idx)}
-                    className={`px-5 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-[#06283d] text-[#7ee3ce] scale-105 shadow-lg"
-                        : "bg-white/90 text-neutral-700 hover:bg-white hover:scale-[1.03] shadow-sm"
-                    }`}
+                    className={`px-5 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer ${isActive
+                      ? "bg-[#06283d] text-[#7ee3ce] scale-105 shadow-lg"
+                      : "bg-white/90 text-neutral-700 hover:bg-white hover:scale-[1.03] shadow-sm"
+                      }`}
                     style={{
                       clipPath: "polygon(0 0, 93% 0, 100% 50%, 93% 100%, 0 100%, 5% 50%)",
                     }}
                   >
-                    {station.city === "Thiruvananthapuram"
-                      ? "Trivandrum"
-                      : station.city === "Kochi (Kakkanad)"
-                      ? "Infopark"
-                      : station.city}
+                    {station.city}
                   </button>
                 );
               })}
@@ -880,7 +886,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               title={`Google Map - ${activeStation.name}`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-[420px] sm:h-[480px] lg:h-[520px] border-0 block"
+              className="w-full h-[520px] sm:h-[600px] lg:h-[680px] border-0 block"
             />
           </div>
         </div>
@@ -888,13 +894,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
       {/* Authentic Torn Paper Cutting Edge Directly Transitioning Google Map into The State's Network */}
       <div className="w-full leading-none -mt-7 sm:-mt-10 -mb-[1px] pointer-events-none relative z-30">
-        <TornPaperEdge fillColor="#00b7dc" flipX={true} heightClass="h-10 sm:h-14" />
+        <TornPaperEdge fillColor="#ffffff" flipX={true} heightClass="h-10 sm:h-14" />
       </div>
 
       {/* ========================================================================= */}
       {/* 6. SECTION: BECOME A FRANCHISEE (The State's Network Banner in Brand Colors)*/}
       {/* ========================================================================= */}
-      <section id="states-network" className="relative w-full overflow-hidden bg-[#00b4d8]">
+      <section id="states-network" className="relative w-full overflow-hidden bg-white">
         {/* Full-Bleed Artwork Banner Image in Website Color Scheme */}
         <div className="relative w-full min-h-[500px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[700px] flex items-center">
           <Image
@@ -907,7 +913,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           />
 
           {/* Directional Softening on Small Screens (ensures text readability over artwork on mobile) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#00b4d8] via-[#00b4d8]/85 to-transparent md:hidden pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent md:hidden pointer-events-none" />
 
           {/* Content Container Aligned to the Left & Founder Portrait on the Right (Light Blue Area) */}
           <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 md:pt-28 pb-20 sm:pb-24 md:pb-28 relative z-10">
@@ -933,10 +939,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <div>
                   <button
                     onClick={onOpenFranchiseModal}
-                    className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-white hover:bg-neutral-100 text-neutral-700 font-display font-black text-sm sm:text-base uppercase tracking-wider transition-all shadow-xl hover:shadow-2xl cursor-pointer"
+                    className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#00b4d8] hover:bg-[#0096b7] text-white font-display font-black text-sm sm:text-base uppercase tracking-wider transition-all shadow-xl hover:shadow-2xl cursor-pointer"
                   >
                     <span>MEET OUR FOUNDER</span>
-                    <ArrowRight className="w-5 h-5 text-neutral-700" />
+                    <ArrowRight className="w-5 h-5 text-white" />
                   </button>
                 </div>
               </div>
@@ -998,15 +1004,61 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             </button>
           </div>
         </div>
+      </section>
 
-        {/* Authentic Torn Paper Cutting Edge Transition into Turquoise Ways to Charge Section */}
+      {/* ========================================================================= */}
+      {/* 10B. SECTION: BECOME A FRANCHISE (Connects to /franchise Page)            */}
+      {/* ========================================================================= */}
+      <section id="become-franchise" className="w-full">
+        {/* Authentic Torn Paper Cutting Edge Transition into Deep Navy Franchise Section */}
         <div className="w-full bg-white leading-none -mb-[1px] pointer-events-none">
+          <TornPaperEdge fillColor="#06283d" heightClass="h-10 sm:h-14" />
+        </div>
+
+        <div className="bg-[#06283d] py-14 sm:py-20 px-4 sm:px-8 text-white">
+          <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8 fade-up">
+            <div className="max-w-2xl space-y-3">
+              <span className="text-xs font-mono font-black uppercase tracking-[0.22em] text-[#7ee3ce] block">
+                PARTNER WITH EVION
+              </span>
+              <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-white">
+                Become a Franchise
+              </h2>
+              <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed">
+                Own a fast-charging EV hub across Kerala with turnkey setup, 24x7 central monitoring, and flexible FICO, FICO-JV, and I-COCO partnership models.
+              </p>
+            </div>
+
+            <div className="shrink-0">
+              <Link href="/franchise" className="inline-flex">
+                <PaperCutBox
+                  as="div"
+                  fillColor="#00b4d8"
+                  className="px-8 py-4 text-white font-display font-black text-sm sm:text-base uppercase tracking-wider hover:brightness-110 hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <span>EXPLORE FRANCHISE</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </PaperCutBox>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 10C. SECTION: PLUG IN. TAP. OR GO. (Ways to Charge)                       */}
+      {/* ========================================================================= */}
+      <section id="ways-to-charge" className="w-full">
+        {/* Authentic Torn Paper Cutting Edge Transition into Turquoise Ways to Charge Section */}
+        <div className="w-full bg-[#06283d] leading-none -mb-[1px] pointer-events-none">
           <TornPaperEdge fillColor="#00b4d8" heightClass="h-10 sm:h-16" />
         </div>
 
-        {/* Lower Section: Asymmetric Open Editorial Ways to Charge + Preserved RFID Card */}
+        {/* Lower Section: Balanced 3-Column Showcase + Preserved RFID Card */}
         <div className="bg-[#00b4d8] py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden text-white">
-          {/* Localized Paper Crease Fold Line cutting across field */}
+          {/* Subtle Paper Crease Fold Accent */}
           <div
             className="absolute top-0 left-[22%] w-80 h-full pointer-events-none opacity-20"
             style={{
@@ -1014,144 +1066,287 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             }}
           />
 
-          <div className="max-w-[1360px] mx-auto relative z-10 fade-up">
-            {/* Open Section Eyebrow & Headline Directly on Turquoise Paper */}
-            <div className="mb-10 sm:mb-14 max-w-2xl">
-              <span className="text-xs font-mono font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
-                EFFORTLESS ACCESS • THREE WAYS TO START
-              </span>
-              <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.94] text-white">
-                Plug In. Tap. Or Go.
-              </h2>
-              <div className="w-16 h-1.5 bg-[#7ee3ce] mt-3 shadow-xs" />
+          <div className="max-w-[1360px] mx-auto relative z-10">
+            {/* Section Header + Interactive Cut-Paper Mode Selector */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 fade-up">
+              <div className="max-w-2xl">
+                <span className="text-xs font-mono font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
+                  EFFORTLESS ACCESS • THREE WAYS TO START
+                </span>
+                <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.94] text-white">
+                  Plug In. Tap. Or Go.
+                </h2>
+                <div className="w-16 h-1.5 bg-[#7ee3ce] mt-3 shadow-xs" />
+              </div>
+
+              {/* Cut-Paper Arrow Mode Selector */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {(
+                  [
+                    { id: "app", label: "01 Mobile App" },
+                    { id: "auto", label: "02 Auto Charge" },
+                    { id: "rfid", label: "03 RFID Card" },
+                  ] as const
+                ).map((mode) => {
+                  const isActive = activeChargeMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveChargeMode(mode.id);
+                        if (typeof window !== "undefined" && window.innerWidth < 768) {
+                          chargeModeRefs.current[mode.id]?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center",
+                          });
+                        }
+                      }}
+                      className={`pl-4 pr-6 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? "bg-[#06283d] text-[#7ee3ce] shadow-lg scale-105"
+                          : "bg-white/20 text-white hover:bg-white/30"
+                      }`}
+                      style={{
+                        clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 6% 50%)",
+                      }}
+                    >
+                      {mode.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left 7 Columns: Unboxed Open Paper-Cut Editorial Rows (Mobile App + Auto Charge) */}
-              <div className="lg:col-span-7 divide-y divide-white/30 border-y border-white/30">
-                {/* Row 1: MOBILE APP (Open Horizontal Layout — Zero Box Card) */}
-                <div className="py-8 sm:py-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 group">
-                  {/* Cropped Smartphone Silhouette Peeking Upward */}
-                  <div className="shrink-0 w-28 sm:w-32 h-32 sm:h-36 flex items-end justify-center overflow-hidden border-b-2 border-white/40">
-                    <div className="w-26 sm:w-28 h-28 sm:h-32 rounded-t-[22px] bg-[#0a141f] border-t-[3px] border-x-[3px] border-white/80 p-1.5 pb-0 shadow-xl group-hover:-translate-y-1 transition-transform duration-300">
-                      <div className="w-full h-full rounded-t-[16px] bg-gradient-to-b from-[#0077b6] via-[#0096c7] to-[#061523] flex flex-col items-center pt-2 px-2.5">
-                        <div className="w-9 h-2 bg-black rounded-full mb-5" />
-                        <Image
-                          src="/images/evion-logo-white.png"
-                          alt="EVION Mobile App"
-                          width={84}
-                          height={22}
-                          className="w-16 h-auto object-contain"
-                        />
+            {/* Open 3-Column Unboxed Poster Layout with Watermark Numerals & Interactive Spotlight */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 lg:gap-12 items-start border-t border-white/30 pt-10 sm:pt-14">
+              {/* Column 1: MOBILE APP (Reveals individually on scroll in mobile) */}
+              <div
+                ref={(el) => {
+                  chargeModeRefs.current.app = el;
+                }}
+                data-charge-mode="app"
+                className="fade-up"
+              >
+                <div
+                  onMouseEnter={() => setActiveChargeMode("app")}
+                  onClick={() => setActiveChargeMode("app")}
+                  className={`relative flex flex-col items-center text-center md:pr-6 md:border-r md:border-white/25 group cursor-pointer transition-all duration-500 ${
+                    activeChargeMode === "app" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                  }`}
+                >
+                {/* Giant Editorial Watermark Numeral */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-4 left-1/2 -translate-x-1/2 font-display font-black text-[124px] sm:text-[148px] leading-none select-none pointer-events-none transition-colors duration-500 ${
+                    activeChargeMode === "app" ? "text-white/22" : "text-white/10"
+                  }`}
+                >
+                  01
+                </span>
+
+                {/* Tilted EVION Smartphone App Mockup Floating Directly */}
+                <div className="h-52 sm:h-56 w-full flex items-center justify-center mb-6 relative z-10">
+                  <div
+                    className={`absolute inset-4 rounded-full blur-2xl pointer-events-none transition-opacity duration-500 ${
+                      activeChargeMode === "app"
+                        ? "bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.42),transparent_70%)] opacity-100"
+                        : "bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.22),transparent_70%)] opacity-70"
+                    }`}
+                  />
+                  <div className="relative w-36 sm:w-40 h-52 sm:h-56">
+                    <Image
+                      src="/images/evion-mobile-app-transparent.png"
+                      alt="EVION Mobile App on Google Play"
+                      fill
+                      sizes="(max-width: 640px) 144px, 160px"
+                      className={`object-contain drop-shadow-[0_22px_32px_rgba(6,40,61,0.48)] transition-all duration-500 ${
+                        activeChargeMode === "app" ? "-translate-y-2 scale-105" : "group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                {/* Cut-Paper Arrow Tag */}
+                <span
+                  className="inline-block pl-3.5 pr-6 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-[#06283d] bg-[#7ee3ce] mb-3 shadow-xs"
+                  style={{ clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)" }}
+                >
+                  01 • APP CONTROL
+                </span>
+                <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                  MOBILE APP
+                </h3>
+                <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs">
+                  Select The Charger Connect Your Vehicle. Click Start Charging.
+                </p>
+
+                {/* Store Badges */}
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-5">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                      <path d="M3.609 1.814L13.793 12 3.61 22.186A1.854 1.854 0 0 1 3 20.88V3.12c0-.528.225-.996.609-1.306z" fill="#00E676" />
+                      <path d="M17.18 8.613l-3.387 3.387 3.387 3.387 3.82-2.17a1.69 1.69 0 0 0 0-2.434l-3.82-2.17z" fill="#FFD600" />
+                      <path d="M13.793 12L3.609 1.814A1.85 1.85 0 0 1 4.887 1.5c.57 0 1.13.167 1.61.44l10.683 6.073-3.387 3.387z" fill="#00B0FF" />
+                      <path d="M13.793 12l3.387 3.387L6.497 21.46a2.825 2.825 0 0 1-1.61.44 1.85 1.85 0 0 1-1.278-.314L13.793 12z" fill="#FF3D00" />
+                    </svg>
+                    <div className="text-left">
+                      <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
+                        GET IT ON
+                      </div>
+                      <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
+                        Google Play
                       </div>
                     </div>
                   </div>
 
-                  {/* Open Typography + Store Badges */}
-                  <div className="flex-1 text-center sm:text-left space-y-2.5">
-                    <div className="flex items-center justify-center sm:justify-start gap-2.5">
-                      <span className="font-mono text-xs font-black text-[#06283d] bg-[#7ee3ce] px-2 py-0.5">
-                        01
-                      </span>
-                      <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                        MOBILE APP
-                      </h3>
-                    </div>
-                    <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
-                      Select The Charger Connect Your Vehicle. Click Start Charging.
-                    </p>
-
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2">
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
-                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                          <path d="M3.609 1.814L13.793 12 3.61 22.186A1.854 1.854 0 0 1 3 20.88V3.12c0-.528.225-.996.609-1.306z" fill="#00E676" />
-                          <path d="M17.18 8.613l-3.387 3.387 3.387 3.387 3.82-2.17a1.69 1.69 0 0 0 0-2.434l-3.82-2.17z" fill="#FFD600" />
-                          <path d="M13.793 12L3.609 1.814A1.85 1.85 0 0 1 4.887 1.5c.57 0 1.13.167 1.61.44l10.683 6.073-3.387 3.387z" fill="#00B0FF" />
-                          <path d="M13.793 12l3.387 3.387L6.497 21.46a2.825 2.825 0 0 1-1.61.44 1.85 1.85 0 0 1-1.278-.314L13.793 12z" fill="#FF3D00" />
-                        </svg>
-                        <div className="text-left">
-                          <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
-                            GET IT ON
-                          </div>
-                          <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
-                            Google Play
-                          </div>
-                        </div>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
+                    <svg className="w-4 h-4 shrink-0 fill-white" viewBox="0 0 24 24">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1 .08 2.02-.48 2.63-1.23z" />
+                    </svg>
+                    <div className="text-left">
+                      <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
+                        Download on the
                       </div>
-
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
-                        <svg className="w-4 h-4 shrink-0 fill-white" viewBox="0 0 24 24">
-                          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1 .08 2.02-.48 2.63-1.23z" />
-                        </svg>
-                        <div className="text-left">
-                          <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
-                            Download on the
-                          </div>
-                          <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
-                            App Store
-                          </div>
-                        </div>
+                      <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
+                        App Store
                       </div>
                     </div>
                   </div>
                 </div>
-
-                {/* Row 2: JUST - PLUG & CHARGE (Open Horizontal Layout — Zero Box Card) */}
-                <div className="py-8 sm:py-10 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 group">
-                  {/* Skewed Neon AUTO CHARGE Emblem */}
-                  <div className="shrink-0 w-36 sm:w-44 flex items-center justify-center">
-                    <div className="relative group-hover:scale-105 transition-transform duration-300">
-                      <span className="block text-right text-[9px] font-display font-black italic tracking-widest text-[#06283d] mb-0.5 pr-1">
-                        EVION
-                      </span>
-                      <div className="-skew-x-12 px-4 py-2 bg-[#06121d] border-2 border-white shadow-[0_12px_28px_rgba(6,40,61,0.35)]">
-                        <span className="font-display font-black italic text-xl sm:text-2xl tracking-wide text-[#7ee3ce] uppercase block whitespace-nowrap">
-                          AUTO CHARGE
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Open Typography */}
-                  <div className="flex-1 text-center sm:text-left space-y-2">
-                    <div className="flex items-center justify-center sm:justify-start gap-2.5">
-                      <span className="font-mono text-xs font-black text-[#06283d] bg-[#7ee3ce] px-2 py-0.5">
-                        02
-                      </span>
-                      <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                        JUST - PLUG &amp; CHARGE
-                      </h3>
-                    </div>
-                    <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
-                      Avoid The Hassle Just Start Charging!
-                    </p>
-                  </div>
                 </div>
               </div>
 
-              {/* Right 5 Columns: Preserved RFID CARD Design (White Card Background) */}
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl bg-white border border-white/80 px-6 sm:px-8 pt-9 pb-8 flex flex-col items-center text-center shadow-[0_20px_50px_rgba(6,40,61,0.22)] group hover:border-[#7ee3ce] transition-all duration-300 relative overflow-hidden">
-                  {/* Official EVION Dual RFID Smart Cards */}
-                  <div className="h-32 sm:h-36 w-full flex items-center justify-center mb-6 relative">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,180,216,0.16),transparent_70%)] blur-lg pointer-events-none" />
-                    <Image
-                      src="/images/evion-rfid-card-transparent.png"
-                      alt="Official EVION Dual RFID Smart Cards"
-                      width={1024}
-                      height={652}
-                      className="w-44 sm:w-48 h-auto object-contain -rotate-6 group-hover:rotate-0 group-hover:scale-105 drop-shadow-[0_14px_24px_rgba(0,0,0,0.24)] transition-all duration-500 relative z-10"
-                    />
-                  </div>
+              {/* Column 2: JUST - PLUG & CHARGE (Reveals individually on scroll in mobile) */}
+              <div
+                ref={(el) => {
+                  chargeModeRefs.current.auto = el;
+                }}
+                data-charge-mode="auto"
+                className="fade-up"
+              >
+                <div
+                  onMouseEnter={() => setActiveChargeMode("auto")}
+                  onClick={() => setActiveChargeMode("auto")}
+                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 md:pt-0 md:border-t-0 md:pr-6 md:border-r md:border-white/25 group cursor-pointer transition-all duration-500 ${
+                    activeChargeMode === "auto" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                  }`}
+                >
+                {/* Giant Editorial Watermark Numeral */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-4 left-1/2 -translate-x-1/2 font-display font-black text-[124px] sm:text-[148px] leading-none select-none pointer-events-none transition-colors duration-500 ${
+                    activeChargeMode === "auto" ? "text-white/22" : "text-white/10"
+                  }`}
+                >
+                  02
+                </span>
 
-                  <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-wide text-neutral-800">
-                    RFID CARD
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-2.5">
-                    Connect Your Vehicle
-                    <br />
-                    Tap Your RFID Card To Start
-                  </p>
+                {/* Minimalist Auto Charge Stage Floating Directly */}
+                <div className="h-52 sm:h-56 w-full flex flex-col items-center justify-center mb-6 relative z-10">
+                  {/* Soft Breathing Halo Ring */}
+                  <div className="w-40 h-40 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.34),transparent_70%)] border border-white/40 animate-autocharge-breath pointer-events-none absolute" />
+
+                  {/* Sleek Skewed AUTO CHARGE Emblem with Periodic Light Sheen */}
+                  <div
+                    className={`relative z-10 transition-transform duration-500 ${
+                      activeChargeMode === "auto" ? "scale-105" : "group-hover:scale-[1.03]"
+                    }`}
+                  >
+                    <span className="block text-right text-[10px] font-display font-black italic tracking-widest text-[#06283d] mb-1 pr-1">
+                      EVION
+                    </span>
+                    <div className="relative -skew-x-12 px-6 py-3 bg-[#041826] border-2 border-white shadow-[0_14px_30px_rgba(6,40,61,0.38)] overflow-hidden">
+                      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-autocharge-sheen pointer-events-none" />
+                      <span className="relative z-10 font-display font-black italic text-2xl sm:text-3xl tracking-wide text-[#7ee3ce] uppercase flex items-center gap-2 whitespace-nowrap">
+                        <Zap className="w-5 h-5 text-[#7ee3ce] fill-[#7ee3ce] shrink-0" />
+                        <span>AUTO CHARGE</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Cut-Paper Arrow Tag */}
+                <span
+                  className="inline-block pl-3.5 pr-6 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-[#06283d] bg-[#7ee3ce] mb-3 shadow-xs"
+                  style={{ clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)" }}
+                >
+                  02 • ZERO HASSLE
+                </span>
+                <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                  JUST - PLUG &amp; CHARGE
+                </h3>
+                <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs">
+                  Avoid The Hassle Just Start Charging!
+                </p>
+
+                {/* Open Editorial Micro Flow (No Box) */}
+                <div className="pt-5 inline-flex items-center justify-center gap-2 text-[11px] font-mono font-black uppercase tracking-wider text-[#06283d]">
+                  <span>Plug In</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
+                  <span>Auto Auth</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
+                  <span className="text-white">Charge</span>
+                </div>
+                </div>
+              </div>
+
+              {/* Column 3: RFID CARD (Reveals individually on scroll in mobile) */}
+              <div
+                ref={(el) => {
+                  chargeModeRefs.current.rfid = el;
+                }}
+                data-charge-mode="rfid"
+                className="fade-up"
+              >
+                <div
+                  onMouseEnter={() => setActiveChargeMode("rfid")}
+                  onClick={() => setActiveChargeMode("rfid")}
+                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 md:pt-0 md:border-t-0 group cursor-pointer transition-all duration-500 ${
+                    activeChargeMode === "rfid" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                  }`}
+                >
+                {/* Giant Editorial Watermark Numeral */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-4 left-1/2 -translate-x-1/2 font-display font-black text-[124px] sm:text-[148px] leading-none select-none pointer-events-none transition-colors duration-500 ${
+                    activeChargeMode === "rfid" ? "text-white/22" : "text-white/10"
+                  }`}
+                >
+                  03
+                </span>
+
+                {/* Official EVION Dual RFID Smart Cards Floating Over Soft NFC Ring */}
+                <div className="h-52 sm:h-56 w-full flex items-center justify-center mb-6 relative z-10">
+                  <div className="w-40 h-40 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.30),transparent_70%)] border border-white/30 animate-autocharge-breath pointer-events-none absolute" />
+                  <Image
+                    src="/images/evion-rfid-card-transparent.png"
+                    alt="Official EVION Dual RFID Smart Cards"
+                    width={1024}
+                    height={652}
+                    className={`w-48 sm:w-56 h-auto object-contain drop-shadow-[0_20px_30px_rgba(6,40,61,0.42)] transition-all duration-500 relative z-10 ${
+                      activeChargeMode === "rfid" ? "rotate-0 scale-105" : "-rotate-6 group-hover:rotate-0 group-hover:scale-105"
+                    }`}
+                  />
+                </div>
+
+                {/* Cut-Paper Arrow Tag */}
+                <span
+                  className="inline-block pl-3.5 pr-6 py-1 font-mono text-[11px] font-black uppercase tracking-wider text-[#06283d] bg-[#7ee3ce] mb-3 shadow-xs"
+                  style={{ clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%)" }}
+                >
+                  03 • TAP &amp; GO
+                </span>
+                <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                  RFID CARD
+                </h3>
+                <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs">
+                  Connect Your Vehicle. Tap Your RFID Card To Start.
+                </p>
+
+                <div className="pt-5 text-[11px] font-mono font-black uppercase tracking-wider text-[#06283d]">
+                  Tap &amp; Go <span className="text-white">• Fleet Ready</span>
+                </div>
                 </div>
               </div>
             </div>
@@ -1228,11 +1423,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 Franchise Hubs
               </h5>
               <ul className="space-y-2 text-xs text-neutral-600">
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">70 / 30 Revenue-Share Model</Link></li>
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FOCO (Franchise Owned, Company Operated)</Link></li>
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">COCO (Company Owned, Company Operated)</Link></li>
+                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FICO-JV</Link></li>
+                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FOCO</Link></li>
+                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">COCO</Link></li>
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">SBI EV Mitra Loan Support</Link></li>
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">Turnkey Site Feasibility Survey</Link></li>
+                <li><Link href="/franchise#apply" className="hover:text-[#00b4d8] transition-colors">Do you have land ?</Link></li>
               </ul>
             </div>
 
