@@ -19,6 +19,7 @@ import {
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import FloatingHeader from "@/components/FloatingHeader";
+import { observeScrollReveals } from "@/lib/scrollReveal";
 
 /* -------------------------------------------------------------------------- */
 /* Authentic Normal Torn-Paper Contours & Freeform Paper Cutouts              */
@@ -172,30 +173,7 @@ export default function ServicePage() {
   const archClipId = useId().replace(/[^a-zA-Z0-9]/g, "_");
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    const els = document.querySelectorAll(".fade-up, .fade-up-slow");
-    els.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        requestAnimationFrame(() => el.classList.add("in-view"));
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
+    return observeScrollReveals(0.06);
   }, []);
 
   return (
@@ -243,7 +221,7 @@ export default function ServicePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 pb-12 sm:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Open Typography Field (Zero Boxes) */}
-            <div className="lg:col-span-7 space-y-6 fade-up">
+            <div className="lg:col-span-7 space-y-6 reveal-left">
               {/* Slanted Hand-Cut Kirigami Flag Eyebrow */}
               <div
                 className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
@@ -261,7 +239,7 @@ export default function ServicePage() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
                 EVION handles every step of a charging station, from finding the site to running it
                 day and night. Partners invest; we do the rest.
               </p>
@@ -296,7 +274,7 @@ export default function ServicePage() {
             </div>
 
             {/* Right: Kirigami Arch Photo Mask + Charger Silhouette Diorama */}
-            <div className="lg:col-span-5 relative flex justify-center lg:justify-end fade-up-slow fade-delay-1">
+            <div className="lg:col-span-5 relative flex justify-center lg:justify-end reveal-tilt-right fade-delay-1">
               <div className="relative w-full max-w-[380px] sm:max-w-[420px] h-[380px] sm:h-[430px]">
                 <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
                   <defs>
@@ -329,7 +307,7 @@ export default function ServicePage() {
                 </div>
 
                 {/* Overlapping Free-Cut 120kW Charger Silhouette Peeking Over Foreground */}
-                <div className="absolute -bottom-6 -left-6 sm:-left-10 w-36 sm:w-44 h-48 sm:h-56 pointer-events-none z-20">
+                <div className="absolute -bottom-6 -left-6 sm:-left-10 w-36 sm:w-44 h-48 sm:h-56 pointer-events-none z-20 animate-float-gentle">
                   <Image
                     src="/images/evion-dc-dual-gun-charger.png"
                     alt="EVION 120 kW DC Fast Charger"
@@ -366,7 +344,7 @@ export default function ServicePage() {
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Open Section Heading */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b-2 border-neutral-300/75 fade-up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b-2 border-neutral-300/75 reveal-left">
             <div>
               <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
                 END-TO-END CAPABILITIES
@@ -375,7 +353,7 @@ export default function ServicePage() {
                 Our Services
               </h2>
             </div>
-            <p className="text-xs sm:text-sm font-sans text-neutral-500 max-w-sm">
+            <p className="text-xs sm:text-sm font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
               Six core pillars powering every EVION charging hub across Kerala and India.
             </p>
           </div>
@@ -387,13 +365,14 @@ export default function ServicePage() {
               return (
                 <div
                   key={svc.num}
-                  className={`group flex items-start gap-6 sm:gap-8 fade-up ${idx % 2 === 1 ? "md:translate-y-6" : ""
-                    }`}
+                  className={`group flex items-start gap-6 sm:gap-8 ${
+                    idx % 2 === 0 ? "reveal-left" : "reveal-right"
+                  } ${idx % 2 === 1 ? "md:translate-y-6" : ""}`}
                 >
                   {/* Layered Double-Circle Outlined Sticker Badge (EVION Brand Palette) */}
                   <div className="relative shrink-0 w-[74px] h-[72px] sm:w-[84px] sm:h-[82px] mt-0.5">
-                    <div className="absolute bottom-0 right-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-[#06283d] bg-[#7ee3ce]" />
-                    <div className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-[#06283d] bg-[#00b4d8] flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                    <div className="absolute bottom-0 right-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-[#052436] bg-[#052436]" />
+                    <div className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-[2.5px] border-[#052436] bg-[#00b4d8] flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                       <Icon
                         className="w-7 h-7 sm:w-8 sm:h-8 text-white"
                         strokeWidth={2.4}
@@ -412,7 +391,7 @@ export default function ServicePage() {
                         {svc.num}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed">
+                    <p className="text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed text-justify">
                       {svc.text}
                     </p>
                   </div>
@@ -448,7 +427,7 @@ export default function ServicePage() {
           />
         </svg>
 
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 reveal-zoom">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
             <div>
               <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
@@ -557,14 +536,14 @@ export default function ServicePage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 fade-up">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal-zoom">
             <span className="text-xs font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block">
               HARDWARE &amp; SITE CONFIGURATION
             </span>
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white mt-1">
               Standard Station
             </h2>
-            <p className="text-xs sm:text-sm font-sans text-white/70 mt-2">
+            <p className="text-xs sm:text-sm font-sans text-white/70 mt-2 max-w-md mx-auto text-justify">
               Every standard EVION site is engineered around a unified 120 kW footprint.
             </p>
           </div>
@@ -572,7 +551,7 @@ export default function ServicePage() {
           {/* Exploded Radial Callouts Flanking Free-Floating Charger Cutout (Zero Boxes!) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             {/* Left 4 Callout Stems */}
-            <div className="lg:col-span-4 space-y-8 fade-up">
+            <div className="lg:col-span-4 space-y-8 reveal-left">
               {STANDARD_STATION_SPECS.slice(0, 4).map((spec, idx) => (
                 <div
                   key={spec}
@@ -589,13 +568,13 @@ export default function ServicePage() {
             </div>
 
             {/* Center Free-Floating Charger Cutout */}
-            <div className="lg:col-span-4 flex flex-col items-center justify-center relative py-4 fade-up-slow">
+            <div className="lg:col-span-4 flex flex-col items-center justify-center relative py-4 reveal-zoom">
               {/* Soft Paper-Cut Radial Halo Behind Charger (Circular Cutout) */}
               <div
                 className="w-64 h-64 sm:w-80 sm:h-80 bg-[#00b4d8]/25 absolute pointer-events-none"
                 style={{ clipPath: TORN_DISC_CLIP }}
               />
-              <div className="relative w-60 sm:w-72 h-80 sm:h-96 z-10">
+              <div className="relative w-60 sm:w-72 h-80 sm:h-96 z-10 animate-float-gentle">
                 <Image
                   src="/images/evion-dc-dual-gun-charger.png"
                   alt="Standard 120 kW DC Fast Charger Station"
@@ -610,7 +589,7 @@ export default function ServicePage() {
             </div>
 
             {/* Right 4 Callout Stems */}
-            <div className="lg:col-span-4 space-y-8 fade-up fade-delay-1">
+            <div className="lg:col-span-4 space-y-8 reveal-right fade-delay-1">
               {STANDARD_STATION_SPECS.slice(4, 8).map((spec, idx) => (
                 <div
                   key={spec}
@@ -643,14 +622,14 @@ export default function ServicePage() {
         className="bg-[#7ee3ce] text-[#06283d] py-16 sm:py-24 relative overflow-hidden"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="max-w-2xl mb-14 sm:mb-16 fade-up">
+          <div className="max-w-2xl mx-auto md:mx-0 mb-14 sm:mb-16 reveal-left">
             <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#06283d]/75 block">
               DRIVER EXPERIENCE
             </span>
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#06283d] mt-1">
               How charging works
             </h2>
-            <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2">
+            <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2 text-justify">
               Four simple steps from arrival to departure.
             </p>
           </div>
@@ -659,10 +638,18 @@ export default function ServicePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 relative">
             {CHARGING_STEPS.map((s, idx) => {
               const Icon = s.icon;
+              const stepReveal =
+                idx === 0
+                  ? "reveal-tilt"
+                  : idx === 1
+                    ? "reveal-zoom fade-delay-1"
+                    : idx === 2
+                      ? "reveal-tilt-right fade-delay-2"
+                      : "reveal-zoom fade-delay-3";
               return (
                 <div
                   key={s.step}
-                  className={`flex flex-col items-start fade-up ${idx === 1
+                  className={`flex flex-col items-start ${stepReveal} ${idx === 1
                     ? "lg:mt-8"
                     : idx === 2
                       ? "lg:mt-16"
@@ -690,7 +677,7 @@ export default function ServicePage() {
 
                   {/* Open Step Copy */}
                   <div className="border-t-2 border-[#06283d]/25 pt-4 w-full">
-                    <p className="font-montserrat font-extrabold text-xl sm:text-2xl leading-snug text-[#06283d]">
+                    <p className="font-montserrat font-extrabold text-xl sm:text-2xl leading-snug text-[#06283d] text-justify">
                       {s.text}
                     </p>
                   </div>
@@ -700,7 +687,7 @@ export default function ServicePage() {
           </div>
 
           {/* Perforated Open Strip: Accepted Connectors & Payment Methods */}
-          <div className="mt-16 sm:mt-24 pt-8 border-t-2 border-dashed border-[#06283d]/30 flex flex-col md:flex-row md:items-center justify-between gap-6 fade-up">
+          <div className="mt-16 sm:mt-24 pt-8 border-t-2 border-dashed border-[#06283d]/30 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal-left">
             <div>
               <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#06283d]/70 block">
                 COMPATIBILITY &amp; CHECKOUT
@@ -720,7 +707,7 @@ export default function ServicePage() {
           </div>
 
           {/* Open Call-to-Action Links */}
-          <div className="mt-14 pt-8 border-t border-[#06283d]/15 flex flex-col sm:flex-row items-center justify-between gap-6 fade-up">
+          <div className="mt-14 pt-8 border-t border-[#06283d]/15 flex flex-col sm:flex-row items-center justify-between gap-6 reveal-zoom">
             <Link
               href="/franchise"
               className="group inline-flex items-center gap-3 font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d] hover:text-white transition-colors"

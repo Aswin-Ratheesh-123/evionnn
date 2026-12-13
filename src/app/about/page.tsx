@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
+import { observeScrollReveals } from "@/lib/scrollReveal";
 
 /* -------------------------------------------------------------------------- */
 /* High-Detail Multi-Layer Torn-Paper Horizon Contours & Cutout Silhouettes   */
@@ -308,30 +309,7 @@ export default function AboutPage() {
   const [linkedInNotice, setLinkedInNotice] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    const els = document.querySelectorAll(".fade-up, .fade-up-slow");
-    els.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        requestAnimationFrame(() => el.classList.add("in-view"));
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
+    return observeScrollReveals(0.06);
   }, []);
 
   const handleLinkedInClick = () => {
@@ -393,7 +371,7 @@ export default function AboutPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 pb-10 sm:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Open Typography Field (Zero Boxes) */}
-            <div className="lg:col-span-7 space-y-6 fade-up">
+            <div className="lg:col-span-7 space-y-6 reveal-left">
               {/* Hand-Cut Notched Paper Tape Eyebrow */}
               <div
                 className="inline-block bg-[#06283d]/80 text-[#7ee3ce] font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-2 shadow-md"
@@ -411,7 +389,7 @@ export default function AboutPage() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-white/95 font-medium leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg lg:text-xl text-white/95 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
                 EVION Charging Private Limited is a Kerala-based EV charging company. We design,
                 install, run and monitor DC fast-charging stations, so EV drivers can charge with
                 confidence and partners can own a share of India&apos;s charging network. We start in
@@ -440,7 +418,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right Non-Rectangular Torn Paper Shard Diorama */}
-            <div className="lg:col-span-5 relative flex justify-center lg:justify-end fade-up-slow fade-delay-1">
+            <div className="lg:col-span-5 relative flex justify-center lg:justify-end reveal-tilt-right fade-delay-1">
               <div className="relative w-full max-w-[380px] sm:max-w-[430px]">
                 {/* Mint Decorative Offset Torn Layer Behind */}
                 <div
@@ -504,7 +482,7 @@ export default function AboutPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left: Organic Torn-Arch Silhouette for Founder Portrait (No Box!) */}
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-start fade-up">
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-start reveal-tilt">
               <div className="relative w-full max-w-[330px] sm:max-w-[370px]">
                 {/* Secondary Pale Cyan Torn Arch Offset Behind */}
                 <div
@@ -566,7 +544,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right: Our Story + Founder Line Open Editorial Flow */}
-            <div className="lg:col-span-7 space-y-8 fade-up fade-delay-1">
+            <div className="lg:col-span-7 space-y-8 reveal-right fade-delay-1">
               <div className="space-y-4">
                 <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#00b4d8] block">
                   OUR STORY
@@ -577,7 +555,7 @@ export default function AboutPage() {
                 </h2>
               </div>
 
-              <p className="text-base sm:text-lg lg:text-xl text-neutral-600 leading-relaxed">
+              <p className="text-base sm:text-lg lg:text-xl text-neutral-600 leading-relaxed text-justify">
                 EVION was founded by{" "}
                 <strong className="font-bold text-neutral-800">Sayanth Suresh</strong>, a mechanical
                 engineer who chose entrepreneurship straight after his degree. He began in retail in
@@ -620,7 +598,7 @@ export default function AboutPage() {
       {/* 4. COMPANY FACTS STRIP (Open Perforated Ledger — Zero Boxes)        */}
       {/* =================================================================== */}
       <section className="bg-[#f1f6fa] py-14 sm:py-20 relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 reveal-zoom">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-neutral-300/80">
             <div>
               <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
@@ -682,7 +660,7 @@ export default function AboutPage() {
                 "linear-gradient(122deg, transparent 44%, rgba(0,0,0,0.16) 46.5%, rgba(255,255,255,0.45) 47.5%, transparent 50%)",
             }}
           />
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 reveal-left">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
               <div className="lg:col-span-4">
                 <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#06283d] block mb-2">
@@ -695,7 +673,7 @@ export default function AboutPage() {
                 </h2>
               </div>
               <div className="lg:col-span-8 lg:pt-4">
-                <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-white drop-shadow-xs max-w-4xl">
+                <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-white drop-shadow-xs max-w-4xl mx-auto text-justify">
                   To build an EV charging network people can trust: stations that are easy to find,
                   easy to use, clearly priced and always supported, run in partnership with local
                   investors and site owners.
@@ -715,10 +693,10 @@ export default function AboutPage() {
           className="-mb-[1px]"
         />
         <div className="bg-[#7ee3ce] text-[#06283d] py-14 sm:py-20 relative overflow-hidden">
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 reveal-right">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
               <div className="lg:col-span-8 order-2 lg:order-1">
-                <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-[#06283d] max-w-4xl">
+                <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-[#06283d] max-w-4xl mx-auto text-justify">
                   To become India&apos;s most reliable partner-owned EV charging network, growing
                   from 25 stations in Kerala to 500 stations across India.
                 </p>
@@ -747,7 +725,7 @@ export default function AboutPage() {
           className="-mb-[1px]"
         />
         <div className="bg-[#06283d] text-white py-14 sm:py-20 relative overflow-hidden">
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 text-center relative z-10 fade-up">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 text-center relative z-10 reveal-zoom">
             <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#7ee3ce] block mb-4">
               BRAND LINE
             </span>
@@ -774,14 +752,14 @@ export default function AboutPage() {
         />
 
         {/* Intro Heading Directly on White Sheet */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-12 fade-up">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-12 reveal-left">
           <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
             OUR FIVE PROMISES
           </span>
           <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
             What we stand for
           </h2>
-          <div className="w-16 h-1.5 bg-[#00b4d8] mt-3" />
+          <div className="w-16 h-1.5 bg-[#00b4d8] mt-3 reveal-line" />
         </div>
 
         {/* 5 Layered Torn-Paper Strata Stacked Seamlessly */}
@@ -816,7 +794,11 @@ export default function AboutPage() {
                     {item.num}
                   </span>
 
-                  <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 fade-up">
+                  <div
+                    className={`max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 ${
+                      item.alignRight ? "reveal-right" : "reveal-left"
+                    }`}
+                  >
                     <div
                       className={`flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 ${
                         item.alignRight
@@ -848,7 +830,7 @@ export default function AboutPage() {
                       </div>
 
                       {/* Open Typographic Promise Statement */}
-                      <div className="flex-1 max-w-2xl">
+                      <div className="flex-1 max-w-2xl mx-auto">
                         <h3
                           className={`font-display font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight leading-none ${
                             item.textDark ? "text-neutral-800" : "text-white"
@@ -857,7 +839,7 @@ export default function AboutPage() {
                           {item.title}
                         </h3>
                         <p
-                          className={`text-base sm:text-lg lg:text-xl font-medium mt-2.5 leading-relaxed ${
+                          className={`text-base sm:text-lg lg:text-xl font-medium mt-2.5 leading-relaxed text-justify ${
                             item.textDark ? "text-neutral-600" : "text-white/95"
                           }`}
                         >
@@ -886,7 +868,7 @@ export default function AboutPage() {
           className="-mb-[1px]"
         />
 
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24 relative z-10 fade-up">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24 relative z-10 reveal-zoom">
           <span className="text-xs font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block mb-8 text-center">
             CHARGE WHILE YOU...
           </span>

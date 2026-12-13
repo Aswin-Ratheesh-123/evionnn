@@ -19,6 +19,7 @@ import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
+import { observeScrollReveals } from "@/lib/scrollReveal";
 
 // Centralized contact config — replace placeholder URLs/numbers when finalized by EVION
 const CONTACT_DETAILS = {
@@ -70,30 +71,7 @@ export default function ContactPage() {
   const [pendingNotice, setPendingNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    const els = document.querySelectorAll(".fade-up, .fade-up-slow");
-    els.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        requestAnimationFrame(() => el.classList.add("in-view"));
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
+    return observeScrollReveals(0.08);
   }, []);
 
   const handlePlaceholderClick = (label: string) => {
@@ -125,7 +103,7 @@ export default function ContactPage() {
       <section className="relative bg-[#00b4d8] text-white pt-28 sm:pt-32 pb-8 sm:pb-12 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3 fade-up">
+            <div className="lg:col-span-7 space-y-3 reveal-left">
               <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
                 CONTACT EVION • SUPPORT &amp; HEAD OFFICE
               </span>
@@ -137,7 +115,7 @@ export default function ContactPage() {
               </h1>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-2 divide-x divide-white/25 border-y border-white/25 py-3 fade-up fade-delay-1">
+            <div className="lg:col-span-5 grid grid-cols-2 divide-x divide-white/25 border-y border-white/25 py-3 reveal-right fade-delay-1">
               <div className="pr-4">
                 <div className="font-display font-black text-xl sm:text-2xl text-white">
                   24x7 Desk
@@ -174,9 +152,9 @@ export default function ContactPage() {
           )}
 
           {/* 3. Direct Contact Channels & Head Office Info (Unboxed Editorial Grid) */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start fade-up">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Column: Phone, WhatsApp, Email, Address & Hours */}
-            <div className="lg:col-span-6 space-y-8">
+            <div className="lg:col-span-6 space-y-8 reveal-left">
               <div>
                 <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
                   DIRECT CHANNELS
@@ -184,7 +162,7 @@ export default function ContactPage() {
                 <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-neutral-700 mt-1">
                   Reach Us Directly
                 </h2>
-                <p className="text-xs text-neutral-500 mt-1">
+                <p className="text-xs text-neutral-500 mt-1 text-justify">
                   Final official handles, store URLs, and branch details marked below are ready to be updated once confirmed.
                 </p>
               </div>
@@ -267,7 +245,7 @@ export default function ContactPage() {
                       <p className="text-sm font-bold text-neutral-800">
                         {CONTACT_DETAILS.officeCompany}
                       </p>
-                      <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                      <p className="text-xs sm:text-sm text-neutral-600 mt-0.5 text-justify">
                         {CONTACT_DETAILS.officeAddress}
                       </p>
                     </div>
@@ -363,7 +341,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right Column: Interactive Head Office Map + Quick Message Papercut Card */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-6 reveal-right fade-delay-1">
               {/* Head Office Map in Torn Paper Card */}
               <TornPaperCard
                 variant={2}
@@ -414,7 +392,7 @@ export default function ContactPage() {
                       <h3 className="font-display font-black text-xl uppercase text-neutral-800">
                         Message Received
                       </h3>
-                      <p className="text-xs text-neutral-600 max-w-sm mx-auto">
+                      <p className="text-xs text-neutral-600 max-w-sm mx-auto text-justify">
                         Thank you, <strong>{name || "there"}</strong>. Our team will respond to your message about <strong>{topic}</strong> shortly.
                       </p>
                       <button

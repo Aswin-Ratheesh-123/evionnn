@@ -231,7 +231,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
   };
 
   return (
-    <section id="calculator" className="py-12 sm:py-16 relative fade-up">
+    <section id="calculator" className="py-12 sm:py-16 relative reveal-zoom">
       <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 text-xs font-sans font-bold tracking-widest uppercase text-[#00b4d8] mb-2">
           <Calculator className="w-3.5 h-3.5" />
@@ -249,12 +249,12 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
         innerBgClassName="bg-white"
         shadowClassName="drop-shadow-[0_14px_30px_rgba(0,180,216,0.16)]"
       >
-        <div className="px-5 pt-7 pb-7 sm:px-8 sm:pt-10 sm:pb-10 lg:px-10 lg:pt-12 lg:pb-12">
+        <div className="px-5 pt-12 pb-12 sm:px-8 sm:pt-14 sm:pb-14 lg:px-10 lg:pt-16 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: 7 Specification Inputs */}
             <div className="lg:col-span-5 space-y-5">
               {/* 1. Model */}
-              <div className="pt-2 sm:pt-3">
+              <div className="pt-3 sm:pt-4">
                 <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                   1. Partnership Model
                 </label>
@@ -534,8 +534,8 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
               </div>
 
               {/* CTA & Disclaimer */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1 pb-2 sm:pb-3">
-                <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 pb-4 sm:pb-5">
+                <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md mx-auto sm:mx-0 text-justify">
                   For the first 12 months only, investor receives either 10% of their total investment or the actual profit for that year, whichever is higher. Only the higher amount is paid, not both. From Year 2 onwards, returns are based on actual profit only. (Excluding taxes and statutory charges.)
                 </p>
                 {onApplyWithPlan && (

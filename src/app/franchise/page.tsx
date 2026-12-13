@@ -22,6 +22,7 @@ import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import RoiCalculator, { RoiModel } from "@/components/RoiCalculator";
 import FloatingHeader from "@/components/FloatingHeader";
+import { observeScrollReveals } from "@/lib/scrollReveal";
 
 type ModelTab = "cards" | "matrix" | "roles";
 type DocCategory = "All" | "KYC" | "Site & Power" | "Bank Loan" | "Agreement";
@@ -97,7 +98,6 @@ const PARTNER_STEPS = [
     icon: Phone,
     badgeBg: "#00b4d8",
     badgeText: "#ffffff",
-    circleBg: "#ffcb05",
     variant: 1 as const,
   },
   {
@@ -107,7 +107,6 @@ const PARTNER_STEPS = [
     icon: Building2,
     badgeBg: "#06283d",
     badgeText: "#7ee3ce",
-    circleBg: "#9bc935",
     variant: 2 as const,
   },
   {
@@ -117,7 +116,6 @@ const PARTNER_STEPS = [
     icon: Wrench,
     badgeBg: "#0086a8",
     badgeText: "#ffffff",
-    circleBg: "#7ee3ce",
     variant: 3 as const,
   },
   {
@@ -127,7 +125,6 @@ const PARTNER_STEPS = [
     icon: CheckCircle2,
     badgeBg: "#7ee3ce",
     badgeText: "#06283d",
-    circleBg: "#00b4d8",
     variant: 4 as const,
   },
 ];
@@ -167,32 +164,9 @@ export default function FranchisePage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Scroll animation observer (matching ChargeZoneHome.tsx)
+  // Scroll animation observer
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    const els = document.querySelectorAll(".fade-up, .fade-up-slow");
-    els.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        requestAnimationFrame(() => el.classList.add("in-view"));
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
+    return observeScrollReveals(0.08);
   }, []);
 
   const scrollToApply = (modelChoice?: string) => {
@@ -235,13 +209,13 @@ export default function FranchisePage() {
       <section className="relative bg-[#00b4d8] text-white pt-28 sm:pt-32 pb-8 sm:pb-12 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4 fade-up">
+            <div className="lg:col-span-7 space-y-4 reveal-left">
               <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
                 PARTNER WITH EVION • FRANCHISE &amp; INVEST
               </span>
               <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98]">
                 Own a share of India&apos;s EV charging network.{" "}
-                <span className="text-[#7ee3ce] block sm:inline">
+                <span className="text-white block sm:inline">
                   We build it, run it and keep it charging.
                 </span>
               </h1>
@@ -264,7 +238,7 @@ export default function FranchisePage() {
             </div>
 
             {/* Open Unboxed Editorial Stat Strip */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-y border-white/25 py-4 fade-up fade-delay-1">
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-y border-white/25 py-4 reveal-right fade-delay-1">
               {[
                 { val: "₹21.66 L", label: "" },
                 { val: "10% Min.", label: "Assured Return" },
@@ -295,7 +269,7 @@ export default function FranchisePage() {
       <main className="bg-[#f1f6fa]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
           {/* 3. Partnership Models & Compact Switcher */}
-          <section id="models" className="space-y-6 fade-up">
+          <section id="models" className="space-y-6 reveal-zoom">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
@@ -531,15 +505,15 @@ export default function FranchisePage() {
           />
 
           {/* Footnote + Open Editorial Assured Return Callout */}
-          <div className="space-y-4 fade-up">
-            <p className="text-[11px] text-neutral-500 italic">
+          <div className="space-y-4 reveal-left">
+            <p className="text-[11px] text-neutral-500 italic text-justify">
               *Standard 120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.
             </p>
 
             <div className="border-l-4 border-[#00b4d8] pl-4 sm:pl-6 py-1.5">
-              <div className="flex items-start gap-3 max-w-4xl">
+              <div className="flex items-start gap-3 max-w-4xl mx-auto lg:mx-0">
                 <ShieldCheck className="w-5 h-5 text-[#00b4d8] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed text-justify">
                   <strong className="font-display font-black uppercase tracking-wide text-neutral-800 mr-1.5">
                     Assured Return Guarantee:
                   </strong>
@@ -551,7 +525,7 @@ export default function FranchisePage() {
           </div>
 
           {/* 5. How to Become a Partner + Documents Checklist (Unboxed Timeline & Ruled Index) */}
-          <section id="steps" className="space-y-12 fade-up">
+          <section id="steps" className="space-y-12 reveal-left">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-300/80 pb-4">
               <div>
                 <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
@@ -571,6 +545,8 @@ export default function FranchisePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
               {PARTNER_STEPS.map((st, idx) => {
                 const StepIcon = st.icon;
+                const stepAnim =
+                  idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right";
                 return (
                   <TornPaperCard
                     key={st.step}
@@ -579,7 +555,7 @@ export default function FranchisePage() {
                     outerBgClassName="bg-white"
                     innerBgClassName="bg-white"
                     shadowClassName="drop-shadow-[0_10px_22px_rgba(6,40,61,0.10)]"
-                    className={`group transition-transform duration-300 hover:-translate-y-1.5 fade-up fade-delay-${Math.min(6, idx + 1)}`}
+                    className={`group transition-transform duration-300 hover:-translate-y-1.5 ${stepAnim} fade-delay-${Math.min(6, idx + 1)}`}
                   >
                     <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
                       <div className="space-y-4">
@@ -596,15 +572,9 @@ export default function FranchisePage() {
                           </span>
 
                           <div className="relative w-12 h-11 shrink-0">
-                            <div
-                              className="absolute bottom-0 right-0 w-10 h-10 rounded-full border-2 border-neutral-950"
-                              style={{ backgroundColor: st.circleBg }}
-                            />
-                            <div
-                              className="relative w-10 h-10 rounded-full border-2 border-neutral-950 flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-                              style={{ backgroundColor: st.circleBg }}
-                            >
-                              <StepIcon className="w-4 h-4 text-neutral-950" strokeWidth={2.4} />
+                            <div className="absolute bottom-0 right-0 w-10 h-10 rounded-full border-2 border-[#052436] bg-[#052436]" />
+                            <div className="relative w-10 h-10 rounded-full border-2 border-[#052436] bg-[#00b4d8] flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                              <StepIcon className="w-4 h-4 text-white" strokeWidth={2.4} />
                             </div>
                           </div>
                         </div>
@@ -613,7 +583,7 @@ export default function FranchisePage() {
                           <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-800 leading-tight group-hover:text-[#0077b6] transition-colors">
                             {st.title}
                           </h3>
-                          <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
+                          <p className="text-sm text-neutral-600 mt-2 leading-relaxed text-justify">
                             {st.desc}
                           </p>
                         </div>
@@ -686,7 +656,7 @@ export default function FranchisePage() {
           </section>
 
           {/* 6. Partner Enquiry Form */}
-          <section id="apply" className="pt-2 pb-4 fade-up">
+          <section id="apply" className="pt-2 pb-4 reveal-zoom">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left Column: Open Editorial Helpline Context */}
               <div className="lg:col-span-4 space-y-5">
@@ -697,7 +667,7 @@ export default function FranchisePage() {
                   <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
                     Apply to Partner
                   </h2>
-                  <p className="text-sm text-neutral-600 leading-relaxed mt-3">
+                  <p className="text-sm text-neutral-600 leading-relaxed mt-3 text-justify">
                     Share your details and site preference. Our franchise specialists score your location and reach out within 24 hours.
                   </p>
                 </div>
@@ -731,7 +701,7 @@ export default function FranchisePage() {
                   innerBgClassName="bg-white"
                   shadowClassName="drop-shadow-[0_14px_30px_rgba(0,180,216,0.16)]"
                 >
-                  <div className="p-5 sm:p-8">
+                  <div className="px-5 pt-11 pb-11 sm:px-8 sm:pt-14 sm:pb-14">
                     {isSubmitted ? (
                       <div className="py-10 text-center space-y-4">
                         <div className="w-14 h-14 bg-[#00b4d8] text-white flex items-center justify-center mx-auto">
@@ -740,7 +710,7 @@ export default function FranchisePage() {
                         <h3 className="font-display font-black text-2xl sm:text-3xl uppercase text-neutral-800">
                           Thank you. Our team will call you within 24 hours.
                         </h3>
-                        <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+                        <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed text-justify">
                           Your enquiry for <strong>{interest}</strong> ({investmentRange}) has been logged to the EVION CRM. An SMS and WhatsApp confirmation has been sent to <span className="font-sans font-bold text-neutral-800">{mobile}</span>.
                         </p>
                         <button
@@ -753,7 +723,7 @@ export default function FranchisePage() {
                       </div>
                     ) : (
                       <form onSubmit={handleApplySubmit} className="space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 sm:pt-3">
                           <div>
                             <label className="block text-[11px] font-sans font-bold uppercase text-neutral-600 mb-1">
                               Full Name *
@@ -988,7 +958,7 @@ export default function FranchisePage() {
                           </span>
                         </label>
 
-                        <div className="pt-2">
+                        <div className="pt-2 pb-3 sm:pb-4">
                           <PaperCutBox
                             as="button"
                             fillColor="#00b4d8"

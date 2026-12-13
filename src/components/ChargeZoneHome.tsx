@@ -22,6 +22,7 @@ import TornPaperEdge, { TORN_TOP_LINE_PATH, getTornTopClipPath } from "@/compone
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperCard from "@/components/TornPaperCard";
 import FloatingHeader from "@/components/FloatingHeader";
+import { observeScrollReveals } from "@/lib/scrollReveal";
 
 interface ChargeZoneHomeProps {
   onOpenFranchiseModal: () => void;
@@ -214,45 +215,9 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
   const statesTopClip = getTornTopClipPath(52);
 
-  // Luxury Slow Fade-Up Scroll & Entrance Animation Observer
+  // Scroll & Entrance Animation Observer
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll(".fade-up, .fade-up-slow").forEach((el) => {
-        el.classList.add("in-view");
-      });
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
-
-    const elements = document.querySelectorAll(".fade-up, .fade-up-slow");
-    elements.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        requestAnimationFrame(() => {
-          setTimeout(() => el.classList.add("in-view"), 60);
-        });
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
+    return observeScrollReveals(0.08);
   }, []);
 
   // Mobile scroll-linked spotlight for 01 / 02 / 03 in Plug In. Tap. Or Go.
@@ -433,13 +398,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               </div>
 
               {/* Mobile Only: Hero Photo Card Starting in Turquoise Block & Overhanging into Sky Band */}
-              <div className="lg:hidden relative mt-10 mx-auto max-w-[330px] sm:max-w-[360px] -mb-[260px] sm:-mb-[290px] z-40 fade-up-slow">
+              <div className="lg:hidden relative mt-10 mx-auto max-w-[330px] sm:max-w-[360px] -mb-[260px] sm:-mb-[290px] z-40 reveal-tilt">
                 {heroMediaCollage}
               </div>
             </div>
 
             {/* Right Column (Desktop): Hero Media Collage Overhanging the Paper Cut matching OSU Reference */}
-            <div className="hidden lg:flex lg:col-span-6 relative flex-col items-center lg:items-end w-full pt-8 lg:pt-16 xl:pt-24 -mb-[420px] lg:-mb-[450px] xl:-mb-[480px] z-40 pr-0 lg:pr-0 xl:pr-2 fade-up-slow fade-delay-2">
+            <div className="hidden lg:flex lg:col-span-6 relative flex-col items-center lg:items-end w-full pt-8 lg:pt-16 xl:pt-24 -mb-[420px] lg:-mb-[450px] xl:-mb-[480px] z-40 pr-0 lg:pr-0 xl:pr-2 reveal-tilt-right fade-delay-2">
               {heroMediaCollage}
             </div>
           </div>
@@ -542,11 +507,11 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Section Header: Grey Styling */}
-          <div className="mb-8 sm:mb-12 fade-up">
+          <div className="mb-8 sm:mb-12 reveal-left">
             <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-600">
               Why EVION?
             </h2>
-            <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2" />
+            <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2 reveal-line" />
           </div>
 
           {/* 2-Column Arrangement: Left 58% clear for India Gate, Right 42% dedicated for editorial text */}
@@ -555,15 +520,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             <div className="hidden lg:block lg:col-span-6 xl:col-span-7" />
 
             {/* Right Column: Moved far to the right edge */}
-            <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start lg:items-end">
-              <div className="w-full max-w-lg xl:max-w-xl space-y-8 sm:space-y-10 fade-up fade-delay-1">
+            <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-center lg:items-end">
+              <div className="w-full max-w-lg xl:max-w-xl mx-auto space-y-8 sm:space-y-10 reveal-right fade-delay-1">
                 {/* Lead Editorial Paragraph in Grey */}
                 <div className="space-y-3">
-                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-medium">
-                    <strong className="font-bold text-neutral-700">
-                      Ranked No. 1 for High-Speed EV Infrastructure and Arterial Network Reliability across Kerala
-                    </strong>{" "}
-                    (Clean Mobility Index, 2026), EVION is a place that&apos;s big on opportunity and making a difference. There are countless reasons to join the EVION franchise family, and we can&apos;t wait to welcome you as a hub partner so you can make meaningful returns and build Kerala&apos;s clean energy future.
+                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal text-justify">
+                    Ranked No. 1 for High-Speed EV Infrastructure and Arterial Network Reliability across Kerala (Clean Mobility Index, 2026), EVION is a place that&apos;s big on opportunity and making a difference. There are countless reasons to join the EVION franchise family, and we can&apos;t wait to welcome you as a hub partner so you can make meaningful returns and build Kerala&apos;s clean energy future.
                   </p>
                 </div>
 
@@ -632,25 +594,22 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Section Header: Aligned Upper-Right above Taj Mahal */}
-          <div className="mb-6 sm:mb-10 flex flex-col items-end text-right fade-up">
+          <div className="mb-6 sm:mb-10 flex flex-col items-end text-right reveal-right">
             <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-600">
               What We Do
             </h2>
-            <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2" />
+            <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2 reveal-line origin-right" />
           </div>
 
           {/* 2-Column Arrangement: Left 42% editorial content, Right 58% clear for Taj Mahal */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center lg:min-h-[520px]">
             {/* Left Column: Curated Services Summary, Key Capabilities & Station Formats */}
-            <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start">
-              <div className="w-full max-w-lg xl:max-w-xl space-y-8 sm:space-y-10 fade-up fade-delay-1">
+            <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-center lg:items-start">
+              <div className="w-full max-w-lg xl:max-w-xl mx-auto space-y-8 sm:space-y-10 reveal-left fade-delay-1">
                 {/* Lead Editorial Intro */}
                 <div className="space-y-3">
-                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-medium">
-                    <strong className="font-bold text-neutral-700">
-                      EVION handles every step of a charging station, from finding the site to running it day and night.
-                    </strong>{" "}
-                    Partners invest; we do the rest — delivering public DC fast charging up to 120 kW, turnkey station set-up, 24x7 central network operations, fleet plans, and the EVION app.
+                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal text-justify">
+                    EVION handles every step of a charging station, from finding the site to running it day and night. Partners invest; we do the rest — delivering public DC fast charging up to 120 kW, turnkey station set-up, 24x7 central network operations, fleet plans, and the EVION app.
                   </p>
                 </div>
 
@@ -716,7 +675,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 outerBgClassName="bg-white"
                 innerBgClassName="bg-[#00b4d8]"
                 shadowClassName="drop-shadow-[0_18px_36px_rgba(0,0,0,0.22)]"
-                className="relative -mt-16 sm:-mt-24 lg:-mt-32 z-20 min-h-[220px] sm:min-h-[260px] fade-up"
+                className="relative -mt-16 sm:-mt-24 lg:-mt-32 z-20 min-h-[220px] sm:min-h-[260px] reveal-zoom"
               >
                 <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
                   <Image
@@ -744,7 +703,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   variant={2}
                   borderPadding="p-2 sm:p-2.5"
                   shadowClassName="drop-shadow-[0_12px_24px_rgba(0,0,0,0.16)]"
-                  className="sm:col-span-5 min-h-[240px] sm:min-h-[270px] group fade-up fade-delay-1"
+                  className="sm:col-span-5 min-h-[240px] sm:min-h-[270px] group reveal-tilt fade-delay-1"
                 >
                   <Image
                     src="/images/evion-family-fast-charging-2.jpg"
@@ -762,7 +721,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   outerBgClassName="bg-[#00b4d8]"
                   innerBgClassName="bg-white"
                   shadowClassName="drop-shadow-[0_12px_24px_rgba(0,180,216,0.22)]"
-                  className="sm:col-span-7 min-h-[240px] sm:min-h-[270px] fade-up fade-delay-2"
+                  className="sm:col-span-7 min-h-[240px] sm:min-h-[270px] reveal-right fade-delay-2"
                 >
                   <div className="flex-1 flex flex-col justify-center items-center text-center p-6 sm:p-8">
                     <div className="max-w-xs mx-auto space-y-3">
@@ -789,7 +748,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   variant={4}
                   borderPadding="p-2 sm:p-2.5"
                   shadowClassName="drop-shadow-[0_12px_24px_rgba(0,0,0,0.16)]"
-                  className="sm:col-span-5 min-h-[260px] sm:min-h-[300px] group fade-up fade-delay-1"
+                  className="sm:col-span-5 min-h-[260px] sm:min-h-[300px] group reveal-left fade-delay-1"
                 >
                   <Image
                     src="/images/hero-station-charger-mobile-optimized.jpg"
@@ -807,7 +766,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   outerBgClassName="bg-[#00b4d8]"
                   innerBgClassName="bg-white"
                   shadowClassName="drop-shadow-[0_12px_24px_rgba(0,180,216,0.22)]"
-                  className="sm:col-span-7 sm:self-end min-h-[240px] sm:min-h-[270px] fade-up fade-delay-2"
+                  className="sm:col-span-7 sm:self-end min-h-[240px] sm:min-h-[270px] reveal-tilt-right fade-delay-2"
                 >
                   <div className="flex-1 flex flex-col justify-center items-center text-center p-6 sm:p-8">
                     <div className="max-w-xs mx-auto space-y-3">
@@ -829,7 +788,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 outerBgClassName="bg-white"
                 innerBgClassName="bg-neutral-950"
                 shadowClassName="drop-shadow-[0_14px_28px_rgba(0,0,0,0.22)]"
-                className="min-h-[200px] sm:min-h-[220px] fade-up fade-delay-3"
+                className="min-h-[200px] sm:min-h-[220px] reveal-zoom fade-delay-3"
               >
                 <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
                   <Image
@@ -865,12 +824,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       <section id="stories" className="pt-4 sm:pt-6 pb-0 bg-[#7ec8e3] relative overflow-x-clip">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Centered Header (Exact Reference Typography & Accent Bar) */}
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14 fade-up">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14 reveal-zoom">
             <h2 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight">
-              Find evion Near You
+              Find EVION Near You
             </h2>
             {/* Small Horizontal Accent Bar Directly Under Header Text (Exact Reference Style) */}
-            <div className="w-14 sm:w-16 h-1 sm:h-1.5 bg-white mx-auto mt-3 sm:mt-5 shadow-sm" />
+            <div className="w-14 sm:w-16 h-1 sm:h-1.5 bg-white mx-auto mt-3 sm:mt-5 shadow-sm reveal-line origin-center" />
           </div>
 
           {/* Open Paper-Cut Hub Selector & Unboxed Telemetry Header Bar */}
@@ -884,12 +843,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     key={station.id}
                     type="button"
                     onClick={() => setActiveStationIdx(idx)}
-                    className={`shrink-0 px-5 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer ${isActive
-                      ? "bg-[#06283d] text-[#7ee3ce] md:scale-105 shadow-lg"
-                      : "bg-white/90 text-neutral-700 hover:bg-white md:hover:scale-[1.03] shadow-sm"
+                    className={`shrink-0 pl-5 pr-6 py-2 font-display font-black text-sm uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${isActive
+                      ? "bg-[#00b4d8] text-white md:scale-105 shadow-lg"
+                      : "bg-white text-[#06283d] opacity-65 hover:opacity-100"
                       }`}
                     style={{
-                      clipPath: "polygon(0 0, 93% 0, 100% 50%, 93% 100%, 0 100%, 5% 50%)",
+                      clipPath: "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 6% 50%)",
                     }}
                   >
                     {station.city}
@@ -1012,7 +971,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-28 relative z-10">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
               {/* Left Column: Heading & Button */}
-              <div className="max-w-xl lg:max-w-xl space-y-6 sm:space-y-8 w-full fade-up fade-delay-1">
+              <div className="max-w-xl lg:max-w-xl mx-auto space-y-6 sm:space-y-8 w-full reveal-left fade-delay-1">
                 <div>
                   <span className="text-xs sm:text-sm font-sans font-black tracking-widest text-neutral-700 uppercase block mb-3">
                     THE STATE&apos;S NETWORK • KERALA ARTERIAL CORRIDORS
@@ -1024,7 +983,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     <br />
                     CHARGED
                   </h2>
-                  <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-neutral-800 font-medium leading-relaxed max-w-lg">
+                  <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-neutral-800 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0 text-justify">
                     Pioneering Kerala&apos;s electric mobility revolution. Driven by a bold mission to build an uninterrupted high-speed charging spine connecting every highway, district, and community from Kasaragod to Kanyakumari.
                   </p>
                 </div>
@@ -1041,7 +1000,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               </div>
 
               {/* Right Column: Founder Portrait in the Light Blue Area */}
-              <div className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[380px] xl:max-w-[420px] shrink-0 fade-up-slow fade-delay-2 group">
+              <div className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[380px] xl:max-w-[420px] shrink-0 reveal-tilt-right fade-delay-2 group">
                 {/* Collegiate Editorial Hand-Torn Paper Cut Frame with Deckle Edge & Shadow */}
                 <TornPaperCard className="w-full aspect-[3/4]">
                   <Image
@@ -1080,12 +1039,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             </svg>
           </div>
 
-          <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left relative z-10 fade-up">
+          <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left relative z-10 reveal-zoom">
             <div>
               <h4 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-700">
                 EVERY DRIVER ANSWERS THE CALL
               </h4>
-              <p className="text-xs sm:text-sm text-neutral-600 max-w-xl font-medium mt-0.5">
+              <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto sm:mx-0 font-medium mt-0.5 text-justify">
                 In everything we make, deploy, and power, we are answering a call to unlock zero-emission travel across Kerala.
               </p>
             </div>
@@ -1109,15 +1068,15 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         </div>
 
         <div className="bg-[#06283d] py-14 sm:py-20 px-4 sm:px-8 text-white">
-          <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8 fade-up">
-            <div className="max-w-2xl space-y-3">
+          <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8 reveal-left">
+            <div className="max-w-2xl mx-auto md:mx-0 space-y-3">
               <span className="text-xs font-sans font-black uppercase tracking-[0.22em] text-[#7ee3ce] block">
                 PARTNER WITH EVION
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-white">
                 Become a Franchise
               </h2>
-              <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed text-justify">
                 Own a fast-charging EV hub across Kerala with turnkey setup, 24x7 central monitoring, and flexible FICO, FICO-JV, and I-COCO partnership models.
               </p>
             </div>
@@ -1161,7 +1120,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
           <div className="max-w-[1360px] mx-auto relative z-10">
             {/* Section Header + Interactive Cut-Paper Mode Selector */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 fade-up">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 reveal-left">
               <div className="max-w-2xl">
                 <span className="text-xs font-sans font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
                   EFFORTLESS ACCESS • THREE WAYS TO START
@@ -1218,7 +1177,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   chargeModeRefs.current.app = el;
                 }}
                 data-charge-mode="app"
-                className="fade-up"
+                className="reveal-left"
               >
                 <div
                   onMouseEnter={() => setActiveChargeMode("app")}
@@ -1258,7 +1217,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     MOBILE APP
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs">
+                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     Select The Charger Connect Your Vehicle. Click Start Charging.
                   </p>
 
@@ -1304,7 +1263,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   chargeModeRefs.current.auto = el;
                 }}
                 data-charge-mode="auto"
-                className="fade-up"
+                className="reveal-zoom fade-delay-1"
               >
                 <div
                   onMouseEnter={() => setActiveChargeMode("auto")}
@@ -1347,7 +1306,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     JUST - PLUG &amp; CHARGE
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs">
+                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     Avoid The Hassle Just Start Charging!
                   </p>
 
@@ -1368,7 +1327,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   chargeModeRefs.current.rfid = el;
                 }}
                 data-charge-mode="rfid"
-                className="fade-up"
+                className="reveal-right fade-delay-2"
               >
                 <div
                   onMouseEnter={() => setActiveChargeMode("rfid")}
@@ -1401,7 +1360,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     RFID CARD
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs">
+                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     Connect Your Vehicle. Tap Your RFID Card To Start.
                   </p>
 
@@ -1438,7 +1397,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   style={{ width: "auto" }}
                 />
               </div>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm">
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm mx-auto md:mx-0 text-justify">
                 Evion Power Solutions Pvt. Ltd. Powering Kerala&apos;s highway EV charging revolution.
               </p>
               <div className="space-y-2 text-xs text-neutral-600 font-sans pt-2">

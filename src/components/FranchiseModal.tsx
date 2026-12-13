@@ -320,7 +320,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                 <h4 className="text-2xl font-black text-neutral-700 mt-1">
                   Thank you, {formData.name}!
                 </h4>
-                <p className="text-sm text-neutral-600 max-w-md mx-auto mt-2 leading-relaxed">
+                <p className="text-sm text-neutral-600 max-w-md mx-auto mt-2 leading-relaxed text-justify">
                   Our Kerala Regional Franchise Director has received your application for{" "}
                   <strong className="text-neutral-700">{formData.cityOrTown}, {formData.district}</strong>. We will contact you within 24 business hours to arrange the free site survey.
                 </p>
