@@ -3,6 +3,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import {
   Bot,
   Briefcase,
@@ -14,8 +15,11 @@ import {
   Phone,
   Users,
 } from "lucide-react";
-import EvionChatbot from "@/components/EvionChatbot";
 import { useSiteContent } from "@/components/SiteContentProvider";
+
+const EvionChatbot = dynamic(() => import("@/components/EvionChatbot"), {
+  ssr: false,
+});
 
 export interface FloatingNavItem {
   label: string;
@@ -53,7 +57,9 @@ export default function FloatingHeader({
 
   useEffect(() => {
     lastScrollYRef.current = window.scrollY;
-    setScrolled(window.scrollY > 36);
+    const raf = requestAnimationFrame(() => {
+      setScrolled(window.scrollY > 36);
+    });
 
     const onScroll = () => {
       const currentY = Math.max(window.scrollY, 0);
@@ -78,7 +84,10 @@ export default function FloatingHeader({
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const isItemActive = (item: FloatingNavItem) => {
@@ -259,7 +268,6 @@ export default function FloatingHeader({
             >
               <Bot className="w-4 h-4 shrink-0" strokeWidth={2.3} />
               <span>{content.navigation.chatbotButtonLabel}</span>
-              <span className="w-2 h-2 rounded-full bg-[#7ee3ce] animate-pulse" />
             </button>
           </div>
         </div>

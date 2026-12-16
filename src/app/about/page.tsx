@@ -264,8 +264,8 @@ export default function AboutPage() {
     if (!node) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCounterProgress(1);
-      return;
+      const raf = requestAnimationFrame(() => setCounterProgress(1));
+      return () => cancelAnimationFrame(raf);
     }
 
     let rafId = 0;
@@ -334,6 +334,7 @@ export default function AboutPage() {
         ctaHref="/franchise#apply"
       />
 
+      <main>
       {/* =================================================================== */}
       {/* 2. HERO: LAYERED PAPER DIORAMA HORIZON ("Who we are")               */}
       {/* =================================================================== */}
@@ -522,8 +523,12 @@ export default function AboutPage() {
 
               {/* Photo & LinkedIn Metadata Directly on Paper (No Box) */}
               <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-sans text-neutral-500 pl-2">
-                <span>{about.founder.photoNote}</span>
-                <span>•</span>
+                {about.founder.photoNote && (
+                  <>
+                    <span>{about.founder.photoNote}</span>
+                    <span>•</span>
+                  </>
+                )}
                 {about.founder.linkedinHref ? (
                   <a
                     href={about.founder.linkedinHref}
@@ -547,7 +552,7 @@ export default function AboutPage() {
               </div>
               {linkedInNotice && (
                 <p className="mt-2 pl-2 text-[11px] font-sans text-[#0086a8]">
-                  Official LinkedIn profile link is to be supplied by EVION.
+                  Official LinkedIn profile link coming soon.
                 </p>
               )}
             </div>
@@ -962,6 +967,7 @@ export default function AboutPage() {
           className="-mb-[1px]"
         />
       </section>
+      </main>
 
       {/* =================================================================== */}
       {/* 8. FOOTER                                                           */}

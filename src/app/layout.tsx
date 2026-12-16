@@ -2,38 +2,84 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { SiteContentProvider } from "@/components/SiteContentProvider";
+import { CookieConsentProvider } from "@/components/CookieConsent";
 import { getSiteContent } from "@/lib/contentStore";
+import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#00b4d8",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
+  const baseUrl = getSiteUrl();
+  const heroImg = `${baseUrl}${content.home.heroImageUrl || "/images/hero-station-charger-family-v5.jpg"}`;
+
   return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL || "https://evioncharging.com"
-    ),
-    title: content.brand.siteTitle,
+    metadataBase: new URL(baseUrl),
+    applicationName: "EVION Charging",
+    category: "Electric Vehicle Charging Infrastructure",
+    title: {
+      default: content.brand.siteTitle,
+      template: "%s | EVION Charging",
+    },
     description: content.brand.siteDescription,
     keywords: [
       "EV charging Kerala",
       "electric car charging franchise",
-      "Evion charging",
+      "EVION Charging Private Limited",
+      "EVION charging station",
       "EV franchise Kerala",
-      "Ather style EV charging",
-      "Kochi EV charger",
-      "DC fast charger franchise",
-      "highway EV charging station",
+      "DC fast charger franchise India",
+      "360 kW ultra fast EV charger",
+      "highway EV charging station NH-66 NH-544",
+      "SBI EV Mitra franchise loan",
+      "Kannur Kochi Kozhikode Thiruvananthapuram EV charging",
     ],
-    authors: [{ name: "Evion Power Solutions Pvt. Ltd." }],
+    authors: [{ name: "EVION Charging Private Limited", url: baseUrl }],
+    creator: "EVION Charging Private Limited",
+    publisher: "EVION Charging Private Limited",
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: "EVION Charging Private Limited",
+      url: baseUrl,
       title: content.brand.siteTitle,
       description: content.brand.siteDescription,
-      images: [content.about.heroImageUrl || "/images/evion-station-family-hub.jpg"],
+      images: [
+        {
+          url: heroImg,
+          width: 1200,
+          height: 630,
+          alt: "EVION Fast EV Charging Network & Franchise",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: content.brand.siteTitle,
+      description: content.brand.siteDescription,
+      images: [heroImg],
     },
   };
 }
@@ -48,6 +94,12 @@ export default async function RootLayout({
   return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -94,7 +146,9 @@ export default async function RootLayout({
           aria-hidden="true"
         />
         <SiteContentProvider initialContent={initialContent}>
-          <SmoothScroll>{children}</SmoothScroll>
+          <CookieConsentProvider>
+            <SmoothScroll>{children}</SmoothScroll>
+          </CookieConsentProvider>
         </SiteContentProvider>
       </body>
     </html>

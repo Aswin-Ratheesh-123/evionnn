@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ExternalLink,
@@ -22,10 +23,14 @@ import TornPaperEdge, { TORN_TOP_LINE_PATH, getTornTopClipPath } from "@/compone
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperCard from "@/components/TornPaperCard";
 import FloatingHeader from "@/components/FloatingHeader";
-import LandEnquiryModal from "@/components/LandEnquiryModal";
 import SocialIcon from "@/components/SocialIcon";
 import { useSiteContent } from "@/components/SiteContentProvider";
+import { CookiePreferencesTrigger, useCookieConsent } from "@/components/CookieConsent";
 import { observeScrollReveals } from "@/lib/scrollReveal";
+
+const LandEnquiryModal = dynamic(() => import("@/components/LandEnquiryModal"), {
+  ssr: false,
+});
 
 interface ChargeZoneHomeProps {
   onOpenFranchiseModal: () => void;
@@ -33,6 +38,7 @@ interface ChargeZoneHomeProps {
 
 export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeProps) {
   const { content } = useSiteContent();
+  const { allowMaps, savePreferences, consent } = useCookieConsent();
   const { home, contact, footer, brand } = content;
   const GRID_STATIONS = home.findEvion.stations;
   const [activeStationIdx, setActiveStationIdx] = useState(0);
@@ -337,7 +343,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               src={home.whyEvion.imageUrl}
               alt="India Gate Landmark Watercolor Background - EVION Infrastructure"
               fill
-              priority
               sizes="100vw"
               className="object-cover object-bottom"
             />
@@ -427,7 +432,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             src={home.whatWeDo.imageUrl}
             alt="Taj Mahal Landmark Watercolor Background - EVION Services & Turnkey Network"
             fill
-            priority
             sizes="100vw"
             className="object-cover object-bottom"
           />
@@ -751,17 +755,42 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             ref={mapContainerRef}
             className="w-full h-[360px] sm:h-[460px] lg:h-[680px] bg-[#e6eff5] relative z-10 overflow-hidden"
           >
-            <iframe
-              key={`${activeStation.id}-${mapWidthBucket}`}
-              src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15000!2d${activeStation.lng}!3d${activeStation.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s${encodeURIComponent(activeStation.mapQuery)}!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin`}
-              title={`Google Map - ${activeStation.name}`}
-              width="100%"
-              height="100%"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              style={{ width: "100%", height: "100%", border: 0 }}
-              className="w-full h-full block"
-            />
+            {allowMaps ? (
+              <iframe
+                key={`${activeStation.id}-${mapWidthBucket}`}
+                src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15000!2d${activeStation.lng}!3d${activeStation.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s${encodeURIComponent(activeStation.mapQuery)}!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin`}
+                title={`Google Map - ${activeStation.name}`}
+                width="100%"
+                height="100%"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                style={{ width: "100%", height: "100%", border: 0 }}
+                className="w-full h-full block"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-3 bg-[#e6eff5] text-[#06283d]">
+                <MapPin className="w-8 h-8 text-[#00b4d8]" />
+                <div className="font-display font-black text-2xl uppercase">
+                  Interactive Station Map Paused
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-600 max-w-md">
+                  Google Maps embeds are disabled by your current cookie preferences. Enable map
+                  cookies to view {activeStation.name} on the map.
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    savePreferences({
+                      functional: consent?.functional ?? true,
+                      maps: true,
+                    })
+                  }
+                  className="px-5 py-2.5 bg-[#00b4d8] hover:bg-[#06283d] text-white font-display font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
+                >
+                  Allow Google Maps Embeds
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -805,7 +834,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               src={home.mindsSection.bannerImageUrl}
               alt="The State's Network - Become a Franchisee"
               fill
-              priority
               sizes="100vw"
               className="object-cover object-right md:object-center"
             />
@@ -837,9 +865,11 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               {/* Left Column: Heading & Button */}
               <div className="max-w-xl lg:max-w-xl mx-auto lg:mx-0 pb-4 lg:pb-24 space-y-6 sm:space-y-8 w-full reveal-left fade-delay-1">
                 <div>
-                  <span className="text-xs sm:text-sm font-sans font-black tracking-widest text-neutral-700 uppercase block mb-3">
-                    {home.mindsSection.eyebrow}
-                  </span>
+                  {home.mindsSection.eyebrow && (
+                    <span className="text-xs sm:text-sm font-sans font-black tracking-widest text-neutral-700 uppercase block mb-3">
+                      {home.mindsSection.eyebrow}
+                    </span>
+                  )}
                   <h2 className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.9] text-neutral-700">
                     {home.mindsSection.titleLine1}
                     <br />
@@ -880,7 +910,6 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     fill
                     sizes="(max-width: 768px) 340px, 460px"
                     className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
-                    priority
                   />
                 </div>
               </div>
@@ -911,9 +940,9 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
           <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left relative z-10 reveal-zoom">
             <div>
-              <h4 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-700">
+              <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-700">
                 {home.callBanner.heading}
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto sm:mx-0 font-medium mt-0.5 text-justify">
                 {home.callBanner.description}
               </p>
@@ -1353,9 +1382,9 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
             {/* Col 2: Network & Solutions */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-2">
-              <h5 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.networkTitle}
-              </h5>
+              </h3>
               <ul className="space-y-2 text-xs text-neutral-600">
                 <li><Link href="/service" className="hover:text-[#00b4d8] transition-colors">Services &amp; Station Formats</Link></li>
                 <li><Link href="/about" className="hover:text-[#00b4d8] transition-colors">About Us &amp; Our Story</Link></li>
@@ -1366,9 +1395,9 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
             {/* Col 3: Franchise & Partnerships */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-3">
-              <h5 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.franchiseTitle}
-              </h5>
+              </h3>
               <ul className="space-y-2 text-xs text-neutral-600">
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FICO-JV</Link></li>
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FOCO</Link></li>
@@ -1389,9 +1418,9 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
             {/* Col 4: Follow Us with Square Boxed Social Icons */}
             <div className="lg:col-span-2 space-y-3 fade-up fade-delay-4">
-              <h5 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.followTitle}
-              </h5>
+              </h3>
               <div className="flex items-center gap-2">
                 {contact.socials.map((social) => {
                   const isExternal = social.href.startsWith("http");
@@ -1429,25 +1458,35 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           {/* Bottom Copyright */}
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-sans fade-up fade-delay-2">
             <p>{footer.copyrightText}</p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
               {footer.legalLinks.map((lnk, idx) => (
                 <React.Fragment key={lnk.label + idx}>
                   {idx > 0 && <span>•</span>}
-                  <a href={lnk.href || "#"} className="hover:text-neutral-800 transition-colors">
-                    {lnk.label}
-                  </a>
+                  {lnk.href?.startsWith("/") ? (
+                    <Link href={lnk.href} className="hover:text-neutral-800 transition-colors">
+                      {lnk.label}
+                    </Link>
+                  ) : (
+                    <a href={lnk.href || "#"} className="hover:text-neutral-800 transition-colors">
+                      {lnk.label}
+                    </a>
+                  )}
                 </React.Fragment>
               ))}
+              <span>•</span>
+              <CookiePreferencesTrigger className="hover:text-neutral-800 transition-colors" />
             </div>
           </div>
         </div>
       </footer>
 
       {/* Land Owner Enquiry Modal */}
-      <LandEnquiryModal
-        isOpen={landModalOpen}
-        onClose={() => setLandModalOpen(false)}
-      />
+      {landModalOpen && (
+        <LandEnquiryModal
+          isOpen={landModalOpen}
+          onClose={() => setLandModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

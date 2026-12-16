@@ -14,13 +14,30 @@ const ALLOWED_STATUSES: SubmissionStatus[] = [
   "archived",
 ];
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const submissions = await getSubmissions();
-  return NextResponse.json({ submissions });
+
+  const all = await getSubmissions();
+  const pageParam = Number(req.nextUrl.searchParams.get("page") || "1");
+  const limitParam = Number(req.nextUrl.searchParams.get("limit") || "100");
+  const limit = Number.isFinite(limitParam) ? Math.min(200, Math.max(1, limitParam)) : 100;
+  const total = all.length;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const page = Number.isFinite(pageParam) ? Math.min(totalPages, Math.max(1, pageParam)) : 1;
+  const start = (page - 1) * limit;
+
+  return NextResponse.json(
+    {
+      submissions: all.slice(start, start + limit),
+      total,
+      page,
+      totalPages,
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }
 
 export async function PATCH(req: NextRequest) {
@@ -35,7 +52,7 @@ export async function PATCH(req: NextRequest) {
       status?: SubmissionStatus;
       notes?: string;
     };
-    if (!body?.id) {
+    if (!body?.id || typeof body.id !== "string") {
       return NextResponse.json({ error: "Missing submission id." }, { status: 400 });
     }
     const patch: { status?: SubmissionStatus; notes?: string } = {};
@@ -43,7 +60,7 @@ export async function PATCH(req: NextRequest) {
       patch.status = body.status;
     }
     if (typeof body.notes === "string") {
-      patch.notes = body.notes;
+      patch.notes = body.notes.slice(0, 1000);
     }
     const updated = await updateSubmission(body.id, patch);
     if (!updated) {
@@ -51,7 +68,7 @@ export async function PATCH(req: NextRequest) {
     }
     return NextResponse.json({ submission: updated });
   } catch {
-    return NextResponse.json({ error: "Failed to update submission." }, { status: 500 });
+    return NextResponse.json({ error: "Failed to update submission." }, { status: 400 });
   }
 }
 

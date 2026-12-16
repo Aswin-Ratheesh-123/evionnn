@@ -641,7 +641,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       ],
     },
     mindsSection: {
-      eyebrow: "THE STATE'S NETWORK • KERALA ARTERIAL CORRIDORS",
+      eyebrow: "",
       titleLine1: "THE MINDS",
       titleLine2: "WHO KEEP US",
       titleLine3: "CHARGED",
@@ -810,7 +810,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
     ],
     hardware: {
-      fastSpecTag: "30–120 kW • 400 SQ.FT.",
+      fastSpecTag: "",
       fastTitle: "Fast Charging",
       fastSpecs: [
         "30–120 kW DC fast charger",
@@ -820,7 +820,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         "CCTV surveillance",
         "EVION branding",
       ],
-      ultraSpecTag: "180–360 kW • 1000+ SQ.FT.",
+      ultraSpecTag: "",
       ultraTitle: "Ultra Fast Charging",
       ultraSpecs: [
         "180–360 kW fast charger",
@@ -889,8 +889,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       name: "Sayanth Suresh",
       role: "Founder & Managing Director",
       imageUrl: "/images/evion-founder-portrait.jpg",
-      photoNote: "Photo: [To be supplied]",
-      linkedinNote: "LinkedIn: [To be supplied]",
+      photoNote: "",
+      linkedinNote: "LinkedIn Profile",
       linkedinHref: "",
       storyEyebrow: "OUR STORY",
       storyHeadingMain: "Franchise discipline, built for",
@@ -1082,10 +1082,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         whoInvests: "Pooled investors",
         whoOwns: "EVION",
         whoRuns: "EVION",
-        investment: "To be supplied",
+        investment: "As per scheme",
         share: "As per scheme",
         year1Return: "Min. 10% in Year 1",
-        payback: "To be supplied",
+        payback: "As per scheme",
         bestFor: "Smaller investors; large hubs",
         highlight: false,
         variant: 3,
@@ -1215,39 +1215,41 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     channelsEyebrow: "DIRECT CHANNELS",
     channelsHeading: "Reach Us Directly",
     channelsSubtext:
-      "Final official handles, store URLs, and branch details marked below are ready to be updated once confirmed.",
+      "Connect with EVION across our 24x7 support desk, franchise advisory team, and official channels.",
     phoneDisplay: "+91 6238-887611",
     phoneHref: "tel:+916238887611",
     whatsappDisplay: "+91 6238-887611",
     whatsappHref: "https://wa.me/916238887611",
     emailDisplay: "Info@evioncharging.com",
     emailHref: "mailto:Info@evioncharging.com",
-    officeCompany: "Evion Power Solutions Pvt. Ltd.",
-    officeAddress: "Infopark Expressway, Kakkanad, Kochi, Kerala 682042",
-    officeNote: "[Exact suite / floor to be supplied]",
+    officeCompany: "EVION Charging Private Limited",
+    officeAddress:
+      "5/324, T C Road, Near Reliance Petrol Bunk, Koothuparamba, Kannur, Kerala 670643",
+    officeNote: "",
     supportTitle: "24x7 Customer Support",
     supportDetail: "Active Around the Clock (Charger Support)",
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=Infopark%20Expressway,%20Kakkanad,%20Kochi,%20Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed",
-    mapLinkUrl: "https://maps.google.com/?q=Infopark+Expressway+Kakkanad+Kochi+Kerala",
+      "https://maps.google.com/maps?q=T%20C%20Road,%20Koothuparamba,%20Kannur,%20Kerala%20670643&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    mapLinkUrl:
+      "https://maps.google.com/?q=5%2F324+T+C+Road+Near+Reliance+Petrol+Bunk+Koothuparamba+Kannur+Kerala+670643",
     socials: [
-      { code: "IG", name: "Instagram", href: "#instagram", status: "To be supplied" },
-      { code: "IN", name: "LinkedIn", href: "#linkedin", status: "To be supplied" },
-      { code: "X", name: "X (Twitter)", href: "#x", status: "To be supplied" },
-      { code: "YT", name: "YouTube", href: "#youtube", status: "To be supplied" },
+      { code: "IG", name: "Instagram", href: "https://www.instagram.com/evioncharging?avpt=MXI3dnl2bzFmb3N4cQ==", status: "@evioncharging" },
+      { code: "IN", name: "LinkedIn", href: "#linkedin", status: "Coming soon" },
+      { code: "X", name: "X (Twitter)", href: "#x", status: "Coming soon" },
+      { code: "YT", name: "YouTube", href: "#youtube", status: "Coming soon" },
     ],
     appStores: [
       {
         store: "Google Play",
         subtitle: "Android App",
         href: "#play-store",
-        status: "To be supplied",
+        status: "Coming soon",
       },
       {
         store: "App Store",
         subtitle: "iOS App",
         href: "#app-store",
-        status: "To be supplied",
+        status: "Coming soon",
       },
     ],
   },
@@ -1308,9 +1310,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
       {
         id: "contact",
-        keywords: "contact,phone,call,email,support,location,kochi,kerala",
+        keywords: "contact,phone,call,email,support,location,kannur,koothuparamba,kochi,kerala",
         reply:
-          "Reach EVION 24x7 Customer Support at +91 6238-887611 or Info@evioncharging.com. Head office: Infopark Expressway, Kakkanad, Kochi, Kerala 682042 — covering all 14 Kerala districts starting from Kannur and Kasaragod.",
+          "Reach EVION 24x7 Customer Support at +91 6238-887611 or Info@evioncharging.com. Head office: 5/324, T C Road, Near Reliance Petrol Bunk, Koothuparamba, Kannur, Kerala 670643 — covering all 14 Kerala districts.",
         linkLabel: "Go to Contact Page",
         linkHref: "/contact",
       },
@@ -1318,17 +1320,17 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   footer: {
     companySummary:
-      "Evion Power Solutions Pvt. Ltd. Powering Kerala's highway EV charging revolution.",
+      "EVION Charging Private Limited. Powering Kerala's highway EV charging revolution.",
     networkTitle: "Charging Network",
     franchiseTitle: "Franchise Hubs",
     followTitle: "Follow EVION",
     followSubtext: "EVION EV Partner Network",
     landCtaLabel: "Do you have land ?",
-    copyrightText: "© 2026 EVION Power Solutions Pvt. Ltd. All rights reserved.",
+    copyrightText: "© 2026 EVION Charging Private Limited. All rights reserved.",
     legalLinks: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "KSEB EV Tariffs", href: "#" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms and Conditions", href: "/terms-and-conditions" },
+      { label: "Cookies Policy", href: "/cookies-policy" },
     ],
   },
   updatedAt: new Date(0).toISOString(),
@@ -1363,10 +1365,29 @@ const URL_KEYS = new Set([
   "linkHref",
 ]);
 
-function sanitizeUrlValue(val: string, fallback: string): string {
+function sanitizeUrlValue(val: string, fallback: string, key = ""): string {
   const trimmed = val.trim();
   if (!trimmed) return "";
-  if (trimmed.startsWith("/") || trimmed.startsWith("#")) return trimmed;
+
+  // Strictly restrict mapEmbedUrl to Google Maps HTTPS embed origins (prevents SSRF / arbitrary iframe injection)
+  if (key === "mapEmbedUrl") {
+    try {
+      const parsed = new URL(trimmed);
+      if (
+        parsed.protocol === "https:" &&
+        (parsed.hostname === "maps.google.com" || parsed.hostname === "www.google.com") &&
+        parsed.pathname.startsWith("/maps")
+      ) {
+        return trimmed;
+      }
+      return fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  if (trimmed.startsWith("#")) return trimmed;
   if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed;
   return fallback;
 }
@@ -1388,7 +1409,8 @@ export function deepMergeContent<T>(defaults: T, override: unknown): T {
           const defVal = (defaults as Record<string, unknown>)[key];
           out[key] = sanitizeUrlValue(
             merged,
-            typeof defVal === "string" ? defVal : ""
+            typeof defVal === "string" ? defVal : "",
+            key
           );
         } else {
           out[key] = merged;

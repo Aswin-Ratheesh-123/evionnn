@@ -1,15 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_COOKIE_NAME, verifySessionToken } from "@/lib/adminAuth";
+import { logSecurityEvent } from "@/lib/securityLog";
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
+const isDev = process.env.NODE_ENV !== "production";
+
 const ADMIN_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  isDev
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+    : "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob:",
-  "connect-src 'self'",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -61,6 +68,7 @@ export async function proxy(request: NextRequest) {
   // Block cross-site CSRF on all mutating admin endpoints
   if (isApi && MUTATING_METHODS.has(request.method.toUpperCase())) {
     if (!isSameOriginMutation(request)) {
+      logSecurityEvent("csrf_blocked", { path: pathname, method: request.method });
       return applyAdminSecurityHeaders(
         NextResponse.json(
           { error: "Cross-origin state-changing request rejected." },
@@ -76,6 +84,7 @@ export async function proxy(request: NextRequest) {
     const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
     const session = await verifySessionToken(token);
     if (!session) {
+      logSecurityEvent("unauthorized_api_access", { path: pathname });
       return applyAdminSecurityHeaders(
         NextResponse.json(
           { error: "Authentication required via /admin/api." },

@@ -3,12 +3,14 @@ import {
   clearAdminSessionCookie,
   getAdminSession,
   revokeAllAdminSessions,
+  revokeCurrentAdminSession,
   setAdminSessionCookie,
   updateAdminCredentials,
   verifyAdminCredentials,
 } from "@/lib/adminAuth";
+import { logSecurityEvent } from "@/lib/securityLog";
 
-// Strict per-IP rate limiting for admin login attempts
+// Strict per-IP rate limiting for admin login attempts with bounded cleanup
 const failedLogins = new Map<string, { count: number; resetAt: number }>();
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000;
@@ -39,6 +41,11 @@ function getRemainingLockSeconds(ip: string): number {
 
 function recordFailure(ip: string): void {
   const now = Date.now();
+  if (failedLogins.size > 1000) {
+    for (const [k, v] of failedLogins.entries()) {
+      if (now > v.resetAt) failedLogins.delete(k);
+    }
+  }
   const entry = failedLogins.get(ip);
   if (!entry || now > entry.resetAt) {
     failedLogins.set(ip, { count: 1, resetAt: now + WINDOW_MS });
@@ -68,7 +75,9 @@ export async function POST(req: NextRequest) {
   }
 
   if (body.action === "logout") {
+    await revokeCurrentAdminSession();
     await clearAdminSessionCookie();
+    logSecurityEvent("admin_logout");
     return NextResponse.json({ authenticated: false });
   }
 
@@ -78,12 +87,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
     }
     await clearAdminSessionCookie();
+    logSecurityEvent("admin_sessions_revoked");
     return NextResponse.json({ authenticated: false, revokedAll: true });
   }
 
   const ip = getClientIp(req);
   const lockSeconds = getRemainingLockSeconds(ip);
   if (lockSeconds > 0) {
+    logSecurityEvent("admin_login_locked", { ip, lockSeconds });
     return NextResponse.json(
       { error: `Too many failed login attempts. Try again in ${Math.ceil(lockSeconds / 60)} min.` },
       {
@@ -107,6 +118,7 @@ export async function POST(req: NextRequest) {
   }
   if (!result.valid || !result.username) {
     recordFailure(ip);
+    logSecurityEvent("admin_login_failed", { ip, usernameAttempt: username });
     return NextResponse.json(
       { error: "Invalid admin username or password." },
       { status: 401 }
@@ -115,6 +127,7 @@ export async function POST(req: NextRequest) {
 
   failedLogins.delete(ip);
   await setAdminSessionCookie(result.username, isHttpsRequest(req));
+  logSecurityEvent("admin_login_success", { ip, username: result.username });
   return NextResponse.json({
     authenticated: true,
     username: result.username,
@@ -152,10 +165,13 @@ export async function PATCH(req: NextRequest) {
   }
 
   await setAdminSessionCookie(result.username, isHttpsRequest(req));
+  logSecurityEvent("admin_credentials_changed", { username: result.username });
   return NextResponse.json({ ok: true, username: result.username });
 }
 
 export async function DELETE() {
+  await revokeCurrentAdminSession();
   await clearAdminSessionCookie();
+  logSecurityEvent("admin_logout");
   return NextResponse.json({ authenticated: false });
 }

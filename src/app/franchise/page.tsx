@@ -426,10 +426,10 @@ export default function FranchisePage() {
                         ["Who invests", "Franchisee, 100%", "Investor 70%, EVION 30%", "Pooled investors", "EVION"],
                         ["Who owns the station", "Franchisee", "Investor and EVION", "EVION", "EVION"],
                         ["Who runs it", "EVION", "EVION", "EVION", "EVION"],
-                        ["Your investment", "₹21.66 L (₹28.16 L with transformer)", "₹15.16 L (₹19.71 L with transformer)", "[To be supplied]", "—"],
+                        ["Your investment", "₹21.66 L (₹28.16 L with transformer)", "₹15.16 L (₹19.71 L with transformer)", "As per scheme", "—"],
                         ["Your share", "80% of station profit", "56% of station profit", "As per scheme", "—"],
                         ["Year-1 return, after tax*", "11.8%", "13.2%", "Min. 10% in Year 1", "—"],
-                        ["Payback, after tax*", "4 years 9 months", "4 years 7 months", "[To be supplied]", "—"],
+                        ["Payback, after tax*", "4 years 9 months", "4 years 7 months", "As per scheme", "—"],
                         ["Best for", "Investors with own land or a site", "Investors who want EVION to co-invest", "Smaller investors; large hubs", "EVION's flagship sites"],
                       ].map((row) => (
                         <tr key={row[0]} className="hover:bg-[#f8fbfd]">

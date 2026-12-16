@@ -8,6 +8,7 @@ const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
 const DATA_DIR = path.join(process.cwd(), "data");
 const AUTH_FILE = path.join(DATA_DIR, "admin-auth.json");
 const SECRET_FILE = path.join(DATA_DIR, ".session-secret");
+const REVOKED_FILE = path.join(DATA_DIR, "revoked-sessions.json");
 
 interface StoredAdminAuth {
   username: string;
@@ -21,6 +22,7 @@ export interface AdminSession {
   username: string;
   exp: number;
   tv: number;
+  jti?: string;
 }
 
 let cachedFallbackSecret: string | null = null;
@@ -200,6 +202,51 @@ export async function revokeAllAdminSessions(): Promise<boolean> {
   return true;
 }
 
+let revokedCache: Map<string, number> | null = null;
+
+async function readRevokedSessions(): Promise<Map<string, number>> {
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (!revokedCache) {
+    revokedCache = new Map<string, number>();
+    try {
+      const raw = await fs.readFile(REVOKED_FILE, "utf8");
+      const parsed = JSON.parse(raw) as Record<string, number>;
+      if (parsed && typeof parsed === "object") {
+        for (const [k, exp] of Object.entries(parsed)) {
+          if (typeof exp === "number" && exp > nowSec) {
+            revokedCache.set(k, exp);
+          }
+        }
+      }
+    } catch {
+      // No persisted revocations yet
+    }
+  } else {
+    for (const [k, exp] of revokedCache.entries()) {
+      if (exp <= nowSec) revokedCache.delete(k);
+    }
+  }
+  return revokedCache;
+}
+
+async function persistRevokedSessions(map: Map<string, number>): Promise<void> {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const obj: Record<string, number> = {};
+  for (const [k, exp] of map.entries()) {
+    if (exp > nowSec) obj[k] = exp;
+  }
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(REVOKED_FILE, JSON.stringify(obj), {
+    encoding: "utf8",
+    mode: 0o600,
+  });
+}
+
+function getTokenId(token: string, parsed?: AdminSession): string {
+  if (parsed?.jti && typeof parsed.jti === "string") return parsed.jti;
+  return crypto.createHash("sha256").update(token, "utf8").digest("hex");
+}
+
 export async function createSessionToken(username: string): Promise<string> {
   const [secret, tokenVersion] = await Promise.all([
     getSessionSecret(),
@@ -209,6 +256,7 @@ export async function createSessionToken(username: string): Promise<string> {
     username,
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
     tv: tokenVersion,
+    jti: crypto.randomBytes(16).toString("hex"),
   };
   const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const sig = crypto
@@ -242,10 +290,25 @@ export async function verifySessionToken(
     if (parsed.exp < Math.floor(Date.now() / 1000)) return null;
     const currentTv = await getCurrentTokenVersion();
     if (parsed.tv !== currentTv) return null;
+    const revoked = await readRevokedSessions();
+    if (revoked.has(getTokenId(token, parsed))) return null;
     return parsed;
   } catch {
     return null;
   }
+}
+
+export async function revokeCurrentAdminSession(): Promise<void> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+  if (!token) return;
+  const parsed = await verifySessionToken(token);
+  if (!parsed) return;
+  const revoked = await readRevokedSessions();
+  revoked.set(getTokenId(token, parsed), parsed.exp);
+  // Also index token digest in case a legacy token without jti existed
+  revoked.set(crypto.createHash("sha256").update(token, "utf8").digest("hex"), parsed.exp);
+  await persistRevokedSessions(revoked);
 }
 
 export async function getAdminSession(): Promise<AdminSession | null> {

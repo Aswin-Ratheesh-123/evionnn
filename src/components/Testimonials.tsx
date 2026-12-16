@@ -70,7 +70,7 @@ export default function Testimonials() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed italic">
-                  "{rev.quote}"
+                  &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
 

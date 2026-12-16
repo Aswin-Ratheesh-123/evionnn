@@ -44,7 +44,7 @@ export default function CallbackBanner() {
               Wish to know more about Evion ?
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-neutral-400 font-light leading-relaxed">
-              The best things about an Evion can't be put in words, or captured in images. We'll take up all your questions, just drop us your number. We'll call you.
+              The best things about an Evion can&apos;t be put in words, or captured in images. We&apos;ll take up all your questions, just drop us your number. We&apos;ll call you.
             </p>
           </div>
 

@@ -20,7 +20,7 @@ export default function Footer() {
             </div>
 
             <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Evion Power Solutions Pvt. Ltd. is Kerala’s premier electric vehicle charging station network and turnkey franchise partner. Fast DC charging connecting Kasaragod to Kanyakumari.
+              EVION Charging Private Limited is Kerala’s premier electric vehicle charging station network and turnkey franchise partner. Fast DC charging connecting Kasaragod to Kanyakumari.
             </p>
 
             <div className="space-y-1.5 text-xs text-neutral-800 font-medium">
@@ -113,7 +113,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
           <div>
-            © {new Date().getFullYear()} Evion Power Solutions Pvt. Ltd. All Rights Reserved. 100% KSEB & CEA Compliant.
+            © {new Date().getFullYear()} EVION Charging Private Limited. All Rights Reserved. 100% KSEB & CEA Compliant.
           </div>
 
           <div className="flex items-center space-x-4">

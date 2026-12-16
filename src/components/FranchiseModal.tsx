@@ -96,8 +96,10 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-neutral-200 text-neutral-500 hover:text-neutral-700 transition-colors"
+            aria-label="Close application modal"
+            className="p-1.5 rounded-full hover:bg-neutral-200 text-neutral-500 hover:text-neutral-700 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

@@ -28,21 +28,18 @@ const NAV_ITEMS: NavItem[] = [
 export default function CurvedNavbar({ onOpenCallbackModal }: CurvedNavbarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [activeTab, setActiveTab] = useState("home");
+  const [activeTab, setActiveTab] = useState(
+    pathname === "/franchise" ? "franchisee" : "home"
+  );
   const [isVisible, setIsVisible] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // Sync active tab with current page route
-  useEffect(() => {
-    if (pathname === "/franchise") {
-      setActiveTab("franchisee");
-    } else {
-      setActiveTab("home");
-    }
+    const raf = requestAnimationFrame(() => {
+      setIsMounted(true);
+      setActiveTab(pathname === "/franchise" ? "franchisee" : "home");
+    });
+    return () => cancelAnimationFrame(raf);
   }, [pathname]);
 
   // Ultra-responsive Directional Auto-Hide on Scroll:

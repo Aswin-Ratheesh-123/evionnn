@@ -25,6 +25,12 @@ export function SiteContentProvider({
   const [content, setContent] = useState<SiteContent>(
     deepMergeContent(DEFAULT_SITE_CONTENT, initialContent)
   );
+  const [prevUpdatedAt, setPrevUpdatedAt] = useState(initialContent.updatedAt);
+
+  if (initialContent.updatedAt !== prevUpdatedAt) {
+    setPrevUpdatedAt(initialContent.updatedAt);
+    setContent(deepMergeContent(DEFAULT_SITE_CONTENT, initialContent));
+  }
 
   const refreshContent = useCallback(async () => {
     try {
@@ -36,10 +42,6 @@ export function SiteContentProvider({
       // Keep existing content if network refresh fails
     }
   }, []);
-
-  useEffect(() => {
-    setContent(deepMergeContent(DEFAULT_SITE_CONTENT, initialContent));
-  }, [initialContent]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;

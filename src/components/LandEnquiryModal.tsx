@@ -42,6 +42,7 @@ export default function LandEnquiryModal({ isOpen, onClose }: LandEnquiryModalPr
   const [photos, setPhotos] = useState<(UploadedPhoto | null)[]>([null, null, null]);
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -103,7 +104,6 @@ export default function LandEnquiryModal({ isOpen, onClose }: LandEnquiryModalPr
   };
 
   const uploadedCount = photos.filter(Boolean).length;
-  const [submitting, setSubmitting] = useState(false);
 
   const createThumbnailDataUrl = (fileUrl: string): Promise<string | undefined> =>
     new Promise((resolve) => {

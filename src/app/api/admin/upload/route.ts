@@ -2,16 +2,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/adminAuth";
+import { logSecurityEvent } from "@/lib/securityLog";
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
-const IMAGES_DIR = path.join(process.cwd(), "public", "images");
+const UPLOAD_DIR = path.resolve(process.cwd(), "public", "uploads");
+const IMAGES_DIR = path.resolve(process.cwd(), "public", "images");
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const ALLOWED_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 const LISTABLE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp", ".svg"]);
 
 function detectImageType(buf: Buffer): ".png" | ".jpg" | ".webp" | null {
   if (buf.length < 12) return null;
-  // PNG: 89 50 4E 47 0D 0A 1A 0A
   if (
     buf[0] === 0x89 &&
     buf[1] === 0x50 &&
@@ -24,11 +24,9 @@ function detectImageType(buf: Buffer): ".png" | ".jpg" | ".webp" | null {
   ) {
     return ".png";
   }
-  // JPEG: FF D8 FF
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
     return ".jpg";
   }
-  // WEBP: "RIFF" .... "WEBP"
   if (
     buf.subarray(0, 4).toString("ascii") === "RIFF" &&
     buf.subarray(8, 12).toString("ascii") === "WEBP"
@@ -80,6 +78,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No image file provided." }, { status: 400 });
     }
     if (file.size === 0 || file.size > MAX_UPLOAD_BYTES) {
+      logSecurityEvent("upload_rejected", { reason: "size", bytes: file.size });
       return NextResponse.json(
         { error: "Image must be between 1 byte and 8 MB." },
         { status: 400 }
@@ -88,6 +87,7 @@ export async function POST(req: NextRequest) {
 
     const rawExt = path.extname(file.name).toLowerCase();
     if (!ALLOWED_EXTS.has(rawExt)) {
+      logSecurityEvent("upload_rejected", { reason: "ext", ext: rawExt });
       return NextResponse.json(
         { error: "Only PNG, JPG, JPEG, and WEBP raster images are allowed." },
         { status: 400 }
@@ -97,6 +97,7 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const detectedExt = detectImageType(buffer);
     if (!detectedExt) {
+      logSecurityEvent("upload_rejected", { reason: "magic_bytes" });
       return NextResponse.json(
         { error: "File signature does not match a valid PNG, JPEG, or WEBP image." },
         { status: 400 }
@@ -110,9 +111,13 @@ export async function POST(req: NextRequest) {
       .replace(/^-|-$/g, "")
       .slice(0, 48);
     const filename = `${base || "evion-asset"}-${Date.now()}${detectedExt}`;
+    const targetPath = path.resolve(UPLOAD_DIR, filename);
+    if (!targetPath.startsWith(`${UPLOAD_DIR}${path.sep}`)) {
+      return NextResponse.json({ error: "Invalid destination path." }, { status: 400 });
+    }
 
     await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
+    await fs.writeFile(targetPath, buffer);
 
     return NextResponse.json({
       url: `/uploads/${filename}`,
@@ -120,5 +125,46 @@ export async function POST(req: NextRequest) {
     });
   } catch {
     return NextResponse.json({ error: "Upload failed." }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const fileParam = req.nextUrl.searchParams.get("file") || "";
+  if (!fileParam.startsWith("/uploads/")) {
+    return NextResponse.json(
+      { error: "Only uploaded files under /uploads/ can be deleted." },
+      { status: 400 }
+    );
+  }
+
+  const rawName = fileParam.slice("/uploads/".length);
+  const cleanName = path.basename(fileParam);
+  const ext = path.extname(cleanName).toLowerCase();
+  if (
+    !rawName ||
+    rawName !== cleanName ||
+    fileParam.includes("..") ||
+    fileParam.includes("\\") ||
+    !ALLOWED_EXTS.has(ext)
+  ) {
+    return NextResponse.json({ error: "Invalid upload filename." }, { status: 400 });
+  }
+
+  const targetPath = path.resolve(UPLOAD_DIR, cleanName);
+  if (!targetPath.startsWith(`${UPLOAD_DIR}${path.sep}`)) {
+    return NextResponse.json({ error: "Forbidden path traversal." }, { status: 403 });
+  }
+
+  try {
+    await fs.unlink(targetPath);
+    logSecurityEvent("upload_deleted", { file: cleanName, user: session.username });
+    return NextResponse.json({ ok: true, deleted: `/uploads/${cleanName}` });
+  } catch {
+    return NextResponse.json({ error: "Uploaded file not found." }, { status: 404 });
   }
 }

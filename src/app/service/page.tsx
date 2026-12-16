@@ -89,6 +89,7 @@ export default function ServicePage() {
         ctaHref="/franchise#apply"
       />
 
+      <main>
       {/* =================================================================== */}
       {/* 2. HERO: CONCENTRIC KIRIGAMI PAPER FAN ARCHES ("What we do")        */}
       {/* =================================================================== */}
@@ -157,7 +158,7 @@ export default function ServicePage() {
                   href="#standard-station"
                   className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
                 >
-                  ↓ 120 kW Spec
+                  ↓ Fast Charging and Ultra Fast Charging
                 </a>
                 <a
                   href="#how-it-works"
@@ -436,9 +437,11 @@ export default function ServicePage() {
             {/* Left Side: Fast Charging */}
             <div className="lg:col-span-4 order-2 lg:order-1 reveal-left">
               <div className="flex flex-col items-start lg:items-end mb-5">
-                <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] mb-2">
-                  {service.hardware.fastSpecTag}
-                </span>
+                {service.hardware.fastSpecTag && (
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] mb-2">
+                    {service.hardware.fastSpecTag}
+                  </span>
+                )}
                 <span
                   className="inline-block bg-[#7ee3ce] text-[#06283d] font-display font-black text-xl sm:text-2xl uppercase tracking-wider px-5 py-1.5 shadow-md"
                   style={{
@@ -490,9 +493,11 @@ export default function ServicePage() {
             {/* Right Side: Ultra Fast Charging */}
             <div className="lg:col-span-4 order-3 reveal-right fade-delay-1">
               <div className="flex flex-col items-start mb-5">
-                <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#00b4d8] mb-2">
-                  {service.hardware.ultraSpecTag}
-                </span>
+                {service.hardware.ultraSpecTag && (
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#00b4d8] mb-2">
+                    {service.hardware.ultraSpecTag}
+                  </span>
+                )}
                 <span
                   className="inline-block bg-[#00b4d8] text-white font-display font-black text-xl sm:text-2xl uppercase tracking-wider px-5 py-1.5 shadow-md"
                   style={{
@@ -702,6 +707,7 @@ export default function ServicePage() {
       <div className="w-full bg-[#7ee3ce] leading-none -mb-[1px] pointer-events-none relative z-10">
         <TornPaperEdge fillColor="#ffffff" heightClass="h-10 sm:h-14" />
       </div>
+      </main>
 
       {/* =================================================================== */}
       {/* 7. FOOTER                                                           */}

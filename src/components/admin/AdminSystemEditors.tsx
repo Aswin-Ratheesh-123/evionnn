@@ -469,9 +469,11 @@ export function NavigationThemeChatbotEditor({
 export function MediaLibraryPanel({
   assets,
   onAssetUploaded,
+  onAssetDeleted,
 }: {
   assets: string[];
   onAssetUploaded: (url: string) => void;
+  onAssetDeleted: (url: string) => void;
 }) {
   const [filter, setFilter] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -507,6 +509,24 @@ export function MediaLibraryPanel({
     void navigator.clipboard?.writeText(url);
     setCopiedUrl(url);
     setTimeout(() => setCopiedUrl(null), 2000);
+  };
+
+  const handleDeleteAsset = async (url: string) => {
+    if (!url.startsWith("/uploads/")) return;
+    setErr(null);
+    try {
+      const res = await fetch(`/api/admin/upload?file=${encodeURIComponent(url)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErr(data.error || "Could not delete file.");
+        return;
+      }
+      onAssetDeleted(url);
+    } catch {
+      setErr("Network error while deleting file.");
+    }
   };
 
   return (
@@ -547,18 +567,30 @@ export function MediaLibraryPanel({
               <span className="text-[10px] font-mono text-neutral-600 truncate" title={url}>
                 {url}
               </span>
-              <button
-                type="button"
-                onClick={() => copyPath(url)}
-                className="p-1.5 rounded-lg bg-white border border-neutral-200 hover:border-[#00b4d8] text-neutral-600 shrink-0 cursor-pointer"
-                title="Copy URL"
-              >
-                {copiedUrl === url ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => copyPath(url)}
+                  className="p-1.5 rounded-lg bg-white border border-neutral-200 hover:border-[#00b4d8] text-neutral-600 cursor-pointer"
+                  title="Copy URL"
+                >
+                  {copiedUrl === url ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
+                {url.startsWith("/uploads/") && (
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteAsset(url)}
+                    className="p-1.5 rounded-lg bg-white border border-neutral-200 hover:border-red-300 text-neutral-400 hover:text-red-600 cursor-pointer"
+                    title="Delete uploaded file"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
                 )}
-              </button>
+              </div>
             </div>
           </div>
         ))}

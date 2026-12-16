@@ -14,6 +14,8 @@ export function observeScrollReveals(threshold = 0.06): () => void {
     return () => {};
   }
 
+  const safeThreshold = Math.min(Math.max(threshold, 0.01), 0.02);
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -23,12 +25,12 @@ export function observeScrollReveals(threshold = 0.06): () => void {
         }
       });
     },
-    { threshold, rootMargin: "0px 0px -30px 0px" }
+    { threshold: safeThreshold, rootMargin: "0px 0px 40px 0px" }
   );
 
   els.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
+    if (rect.top < window.innerHeight + 40 && rect.bottom > 0) {
       requestAnimationFrame(() => el.classList.add("in-view"));
     } else {
       observer.observe(el);

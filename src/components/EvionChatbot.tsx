@@ -65,12 +65,15 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
+  const msgSeqRef = useRef(1);
+  const [prevWelcome, setPrevWelcome] = useState(chatbot.welcomeMessage);
 
-  useEffect(() => {
+  if (chatbot.welcomeMessage !== prevWelcome) {
+    setPrevWelcome(chatbot.welcomeMessage);
     setMessages((prev) =>
       prev.length === 1 && prev[0]?.id === "welcome" ? initialMessages : prev
     );
-  }, [initialMessages]);
+  }
 
   useEffect(() => {
     if (!isOpen) return;
@@ -93,14 +96,16 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
     const trimmed = rawText.trim();
     if (!trimmed) return;
 
+    const uSeq = msgSeqRef.current++;
+    const bSeq = msgSeqRef.current++;
     const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
+      id: `u-${uSeq}`,
       role: "user",
       text: trimmed,
     };
     const reply = generateReply(trimmed, chatbot.rules, chatbot.fallbackReply);
     const botMsg: ChatMessage = {
-      id: `b-${Date.now() + 1}`,
+      id: `b-${bSeq}`,
       role: "bot",
       text: reply.text,
       link: reply.link,

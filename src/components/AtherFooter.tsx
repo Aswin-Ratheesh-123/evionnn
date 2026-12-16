@@ -38,7 +38,7 @@ export default function AtherFooter() {
               className="h-6 w-auto object-contain"
             />
             <p className="text-[11px] text-neutral-400 leading-relaxed">
-              Evion Power Solutions Pvt. Ltd. Kerala’s premier electric car charging network and turnkey franchise partner.
+              EVION Charging Private Limited. Kerala’s premier electric car charging network and turnkey franchise partner.
             </p>
             <div className="text-[11px] space-y-1 text-neutral-300 pt-1">
               <div>
@@ -100,7 +100,7 @@ export default function AtherFooter() {
         {/* Bottom Credits */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
           <div>
-            © {new Date().getFullYear()} Evion Power Solutions Pvt. Ltd. All rights reserved. 100% KSEB & CEA Approved.
+            © {new Date().getFullYear()} EVION Charging Private Limited. All rights reserved. 100% KSEB & CEA Approved.
           </div>
 
           <div className="flex items-center space-x-4">

@@ -21,10 +21,12 @@ import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
 import SocialIcon, { SocialCode } from "@/components/SocialIcon";
 import { useSiteContent } from "@/components/SiteContentProvider";
+import { useCookieConsent } from "@/components/CookieConsent";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
 export default function ContactPage() {
   const { content } = useSiteContent();
+  const { allowMaps, savePreferences, consent } = useCookieConsent();
   const c = content.contact;
   const CONTACT_DETAILS = {
     phoneDisplay: c.phoneDisplay,
@@ -58,7 +60,7 @@ export default function ContactPage() {
   }, []);
 
   const handlePlaceholderClick = (label: string) => {
-    setPendingNotice(`${label} link is to be supplied by EVION.`);
+    setPendingNotice(`${label} link coming soon.`);
     setTimeout(() => setPendingNotice(null), 3500);
   };
 
@@ -182,9 +184,6 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
-                    [To be supplied]
-                  </span>
                 </div>
 
                 {/* WhatsApp */}
@@ -206,9 +205,6 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
-                    [To be supplied]
-                  </span>
                 </div>
 
                 {/* Email */}
@@ -227,9 +223,6 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
-                    [To be supplied]
-                  </span>
                 </div>
 
                 {/* Head Office Address */}
@@ -248,9 +241,11 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
-                    {CONTACT_DETAILS.officeNote}
-                  </span>
+                  {CONTACT_DETAILS.officeNote && (
+                    <span className="text-[10px] font-sans text-neutral-400 shrink-0 mt-1">
+                      {CONTACT_DETAILS.officeNote}
+                    </span>
+                  )}
                 </div>
 
                 {/* 24x7 Customer Support */}
@@ -281,7 +276,6 @@ export default function ContactPage() {
                       <Share2 className="w-3.5 h-3.5 text-[#00b4d8]" />
                       Social Links
                     </span>
-                    <span className="text-[10px] font-sans text-neutral-400">[To be supplied]</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     {CONTACT_DETAILS.socials.map((s) =>
@@ -320,7 +314,6 @@ export default function ContactPage() {
                       <Smartphone className="w-3.5 h-3.5 text-[#00b4d8]" />
                       EVION App
                     </span>
-                    <span className="text-[10px] font-sans text-neutral-400">[To be supplied]</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {CONTACT_DETAILS.appStores.map((app) => (
@@ -357,13 +350,34 @@ export default function ContactPage() {
                 shadowClassName="drop-shadow-[0_12px_24px_rgba(0,0,0,0.10)]"
               >
                 <div className="relative">
-                  <iframe
-                    src={CONTACT_DETAILS.mapEmbedUrl}
-                    title="EVION Head Office Map"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="w-full h-64 sm:h-72 border-0"
-                  />
+                  {allowMaps ? (
+                    <iframe
+                      src={CONTACT_DETAILS.mapEmbedUrl}
+                      title="EVION Head Office Map"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-64 sm:h-72 border-0"
+                    />
+                  ) : (
+                    <div className="w-full h-64 sm:h-72 flex flex-col items-center justify-center p-6 text-center space-y-3 bg-[#e6eff5] text-[#06283d]">
+                      <MapPin className="w-7 h-7 text-[#00b4d8]" />
+                      <div className="font-display font-black text-lg uppercase">
+                        Head Office Map Paused
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          savePreferences({
+                            functional: consent?.functional ?? true,
+                            maps: true,
+                          })
+                        }
+                        className="px-4 py-2 bg-[#00b4d8] hover:bg-[#06283d] text-white font-display font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
+                      >
+                        Allow Google Maps Embeds
+                      </button>
+                    </div>
+                  )}
                   <div className="bg-white px-4 py-2.5 border-t border-neutral-200 flex items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-neutral-700 truncate">
                       {CONTACT_DETAILS.officeAddress}

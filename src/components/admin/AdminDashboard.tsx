@@ -231,6 +231,11 @@ export default function AdminDashboard({
     notify("ok", `Uploaded ${url}`);
   };
 
+  const handleAssetDeleted = (url: string) => {
+    setAssets((prev) => prev.filter((item) => item !== url));
+    notify("ok", `Deleted ${url}`);
+  };
+
   const handleLogout = async () => {
     try {
       await fetch("/admin/api", { method: "DELETE" });
@@ -486,6 +491,7 @@ export default function AdminDashboard({
             <MediaLibraryPanel
               assets={assets}
               onAssetUploaded={handleAssetUploaded}
+              onAssetDeleted={handleAssetDeleted}
             />
           )}
 
