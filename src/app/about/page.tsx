@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
 /* -------------------------------------------------------------------------- */
@@ -232,84 +233,83 @@ function TornSilhouetteCutout({
 /* Content Data (Strictly Grounded in User's Provided Content Brief Images)   */
 /* -------------------------------------------------------------------------- */
 
-const COMPANY_FACTS = [
-  { label: "Legal name", value: "EVION Charging Private Limited" },
-  { label: "Base", value: "Kerala, India" },
-  { label: "Head office address", value: "[To be supplied]" },
-  { label: "Station type", value: "120 kW DC fast charger, unmanned, monitored 24x7" },
-  { label: "Team", value: "15 people at launch, 31 in Phase 2" },
-  { label: "Operating models", value: "COCO, FICO, FICO-JV, I-COCO" },
-  { label: "CIN / GST", value: "[To be supplied]" },
-];
-
-const STAND_FOR_PROMISES = [
-  {
-    num: "01",
-    title: "Easy to find",
-    line: "Every station verified on Google Maps and in the EVION app.",
-    icon: MapPin,
-    bgColor: "#ffffff",
-    prevBg: "#ffffff",
-    textDark: true,
-    accentColor: "#00b4d8",
-    alignRight: false,
-    waveVariant: 0,
-  },
-  {
-    num: "02",
-    title: "Easy to charge",
-    line: "Simple, guided charging from plug-in to payment.",
-    icon: Zap,
-    bgColor: "#f1f6fa",
-    prevBg: "#ffffff",
-    textDark: true,
-    accentColor: "#00b4d8",
-    alignRight: true,
-    waveVariant: 1,
-  },
-  {
-    num: "03",
-    title: "Clear pricing",
-    line: "Price per kWh shown before you plug in. No hidden costs.",
-    icon: IndianRupee,
-    bgColor: "#dff4f9",
-    prevBg: "#f1f6fa",
-    textDark: true,
-    accentColor: "#065f73",
-    alignRight: false,
-    waveVariant: 2,
-  },
-  {
-    num: "04",
-    title: "Reliable service",
-    line: "Stations monitored 24x7 from our central control room.",
-    icon: Activity,
-    bgColor: "#7ee3ce",
-    prevBg: "#dff4f9",
-    textDark: true,
-    accentColor: "#06283d",
-    alignRight: true,
-    waveVariant: 3,
-  },
-  {
-    num: "05",
-    title: "Real support",
-    line: "Real people on call, 24x7.",
-    icon: PhoneCall,
-    bgColor: "#00b4d8",
-    prevBg: "#7ee3ce",
-    textDark: false,
-    accentColor: "#ffffff",
-    alignRight: false,
-    waveVariant: 4,
-  },
-];
+const PROMISE_ICON_MAP = {
+  MapPin,
+  Zap,
+  IndianRupee,
+  Activity,
+  PhoneCall,
+};
 
 export default function AboutPage() {
+  const { content } = useSiteContent();
+  const { about, brand } = content;
+  const AT_A_GLANCE_COUNTERS = about.atAGlance.counters.map((c, idx) => ({
+    ...c,
+    anim: idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right",
+  }));
+  const STAND_FOR_PROMISES = about.standFor.promises;
+
   const [linkedInNotice, setLinkedInNotice] = useState(false);
+  const [counterProgress, setCounterProgress] = useState(0);
+  const counterSectionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return observeScrollReveals(0.06);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const node = counterSectionRef.current;
+    if (!node) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCounterProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+    let started = false;
+
+    const runCountAnimation = () => {
+      if (started) return;
+      started = true;
+      const duration = 3200;
+      const startTime = performance.now();
+
+      const step = (now: number) => {
+        const elapsed = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - elapsed, 2);
+        setCounterProgress(eased);
+        if (elapsed < 1) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          runCountAnimation();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      runCountAnimation();
+    } else {
+      observer.observe(node);
+    }
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleLinkedInClick = () => {
@@ -379,39 +379,36 @@ export default function AboutPage() {
                   clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
                 }}
               >
-                01 • WHO WE ARE • ABOUT EVION
+                {about.heroEyebrow}
               </div>
 
               <h1 className="font-montserrat font-extrabold tracking-tight text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] text-white drop-shadow-sm">
-                Your reliable{" "}
+                {about.heroTitleMain}{" "}
                 <span className="text-[#7ee3ce] block sm:inline">
-                  EV charging network.
+                  {about.heroTitleHighlight}
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-white/95 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
-                EVION Charging Private Limited is a Kerala-based EV charging company. We design,
-                install, run and monitor DC fast-charging stations, so EV drivers can charge with
-                confidence and partners can own a share of India&apos;s charging network. We start in
-                Kerala and grow one city and one corridor at a time.
+                {about.heroDescription}
               </p>
 
               {/* Open Ruled Trajectory Marker (No Box) */}
               <div className="pt-2 flex flex-wrap items-center gap-6 sm:gap-10 border-t border-white/25 max-w-xl">
                 <div className="pt-4">
                   <span className="font-display font-black text-2xl sm:text-3xl text-[#7ee3ce] block leading-none">
-                    25 → 500
+                    {about.heroStat1Value}
                   </span>
                   <span className="text-[11px] font-sans uppercase tracking-wider text-white/80">
-                    Stations • Kerala to India
+                    {about.heroStat1Label}
                   </span>
                 </div>
                 <div className="pt-4">
                   <span className="font-display font-black text-2xl sm:text-3xl text-white block leading-none">
-                    120 kW DC
+                    {about.heroStat2Value}
                   </span>
                   <span className="text-[11px] font-sans uppercase tracking-wider text-white/80">
-                    Unmanned • Monitored 24x7
+                    {about.heroStat2Label}
                   </span>
                 </div>
               </div>
@@ -434,7 +431,7 @@ export default function AboutPage() {
                   matColorClass="bg-white"
                 >
                   <Image
-                    src="/images/evion-station-family-hub.jpg"
+                    src={about.heroImageUrl}
                     alt="EVION Fast-Charging Hub in Kerala"
                     fill
                     sizes="(max-width: 768px) 380px, 440px"
@@ -452,7 +449,7 @@ export default function AboutPage() {
                   }}
                 >
                   <span className="font-display font-black text-sm sm:text-base uppercase tracking-wider block">
-                    Charge Ahead, Together.
+                    {about.heroBookmarkTag}
                   </span>
                 </div>
               </div>
@@ -498,8 +495,8 @@ export default function AboutPage() {
                   matColorClass="bg-[#f1f6fa]"
                 >
                   <Image
-                    src="/images/evion-founder-portrait.jpg"
-                    alt="Sayanth Suresh — Founder & Managing Director, EVION Charging"
+                    src={about.founder.imageUrl}
+                    alt={`${about.founder.name} — ${about.founder.role}, EVION Charging`}
                     fill
                     sizes="(max-width: 768px) 340px, 380px"
                     className="object-cover object-top"
@@ -515,26 +512,38 @@ export default function AboutPage() {
                   }}
                 >
                   <div className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight leading-none text-white">
-                    Sayanth Suresh
+                    {about.founder.name}
                   </div>
                   <div className="text-xs font-sans uppercase tracking-widest text-[#7ee3ce] mt-1">
-                    Founder &amp; Managing Director
+                    {about.founder.role}
                   </div>
                 </div>
               </div>
 
               {/* Photo & LinkedIn Metadata Directly on Paper (No Box) */}
               <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-sans text-neutral-500 pl-2">
-                <span>Photo: [To be supplied]</span>
+                <span>{about.founder.photoNote}</span>
                 <span>•</span>
-                <button
-                  type="button"
-                  onClick={handleLinkedInClick}
-                  className="inline-flex items-center gap-1 text-[#00b4d8] font-bold hover:underline cursor-pointer"
-                >
-                  <span>LinkedIn: [To be supplied]</span>
-                  <ExternalLink className="w-3 h-3" />
-                </button>
+                {about.founder.linkedinHref ? (
+                  <a
+                    href={about.founder.linkedinHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#00b4d8] font-bold hover:underline"
+                  >
+                    <span>{about.founder.linkedinNote}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleLinkedInClick}
+                    className="inline-flex items-center gap-1 text-[#00b4d8] font-bold hover:underline cursor-pointer"
+                  >
+                    <span>{about.founder.linkedinNote}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </button>
+                )}
               </div>
               {linkedInNotice && (
                 <p className="mt-2 pl-2 text-[11px] font-sans text-[#0086a8]">
@@ -547,21 +556,16 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-8 reveal-right fade-delay-1">
               <div className="space-y-4">
                 <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#00b4d8] block">
-                  OUR STORY
+                  {about.founder.storyEyebrow}
                 </span>
                 <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95] text-neutral-800">
-                  Franchise discipline, built for{" "}
-                  <span className="text-[#00b4d8]">EV charging.</span>
+                  {about.founder.storyHeadingMain}{" "}
+                  <span className="text-[#00b4d8]">{about.founder.storyHeadingHighlight}</span>
                 </h2>
               </div>
 
               <p className="text-base sm:text-lg lg:text-xl text-neutral-600 leading-relaxed text-justify">
-                EVION was founded by{" "}
-                <strong className="font-bold text-neutral-800">Sayanth Suresh</strong>, a mechanical
-                engineer who chose entrepreneurship straight after his degree. He began in retail in
-                2021 and runs two FirstCry (Brainbees) franchise outlets. Operating those franchises
-                showed him how a well-run partner model can scale, and where EV drivers were being let
-                down. EVION brings that franchise discipline to EV charging.
+                {about.founder.storyParagraph}
               </p>
 
               {/* Sculptural Open Pull Quote (Zero Box Borders — Paper Slash Accent Only) */}
@@ -573,10 +577,10 @@ export default function AboutPage() {
                   &ldquo;
                 </span>
                 <blockquote className="font-montserrat font-extrabold text-xl sm:text-2xl lg:text-[1.65rem] text-neutral-800 leading-snug tracking-tight">
-                  Building businesses today. Powering India&apos;s electric future tomorrow.
+                  {about.founder.quote}
                 </blockquote>
                 <cite className="block not-italic text-xs font-sans font-bold uppercase tracking-widest text-neutral-500 mt-3">
-                  — Sayanth Suresh, Founder &amp; Managing Director
+                  {about.founder.quoteCite}
                 </cite>
               </div>
             </div>
@@ -602,39 +606,54 @@ export default function AboutPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-neutral-300/80">
             <div>
               <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
-                COMPANY FACTS STRIP
+                {about.atAGlance.eyebrow}
               </span>
               <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-neutral-800 mt-1">
-                At a Glance
+                {about.atAGlance.heading}
               </h2>
             </div>
             <p className="text-xs sm:text-sm font-sans text-neutral-500">
-              EVION Charging Private Limited • Kerala, India
+              {about.atAGlance.subtitle}
             </p>
           </div>
 
-          {/* Open Two-Column Flowing Hairline List — Zero Rectangular Cards */}
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 divide-y divide-neutral-300/75 border-b border-neutral-300/75">
-            {COMPANY_FACTS.map((fact) => (
-              <div
-                key={fact.label}
-                className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-6"
-              >
-                <dt className="text-xs font-sans font-bold uppercase tracking-wider text-neutral-500 shrink-0">
-                  {fact.label}
-                </dt>
-                <dd
-                  className={`text-sm sm:text-base font-bold sm:text-right ${
-                    fact.value === "[To be supplied]"
-                      ? "font-sans text-xs text-neutral-400"
-                      : "text-neutral-800"
-                  }`}
+          {/* Open 4-Column Animated Papercut Counter Grid (Zero Background Boxes) */}
+          <div
+            ref={counterSectionRef}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pt-10 sm:pt-12 items-stretch"
+          >
+            {AT_A_GLANCE_COUNTERS.map((item, idx) => {
+              const currentValue = Math.round(item.target * counterProgress);
+              return (
+                <div
+                  key={item.label}
+                  className={`px-4 py-4 flex flex-col items-center justify-center text-center gap-3.5 ${item.anim} fade-delay-${Math.min(4, idx + 1)}`}
                 >
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+                  <div className="relative inline-block font-display font-black text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none tabular-nums select-none">
+                    {/* Back Mint Cardstock Cutout Shadow Layer */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-[4px] translate-y-[4px] text-[#7ee3ce] pointer-events-none"
+                    >
+                      {currentValue}
+                      <span>{item.suffix}</span>
+                    </span>
+                    {/* Top Die-Cut Number Layer */}
+                    <span className="relative z-10 inline-block text-[#06283d] [-webkit-text-stroke:1.5px_#ffffff] [paint-order:stroke_fill] drop-shadow-[0_4px_6px_rgba(6,40,61,0.18)]">
+                      {currentValue}
+                      <span className="text-[#00b4d8]">{item.suffix}</span>
+                    </span>
+                  </div>
+
+                  <div className="w-8 h-0.5 bg-[#00b4d8]/50 mx-auto" />
+
+                  <div className="text-xs sm:text-sm font-sans font-bold uppercase tracking-wider text-neutral-600 leading-snug">
+                    {item.label}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -664,7 +683,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
               <div className="lg:col-span-4">
                 <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#06283d] block mb-2">
-                  02 • MISSION, VISION AND VALUES
+                  {about.missionVision.eyebrow}
                 </span>
                 <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.88] text-white">
                   Our
@@ -674,9 +693,7 @@ export default function AboutPage() {
               </div>
               <div className="lg:col-span-8 lg:pt-4">
                 <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-white drop-shadow-xs max-w-4xl mx-auto text-justify">
-                  To build an EV charging network people can trust: stations that are easy to find,
-                  easy to use, clearly priced and always supported, run in partnership with local
-                  investors and site owners.
+                  {about.missionVision.missionText}
                 </p>
               </div>
             </div>
@@ -694,16 +711,15 @@ export default function AboutPage() {
         />
         <div className="bg-[#7ee3ce] text-[#06283d] py-14 sm:py-20 relative overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10 reveal-right">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-              <div className="lg:col-span-8 order-2 lg:order-1">
-                <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-[#06283d] max-w-4xl mx-auto text-justify">
-                  To become India&apos;s most reliable partner-owned EV charging network, growing
-                  from 25 stations in Kerala to 500 stations across India.
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-9 order-2 lg:order-1">
+                <p className="font-montserrat font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-[3.15rem] leading-[1.08] tracking-tight text-[#06283d] text-left">
+                  {about.missionVision.visionText}
                 </p>
               </div>
-              <div className="lg:col-span-4 lg:text-right order-1 lg:order-2">
+              <div className="lg:col-span-3 lg:text-right order-1 lg:order-2">
                 <span className="text-xs font-sans font-bold tracking-[0.2em] uppercase text-[#06283d]/70 block mb-2">
-                  SCALE ROADMAP
+                  {about.missionVision.visionEyebrow}
                 </span>
                 <h2 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.88] text-[#06283d]">
                   Our
@@ -727,11 +743,11 @@ export default function AboutPage() {
         <div className="bg-[#06283d] text-white py-14 sm:py-20 relative overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-8 text-center relative z-10 reveal-zoom">
             <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#7ee3ce] block mb-4">
-              BRAND LINE
+              {about.missionVision.brandLineEyebrow}
             </span>
             <p className="font-montserrat font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white leading-none">
-              Charge Ahead,{" "}
-              <span className="text-[#7ee3ce]">Together.</span>
+              {about.missionVision.brandLineMain}{" "}
+              <span className="text-[#7ee3ce]">{about.missionVision.brandLineHighlight}</span>
             </p>
           </div>
         </div>
@@ -754,10 +770,10 @@ export default function AboutPage() {
         {/* Intro Heading Directly on White Sheet */}
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-12 reveal-left">
           <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
-            OUR FIVE PROMISES
+            {about.standFor.eyebrow}
           </span>
           <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
-            What we stand for
+            {about.standFor.heading}
           </h2>
           <div className="w-16 h-1.5 bg-[#00b4d8] mt-3 reveal-line" />
         </div>
@@ -765,7 +781,7 @@ export default function AboutPage() {
         {/* 5 Layered Torn-Paper Strata Stacked Seamlessly */}
         <div>
           {STAND_FOR_PROMISES.map((item, idx) => {
-            const Icon = item.icon;
+            const Icon = PROMISE_ICON_MAP[item.icon] || MapPin;
             return (
               <div key={item.num} className="relative">
                 {idx > 0 && (
@@ -870,7 +886,7 @@ export default function AboutPage() {
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24 relative z-10 reveal-zoom">
           <span className="text-xs font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block mb-8 text-center">
-            CHARGE WHILE YOU...
+            {about.ribbons.eyebrow}
           </span>
 
           {/* Three Overlapping Slanted Paper-Cut Ribbons (No Rectangular Cards) */}
@@ -882,7 +898,7 @@ export default function AboutPage() {
               }}
             >
               <span className="font-montserrat font-black text-2xl sm:text-4xl lg:text-5xl tracking-tight">
-                Charge while you dine.
+                {about.ribbons.line1}
               </span>
               <Utensils className="w-7 h-7 sm:w-10 sm:h-10 text-[#7ee3ce] shrink-0" />
             </div>
@@ -895,7 +911,7 @@ export default function AboutPage() {
             >
               <ShoppingBag className="w-7 h-7 sm:w-10 sm:h-10 text-[#06283d] shrink-0" />
               <span className="font-montserrat font-black text-2xl sm:text-4xl lg:text-5xl tracking-tight text-right">
-                Charge while you shop.
+                {about.ribbons.line2}
               </span>
             </div>
 
@@ -906,7 +922,7 @@ export default function AboutPage() {
               }}
             >
               <span className="font-montserrat font-black text-2xl sm:text-4xl lg:text-5xl tracking-tight">
-                Charge while you stay.
+                {about.ribbons.line3}
               </span>
               <BedDouble className="w-7 h-7 sm:w-10 sm:h-10 text-[#00b4d8] shrink-0" />
             </div>
@@ -954,14 +970,14 @@ export default function AboutPage() {
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans">
           <div className="flex items-center gap-3">
             <Image
-              src="/images/evion-logo.png"
+              src={brand.logoDarkUrl}
               alt="EVION"
               width={110}
               height={20}
               className="h-5 w-auto object-contain"
               style={{ width: "auto" }}
             />
-            <span>© 2026 EVION Charging Private Limited. All rights reserved.</span>
+            <span>{about.copyrightText}</span>
           </div>
           <div className="flex items-center gap-6 font-bold uppercase tracking-wider">
             <Link href="/" className="hover:text-[#00b4d8] transition-colors">

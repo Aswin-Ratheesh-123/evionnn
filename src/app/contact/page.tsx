@@ -19,50 +19,33 @@ import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
+import SocialIcon, { SocialCode } from "@/components/SocialIcon";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
-// Centralized contact config — replace placeholder URLs/numbers when finalized by EVION
-const CONTACT_DETAILS = {
-  phoneDisplay: "+91 6238-887611",
-  phoneHref: "tel:+916238887611",
-  whatsappDisplay: "+91 6238-887611",
-  whatsappHref: "https://wa.me/916238887611",
-  emailDisplay: "Info@evioncharging.com",
-  emailHref: "mailto:Info@evioncharging.com",
-  officeCompany: "Evion Power Solutions Pvt. Ltd.",
-  officeAddress: "Infopark Expressway, Kakkanad, Kochi, Kerala 682042",
-  officeNote: "[Exact suite / floor to be supplied]",
-  mapEmbedUrl:
-    "https://maps.google.com/maps?q=Infopark%20Expressway,%20Kakkanad,%20Kochi,%20Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed",
-  mapLinkUrl: "https://maps.google.com/?q=Infopark+Expressway+Kakkanad+Kochi+Kerala",
-  officeHours: [
-    { day: "Monday – Saturday", time: "9:30 AM – 6:30 PM IST" },
-    { day: "Sunday", time: "Closed (Office)" },
-    { day: "24x7 Control Room", time: "Active Around the Clock (Charger Support)" },
-  ],
-  socials: [
-    { code: "IG", name: "Instagram", href: "#instagram", status: "To be supplied" },
-    { code: "IN", name: "LinkedIn", href: "#linkedin", status: "To be supplied" },
-    { code: "X", name: "X (Twitter)", href: "#x", status: "To be supplied" },
-    { code: "YT", name: "YouTube", href: "#youtube", status: "To be supplied" },
-  ],
-  appStores: [
-    {
-      store: "Google Play",
-      subtitle: "Android App",
-      href: "#play-store",
-      status: "To be supplied",
-    },
-    {
-      store: "App Store",
-      subtitle: "iOS App",
-      href: "#app-store",
-      status: "To be supplied",
-    },
-  ],
-};
-
 export default function ContactPage() {
+  const { content } = useSiteContent();
+  const c = content.contact;
+  const CONTACT_DETAILS = {
+    phoneDisplay: c.phoneDisplay,
+    phoneHref: c.phoneHref,
+    whatsappDisplay: c.whatsappDisplay,
+    whatsappHref: c.whatsappHref,
+    emailDisplay: c.emailDisplay,
+    emailHref: c.emailHref,
+    officeCompany: c.officeCompany,
+    officeAddress: c.officeAddress,
+    officeNote: c.officeNote,
+    mapEmbedUrl: c.mapEmbedUrl,
+    mapLinkUrl: c.mapLinkUrl,
+    supportAvailability: {
+      title: c.supportTitle,
+      detail: c.supportDetail,
+    },
+    socials: c.socials,
+    appStores: c.appStores,
+  };
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [topic, setTopic] = useState("Franchise & Investment");
@@ -79,8 +62,23 @@ export default function ContactPage() {
     setTimeout(() => setPendingNotice(null), 3500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "contact",
+          name,
+          phone,
+          summary: `${topic}: ${message.slice(0, 90)}`,
+          details: { topic, message },
+        }),
+      });
+    } catch {
+      // Keep UI confirmation resilient
+    }
     setSubmitted(true);
   };
 
@@ -105,12 +103,12 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-3 reveal-left">
               <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
-                CONTACT EVION • SUPPORT &amp; HEAD OFFICE
+                {c.heroEyebrow}
               </span>
               <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]">
-                Talk to Our Team.{" "}
+                {c.heroTitleMain}{" "}
                 <span className="text-[#7ee3ce] block sm:inline">
-                  24x7 Network Support &amp; Partner Desk.
+                  {c.heroTitleHighlight}
                 </span>
               </h1>
             </div>
@@ -118,18 +116,18 @@ export default function ContactPage() {
             <div className="lg:col-span-5 grid grid-cols-2 divide-x divide-white/25 border-y border-white/25 py-3 reveal-right fade-delay-1">
               <div className="pr-4">
                 <div className="font-display font-black text-xl sm:text-2xl text-white">
-                  24x7 Desk
+                  {c.kpi1Value}
                 </div>
                 <div className="text-[11px] text-white/85 mt-0.5">
-                  Live Control Room Support
+                  {c.kpi1Label}
                 </div>
               </div>
               <div className="pl-4">
                 <div className="font-display font-black text-xl sm:text-2xl text-white">
-                  &lt; 24 Hours
+                  {c.kpi2Value}
                 </div>
                 <div className="text-[11px] text-white/85 mt-0.5">
-                  Franchise Callback SLA
+                  {c.kpi2Label}
                 </div>
               </div>
             </div>
@@ -157,13 +155,13 @@ export default function ContactPage() {
             <div className="lg:col-span-6 space-y-8 reveal-left">
               <div>
                 <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
-                  DIRECT CHANNELS
+                  {c.channelsEyebrow}
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-neutral-700 mt-1">
-                  Reach Us Directly
+                  {c.channelsHeading}
                 </h2>
                 <p className="text-xs text-neutral-500 mt-1 text-justify">
-                  Final official handles, store URLs, and branch details marked below are ready to be updated once confirmed.
+                  {c.channelsSubtext}
                 </p>
               </div>
 
@@ -255,27 +253,20 @@ export default function ContactPage() {
                   </span>
                 </div>
 
-                {/* Office Hours */}
+                {/* 24x7 Customer Support */}
                 <div className="py-4 flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-3 w-full">
+                  <div className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-[#00b4d8] shrink-0 mt-1" />
-                    <div className="w-full space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400">
-                          Office Hours
-                        </span>
-                        <span className="text-[10px] font-sans text-neutral-400">
-                          [To be supplied]
-                        </span>
-                      </div>
-                      <div className="space-y-1 text-xs sm:text-sm">
-                        {CONTACT_DETAILS.officeHours.map((item) => (
-                          <div key={item.day} className="flex items-center justify-between gap-2">
-                            <span className="font-semibold text-neutral-700">{item.day}</span>
-                            <span className="font-sans text-xs text-neutral-600">{item.time}</span>
-                          </div>
-                        ))}
-                      </div>
+                    <div>
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
+                        Customer Support
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-neutral-800">
+                        {CONTACT_DETAILS.supportAvailability.title}
+                      </p>
+                      <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                        {CONTACT_DETAILS.supportAvailability.detail}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -293,17 +284,32 @@ export default function ContactPage() {
                     <span className="text-[10px] font-sans text-neutral-400">[To be supplied]</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    {CONTACT_DETAILS.socials.map((s) => (
-                      <button
-                        key={s.code}
-                        type="button"
-                        onClick={() => handlePlaceholderClick(s.name)}
-                        title={`${s.name} (${s.status})`}
-                        className="w-10 h-10 bg-white border border-neutral-300 text-neutral-700 font-sans font-bold text-xs flex items-center justify-center hover:border-[#00b4d8] hover:text-[#00b4d8] hover:-translate-y-0.5 transition-all cursor-pointer"
-                      >
-                        {s.code}
-                      </button>
-                    ))}
+                    {CONTACT_DETAILS.socials.map((s) =>
+                      s.href.startsWith("http") ? (
+                        <a
+                          key={s.code}
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={s.name}
+                          title={s.name}
+                          className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
+                        >
+                          <SocialIcon code={s.code as SocialCode} className="w-6 h-6" />
+                        </a>
+                      ) : (
+                        <button
+                          key={s.code}
+                          type="button"
+                          onClick={() => handlePlaceholderClick(s.name)}
+                          aria-label={s.name}
+                          title={`${s.name} (${s.status})`}
+                          className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+                        >
+                          <SocialIcon code={s.code as SocialCode} className="w-6 h-6" />
+                        </button>
+                      )
+                    )}
                   </div>
                 </div>
 

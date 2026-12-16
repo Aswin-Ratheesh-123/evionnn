@@ -1,43 +1,50 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
+import { getSiteContent } from "@/lib/contentStore";
+
+export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://evioncharging.com"
-  ),
-  title: "Evion Charging | Fast EV Charging Network & Franchise in Kerala",
-  description:
-    "A day's charge in 10 minutes. Kerala's premier electric vehicle charging station network and turnkey franchise partner.",
-  keywords: [
-    "EV charging Kerala",
-    "electric car charging franchise",
-    "Evion charging",
-    "EV franchise Kerala",
-    "Ather style EV charging",
-    "Kochi EV charger",
-    "DC fast charger franchise",
-    "highway EV charging station"
-  ],
-  authors: [{ name: "Evion Power Solutions Pvt. Ltd." }],
-  openGraph: {
-    title: "Evion Charging | Fast EV Charging Network & Franchise in Kerala",
-    description:
-      "A day's charge, in 10 minutes. High-yield EV charging station franchise opportunities across Kerala.",
-    images: ["/images/evion-station-family-hub.jpg"],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getSiteContent();
+  return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL || "https://evioncharging.com"
+    ),
+    title: content.brand.siteTitle,
+    description: content.brand.siteDescription,
+    keywords: [
+      "EV charging Kerala",
+      "electric car charging franchise",
+      "Evion charging",
+      "EV franchise Kerala",
+      "Ather style EV charging",
+      "Kochi EV charger",
+      "DC fast charger franchise",
+      "highway EV charging station",
+    ],
+    authors: [{ name: "Evion Power Solutions Pvt. Ltd." }],
+    openGraph: {
+      title: content.brand.siteTitle,
+      description: content.brand.siteDescription,
+      images: [content.about.heroImageUrl || "/images/evion-station-family-hub.jpg"],
+    },
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initialContent = await getSiteContent();
+
   return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
@@ -86,7 +93,9 @@ export default function RootLayout({
           }}
           aria-hidden="true"
         />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SiteContentProvider initialContent={initialContent}>
+          <SmoothScroll>{children}</SmoothScroll>
+        </SiteContentProvider>
       </body>
     </html>
   );

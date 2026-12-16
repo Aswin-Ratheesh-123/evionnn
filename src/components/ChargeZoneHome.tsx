@@ -22,6 +22,9 @@ import TornPaperEdge, { TORN_TOP_LINE_PATH, getTornTopClipPath } from "@/compone
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperCard from "@/components/TornPaperCard";
 import FloatingHeader from "@/components/FloatingHeader";
+import LandEnquiryModal from "@/components/LandEnquiryModal";
+import SocialIcon from "@/components/SocialIcon";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
 interface ChargeZoneHomeProps {
@@ -29,189 +32,27 @@ interface ChargeZoneHomeProps {
 }
 
 export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeProps) {
+  const { content } = useSiteContent();
+  const { home, contact, footer, brand } = content;
+  const GRID_STATIONS = home.findEvion.stations;
   const [activeStationIdx, setActiveStationIdx] = useState(0);
+  const [landModalOpen, setLandModalOpen] = useState(false);
   const [mapWidthBucket, setMapWidthBucket] = useState(0);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const lastMapWidthRef = useRef(0);
-  const [activeChargeMode, setActiveChargeMode] = useState<"app" | "auto" | "rfid">("app");
-  const chargeModeRefs = useRef<Record<"app" | "auto" | "rfid", HTMLDivElement | null>>({
+  const [activeChargeMode, setActiveChargeMode] = useState<"app" | "auto" | "rfid" | "upi">("app");
+  const chargeModeRefs = useRef<Record<"app" | "auto" | "rfid" | "upi", HTMLDivElement | null>>({
     app: null,
     auto: null,
     rfid: null,
+    upi: null,
   });
 
-  const GRID_STATIONS = [
-    {
-      id: "kannur",
-      name: "Evion Kannur Superhub",
-      city: "Kannur",
-      highway: "NH-66 Malabar Spine",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "NH-66 Thazhe Chovva, Kannur, Kerala",
-      mapQuery: "Kannur, Kerala",
-      lat: 11.8745,
-      lng: 75.3704,
-    },
-    {
-      id: "kasaragod",
-      name: "Evion Kasaragod Hub",
-      city: "Kasaragod",
-      highway: "NH-66 North Gateway",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "NH-66 Vidyanagar, Kasaragod, Kerala",
-      mapQuery: "Kasaragod, Kerala",
-      lat: 12.4996,
-      lng: 74.9869,
-    },
-    {
-      id: "wayanad",
-      name: "Evion Wayanad Gateway",
-      city: "Wayanad",
-      highway: "NH-766 Foothills",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "NH-766 Kalpetta Bypass, Wayanad, Kerala",
-      mapQuery: "Kalpetta, Wayanad, Kerala",
-      lat: 11.6103,
-      lng: 76.0828,
-    },
-    {
-      id: "kozhikode",
-      name: "Evion Malabar Coast Hub",
-      city: "Kozhikode",
-      highway: "NH-66 Malabar Spine",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "Beach Road & Mini Bypass, Kozhikode, Kerala",
-      mapQuery: "Kozhikode, Kerala",
-      lat: 11.2588,
-      lng: 75.7804,
-    },
-    {
-      id: "malappuram",
-      name: "Evion Malappuram Hub",
-      city: "Malappuram",
-      highway: "NH-66 Corridor",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "NH-66 Kottakkal Junction, Malappuram, Kerala",
-      mapQuery: "Malappuram, Kerala",
-      lat: 11.0046,
-      lng: 76.0044,
-    },
-    {
-      id: "palakkad",
-      name: "Evion Palakkad Gateway",
-      city: "Palakkad",
-      highway: "NH-544 Gateway",
-      power: "180kW DC",
-      guns: "3 / 4 Guns Online",
-      address: "NH-544 Chandranagar Bypass, Palakkad, Kerala",
-      mapQuery: "Palakkad, Kerala",
-      lat: 10.7867,
-      lng: 76.6548,
-    },
-    {
-      id: "thrissur",
-      name: "Evion Mannuthy Superhub",
-      city: "Thrissur",
-      highway: "NH-544 Corridor",
-      power: "180kW DC",
-      guns: "4 / 4 Guns Online",
-      address: "Highway Food Street Complex, Mannuthy, Thrissur",
-      mapQuery: "Mannuthy, Thrissur, Kerala",
-      lat: 10.5303,
-      lng: 76.2650,
-    },
-    {
-      id: "ernakulam",
-      name: "Evion Superhub Edappally",
-      city: "Ernakulam",
-      highway: "NH-66 / NH-544 Junction",
-      power: "180kW DC",
-      guns: "3 / 4 Guns Online",
-      address: "Near Lulu Mall, Edappally, Kochi, Ernakulam",
-      mapQuery: "Edappally, Kochi, Ernakulam, Kerala",
-      lat: 10.0261,
-      lng: 76.3125,
-    },
-    {
-      id: "idukki",
-      name: "Evion Tea Highlands Hub",
-      city: "Idukki",
-      highway: "NH-85 Hill Corridor",
-      power: "60kW DC + 22kW AC",
-      guns: "2 / 3 Guns Online",
-      address: "Munnar Corridor, Idukki, Kerala",
-      mapQuery: "Munnar, Idukki, Kerala",
-      lat: 10.0889,
-      lng: 77.0595,
-    },
-    {
-      id: "kottayam",
-      name: "Evion Kottayam Hub",
-      city: "Kottayam",
-      highway: "MC Road Spine",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "MC Road Nagampadam, Kottayam, Kerala",
-      mapQuery: "Kottayam, Kerala",
-      lat: 9.5916,
-      lng: 76.5222,
-    },
-    {
-      id: "alappuzha",
-      name: "Evion Cherthala Waypoint",
-      city: "Alappuzha",
-      highway: "NH-66 Coastal Route",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "NH-66 Cherthala Bypass, Alappuzha, Kerala",
-      mapQuery: "Alappuzha, Kerala",
-      lat: 9.6836,
-      lng: 76.3360,
-    },
-    {
-      id: "pathanamthitta",
-      name: "Evion Pathanamthitta Hub",
-      city: "Pathanamthitta",
-      highway: "Central Travancore Route",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "TK Road Junction, Pathanamthitta, Kerala",
-      mapQuery: "Pathanamthitta, Kerala",
-      lat: 9.2648,
-      lng: 76.7870,
-    },
-    {
-      id: "kollam",
-      name: "Evion Kollam Coastal Hub",
-      city: "Kollam",
-      highway: "NH-66 Bypass",
-      power: "120kW DC",
-      guns: "2 / 2 Guns Online",
-      address: "Chinnakada NH-66 Bypass, Kollam, Kerala",
-      mapQuery: "Kollam, Kerala",
-      lat: 8.8932,
-      lng: 76.6141,
-    },
-    {
-      id: "thiruvananthapuram",
-      name: "Evion Flagship Technopark",
-      city: "Thiruvananthapuram",
-      highway: "NH-66 Bypass",
-      power: "180kW DC",
-      guns: "3 / 4 Guns Online",
-      address: "Opposite Technopark Phase 3 Gate, Thiruvananthapuram",
-      mapQuery: "Technopark Phase 3, Thiruvananthapuram, Kerala",
-      lat: 8.5499,
-      lng: 76.8794,
-    },
-  ];
-
   const activeStation = GRID_STATIONS[activeStationIdx] || GRID_STATIONS[0];
+  const appMode = home.waysToCharge.modes.find((m) => m.id === "app") || home.waysToCharge.modes[0];
+  const autoMode = home.waysToCharge.modes.find((m) => m.id === "auto") || home.waysToCharge.modes[1];
+  const rfidMode = home.waysToCharge.modes.find((m) => m.id === "rfid") || home.waysToCharge.modes[2];
+  const upiMode = home.waysToCharge.modes.find((m) => m.id === "upi") || home.waysToCharge.modes[3];
 
   const statesTopClip = getTornTopClipPath(52);
 
@@ -220,7 +61,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
     return observeScrollReveals(0.08);
   }, []);
 
-  // Mobile scroll-linked spotlight for 01 / 02 / 03 in Plug In. Tap. Or Go.
+  // Mobile scroll-linked spotlight for 01 / 02 / 03 / 04 in Plug In. Tap. Or Go.
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -233,6 +74,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               | "app"
               | "auto"
               | "rfid"
+              | "upi"
               | null;
             if (mode) setActiveChargeMode(mode);
           }
@@ -244,7 +86,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       }
     );
 
-    (["app", "auto", "rfid"] as const).forEach((m) => {
+    (["app", "auto", "rfid", "upi"] as const).forEach((m) => {
       const node = chargeModeRefs.current[m];
       if (node) mobileObserver.observe(node);
     });
@@ -289,7 +131,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         {/* Hand-Torn Paper Cut Photographic Print Card with Authentic Deckle Matte */}
         <TornPaperCard className="w-full aspect-[316/468]">
           <Image
-            src="/images/hero-station-charger-family-v5.jpg"
+            src={home.heroImageUrl}
             alt="EVION Highway Superhub Fast Charging with MG ZS EV in Kerala"
             fill
             sizes="(max-width: 768px) 100vw, 450px"
@@ -322,7 +164,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       {/* ========================================================================= */}
       {/* 2. HERO SECTION (Exact Reference: Red Block, Torn Edge, Sky Blue Wash)    */}
       {/* ========================================================================= */}
-      <section className="relative z-20 w-full overflow-x-clip bg-[#00b4d8]">
+      <section className="relative z-20 w-full overflow-x-clip bg-[#00b4d8]" style={{ backgroundColor: brand.primaryAccent }}>
         {/* Subtle Diagonal Paper Crease across Hero Canvas */}
         <div
           className="absolute inset-0 pointer-events-none z-0 opacity-20"
@@ -351,13 +193,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <div className="relative block lg:inline-block ml-2 sm:ml-8 md:ml-12 lg:ml-14 xl:ml-16 mt-8 sm:mt-14 md:mt-16 lg:mt-24 xl:mt-28">
                 <h1 className="font-montserrat font-extrabold tracking-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.25rem] leading-[1.08] sm:leading-[1.05] select-none relative z-0 pb-4 sm:pb-6 lg:pb-8">
                   <span className="block text-white animate-hero-line animate-hero-line-1">
-                    Be a part of India&apos;s
+                    {home.heroLine1}
                   </span>
                   <span className="block text-white mt-1.5 sm:mt-2 lg:mt-2.5 animate-hero-line animate-hero-line-2">
-                    fast-growing
+                    {home.heroLine2}
                   </span>
                   <span className="block text-white drop-shadow-sm whitespace-nowrap mt-2 sm:mt-2.5 lg:mt-3.5 animate-hero-line animate-hero-line-3">
-                    EV Charging Network
+                    {home.heroLine3}
                   </span>
                 </h1>
 
@@ -366,10 +208,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   {/* Two Stacked Gray Cutout Strips (Matching Why EVION #525252) */}
                   <div className="flex flex-col items-start gap-2.5">
                     <span className="inline-block bg-[#525252] text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 -rotate-[0.6deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-1">
-                      HOW WILL
+                      {home.heroCutout1}
                     </span>
                     <span className="inline-block bg-[#525252] text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 rotate-[0.4deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-2">
-                      YOU CHARGE?
+                      {home.heroCutout2}
                     </span>
                   </div>
 
@@ -380,27 +222,23 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       onClick={onOpenFranchiseModal}
                       className="px-7 py-3.5 bg-white hover:bg-[#f1f6fa] text-[#00b4d8] font-display font-black text-base sm:text-lg tracking-widest uppercase shadow-[0_10px_24px_rgba(6,40,61,0.22)] active:scale-95 transition-all cursor-pointer shrink-0"
                     >
-                      APPLY
+                      {home.heroApplyMobileLabel}
                     </button>
 
                     <div className="flex flex-col gap-1.5 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider text-white">
                       <a href="#network" className="inline-flex items-center gap-1.5 hover:text-[#7ee3ce] transition-colors">
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                        <span>EXPLORE STATIONS</span>
+                        <span>{home.heroLink1Label}</span>
                       </a>
                       <Link href="/franchise" className="inline-flex items-center gap-1.5 hover:text-[#7ee3ce] transition-colors">
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                        <span>GET INFO</span>
+                        <span>{home.heroLink2Label}</span>
                       </Link>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Mobile Only: Hero Photo Card Starting in Turquoise Block & Overhanging into Sky Band */}
-              <div className="lg:hidden relative mt-10 mx-auto max-w-[330px] sm:max-w-[360px] -mb-[260px] sm:-mb-[290px] z-40 reveal-tilt">
-                {heroMediaCollage}
-              </div>
             </div>
 
             {/* Right Column (Desktop): Hero Media Collage Overhanging the Paper Cut matching OSU Reference */}
@@ -410,14 +248,23 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           </div>
         </div>
 
-        {/* Mobile Only: Mid Sky-Cyan Paper Layer Behind Overhanging Bottom Half of Photo */}
-        <div className="lg:hidden relative z-10 bg-[#00b4d8]">
-          <div className="w-full leading-none -mb-[1px] pointer-events-none">
-            <TornPaperEdge fillColor="#67d5ea" heightClass="h-10" />
-          </div>
-          <div className="bg-[#67d5ea] pt-[272px] sm:pt-[304px] pb-4" />
-          <div className="w-full bg-[#67d5ea] leading-none -mb-[1px] pointer-events-none">
-            <TornPaperEdge fillColor="#f1f6fa" flipX heightClass="h-11" />
+        {/* Mobile Only: Full-Bleed Borderless Station Photo Seamless With Hero & Torn Transition */}
+        <div className="lg:hidden relative w-full mt-8 overflow-hidden bg-[#00b4d8]">
+          <div className="relative w-full h-[430px] sm:h-[500px]">
+            <Image
+              src={home.heroImageUrl}
+              alt="EVION Highway Superhub Fast Charging with MG ZS EV in Kerala"
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+              priority
+            />
+            {/* Seamless Top Sky Blend into #00b4d8 Hero Background */}
+            <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#00b4d8] via-[#00b4d8]/65 to-transparent pointer-events-none" />
+            {/* Bottom Torn Paper Edge Directly into Why EVION (#f1f6fa) */}
+            <div className="absolute inset-x-0 bottom-0 leading-none -mb-[1px] pointer-events-none z-10">
+              <TornPaperEdge fillColor="#f1f6fa" flipX heightClass="h-11" />
+            </div>
           </div>
         </div>
 
@@ -439,14 +286,14 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     fillColor="#525252"
                     className="px-3.5 py-1.5 text-white font-poster text-2xl uppercase tracking-tight animate-reveal-ltr animate-reveal-ltr-delay-1"
                   >
-                    HOW WILL
+                    {home.heroCutout1}
                   </PaperCutBox>
                   <PaperCutBox
                     as="span"
                     fillColor="#525252"
                     className="px-3.5 py-1.5 text-white font-poster text-2xl uppercase tracking-tight animate-reveal-ltr animate-reveal-ltr-delay-2"
                   >
-                    YOU CHARGE?
+                    {home.heroCutout2}
                   </PaperCutBox>
                 </div>
 
@@ -455,18 +302,18 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <PaperCutBox
                     as="button"
                     onClick={onOpenFranchiseModal}
-                    fillColor="#00b4d8"
+                    fillColor={brand.primaryAccent}
                     className="px-8 py-3.5 text-white font-display font-black text-base uppercase tracking-wider hover:-translate-y-0.5 hover:brightness-105 active:scale-95 cursor-pointer shadow-xl"
                   >
-                    APPLY FOR FRANCHISE
+                    {home.heroApplyDesktopLabel}
                   </PaperCutBox>
 
                   <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-wider text-[#00b4d8]">
                     <a href="#network" className="hover:underline hover:text-[#0077b6] flex items-center gap-1">
-                      <span>&gt; EXPLORE STATIONS</span>
+                      <span>&gt; {home.heroLink1Label}</span>
                     </a>
                     <Link href="/franchise" className="hover:underline hover:text-[#0077b6] flex items-center gap-1">
-                      <span>&gt; GET INFO</span>
+                      <span>&gt; {home.heroLink2Label}</span>
                     </Link>
                   </div>
                 </div>
@@ -487,7 +334,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none">
           <div className="relative w-full h-full lg:translate-x-12 xl:translate-x-20">
             <Image
-              src="/images/why-evion-india-gate.jpg"
+              src={home.whyEvion.imageUrl}
               alt="India Gate Landmark Watercolor Background - EVION Infrastructure"
               fill
               priority
@@ -509,7 +356,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           {/* Section Header: Grey Styling */}
           <div className="mb-8 sm:mb-12 reveal-left">
             <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-600">
-              Why EVION?
+              {home.whyEvion.heading}
             </h2>
             <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2 reveal-line" />
           </div>
@@ -525,7 +372,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 {/* Lead Editorial Paragraph in Grey */}
                 <div className="space-y-3">
                   <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal text-justify">
-                    Ranked No. 1 for High-Speed EV Infrastructure and Arterial Network Reliability across Kerala (Clean Mobility Index, 2026), EVION is a place that&apos;s big on opportunity and making a difference. There are countless reasons to join the EVION franchise family, and we can&apos;t wait to welcome you as a hub partner so you can make meaningful returns and build Kerala&apos;s clean energy future.
+                    {home.whyEvion.paragraph}
                   </p>
                 </div>
 
@@ -536,7 +383,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
                     <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
-                      300+ ARTERIAL HIGHWAY BAYS &amp; HUBS
+                      {home.whyEvion.link1Label}
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
                   </Link>
@@ -546,7 +393,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
                     <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
-                      180kW DUAL GUN CCS FAST CHARGING
+                      {home.whyEvion.link2Label}
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
                   </Link>
@@ -559,7 +406,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         {/* Mobile Only: India Gate Artwork Placed Below Text so It Is Fully Visible */}
         <div className="lg:hidden relative w-full h-72 sm:h-96 mt-6 overflow-hidden pointer-events-none">
           <Image
-            src="/images/why-evion-india-gate.jpg"
+            src={home.whyEvion.imageUrl}
             alt="India Gate Landmark Watercolor Background - EVION Infrastructure"
             fill
             sizes="100vw"
@@ -577,7 +424,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         {/* Desktop Full-Bleed Background Image (Right 58% Clear for Taj Mahal) */}
         <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="/images/what-we-do-taj-mahal.jpg"
+            src={home.whatWeDo.imageUrl}
             alt="Taj Mahal Landmark Watercolor Background - EVION Services & Turnkey Network"
             fill
             priority
@@ -596,7 +443,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           {/* Section Header: Aligned Upper-Right above Taj Mahal */}
           <div className="mb-6 sm:mb-10 flex flex-col items-end text-right reveal-right">
             <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-600">
-              What We Do
+              {home.whatWeDo.heading}
             </h2>
             <div className="w-16 sm:w-20 h-1.5 bg-neutral-400 mt-2 reveal-line origin-right" />
           </div>
@@ -609,7 +456,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 {/* Lead Editorial Intro */}
                 <div className="space-y-3">
                   <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal text-justify">
-                    EVION handles every step of a charging station, from finding the site to running it day and night. Partners invest; we do the rest — delivering public DC fast charging up to 120 kW, turnkey station set-up, 24x7 central network operations, fleet plans, and the EVION app.
+                    {home.whatWeDo.paragraph}
                   </p>
                 </div>
 
@@ -620,7 +467,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
                     <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
-                      TURNKEY SET-UP &amp; 24x7 OPS
+                      {home.whatWeDo.link1Label}
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
                   </Link>
@@ -630,7 +477,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
                     <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
-                      120kW DC &amp; FLEET CHARGING
+                      {home.whatWeDo.link2Label}
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
                   </Link>
@@ -646,7 +493,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         {/* Mobile Only: Taj Mahal Artwork Placed Below Text so It Is Fully Visible */}
         <div className="lg:hidden relative w-full h-72 sm:h-96 mt-6 overflow-hidden pointer-events-none">
           <Image
-            src="/images/what-we-do-taj-mahal.jpg"
+            src={home.whatWeDo.imageUrl}
             alt="Taj Mahal Landmark Watercolor Background - EVION Services & Turnkey Network"
             fill
             sizes="100vw"
@@ -679,18 +526,18 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               >
                 <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
                   <Image
-                    src="/images/evion-station-cafe-plaza-travelers-desktop-wide.jpg"
-                    alt="Top 50 Fast-Charging Superhubs in South India"
+                    src={home.mosaic.card1ImageUrl}
+                    alt={home.mosaic.card1Title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 700px"
                     className="object-cover mix-blend-multiply opacity-25"
                   />
                   <div className="relative z-10 max-w-md mx-auto space-y-3">
                     <h3 className="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight leading-[0.95] text-white">
-                      Easy to charge
+                      {home.mosaic.card1Title}
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold tracking-normal text-white">
-                      <span className="underline decoration-1 underline-offset-4">Simple, guided charging from plug-in to payment.</span>
+                      <span className="underline decoration-1 underline-offset-4">{home.mosaic.card1Subtitle}</span>
                     </p>
                   </div>
                 </div>
@@ -706,8 +553,8 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   className="sm:col-span-5 min-h-[240px] sm:min-h-[270px] group reveal-tilt fade-delay-1"
                 >
                   <Image
-                    src="/images/evion-family-fast-charging-2.jpg"
-                    alt="EV Drivers in Kerala"
+                    src={home.mosaic.photo1Url}
+                    alt={home.mosaic.photo1Alt}
                     fill
                     sizes="(max-width: 640px) 100vw, 320px"
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
@@ -726,10 +573,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <div className="flex-1 flex flex-col justify-center items-center text-center p-6 sm:p-8">
                     <div className="max-w-xs mx-auto space-y-3">
                       <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
-                        Clear pricing
+                        {home.mosaic.card2Title}
                       </h3>
                       <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
-                        <span className="underline decoration-1 underline-offset-4">Price per kWh shown before you plug in. No hidden costs.</span>
+                        <span className="underline decoration-1 underline-offset-4">{home.mosaic.card2Subtitle}</span>
                       </p>
                     </div>
                   </div>
@@ -751,8 +598,8 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   className="sm:col-span-5 min-h-[260px] sm:min-h-[300px] group reveal-left fade-delay-1"
                 >
                   <Image
-                    src="/images/hero-station-charger-mobile-optimized.jpg"
-                    alt="Kerala EV Highway Superhub Corridor"
+                    src={home.mosaic.photo2Url}
+                    alt={home.mosaic.photo2Alt}
                     fill
                     sizes="(max-width: 640px) 100vw, 320px"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
@@ -771,10 +618,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <div className="flex-1 flex flex-col justify-center items-center text-center p-6 sm:p-8">
                     <div className="max-w-xs mx-auto space-y-3">
                       <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
-                        Reliable service
+                        {home.mosaic.card3Title}
                       </h3>
                       <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
-                        <span className="underline decoration-1 underline-offset-4">Stations monitored 24x7 from our central control room.</span>
+                        <span className="underline decoration-1 underline-offset-4">{home.mosaic.card3Subtitle}</span>
                       </p>
                     </div>
                   </div>
@@ -792,18 +639,18 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               >
                 <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
                   <Image
-                    src="/images/evion-station-evening-travelers-hero-wide.jpg"
-                    alt="EVION Sustainability Recognition"
+                    src={home.mosaic.card4ImageUrl}
+                    alt={home.mosaic.card4Title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 700px"
                     className="object-cover grayscale opacity-25"
                   />
                   <div className="relative z-10 max-w-md mx-auto space-y-3">
                     <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-white">
-                      Real support
+                      {home.mosaic.card4Title}
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-300">
-                      <span className="underline decoration-1 underline-offset-4">Real people on call, 24x7.</span>
+                      <span className="underline decoration-1 underline-offset-4">{home.mosaic.card4Subtitle}</span>
                     </p>
                   </div>
                 </div>
@@ -826,7 +673,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           {/* Centered Header (Exact Reference Typography & Accent Bar) */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14 reveal-zoom">
             <h2 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight">
-              Find EVION Near You
+              {home.findEvion.heading}
             </h2>
             {/* Small Horizontal Accent Bar Directly Under Header Text (Exact Reference Style) */}
             <div className="w-14 sm:w-16 h-1 sm:h-1.5 bg-white mx-auto mt-3 sm:mt-5 shadow-sm reveal-line origin-center" />
@@ -885,7 +732,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   fillColor="#06283d"
                   className="px-5 py-2.5 text-[#7ee3ce] font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-110"
                 >
-                  Partner Near This Hub
+                  {home.findEvion.partnerButtonLabel}
                 </PaperCutBox>
               </div>
             </div>
@@ -955,7 +802,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         <div className="relative w-full min-h-[500px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[700px] flex items-center overflow-hidden">
           <div className="absolute inset-x-0 bottom-0 -top-10 sm:-top-14 lg:-top-16 pointer-events-none">
             <Image
-              src="/images/the-states-network-banner-evion.jpg"
+              src={home.mindsSection.bannerImageUrl}
               alt="The State's Network - Become a Franchisee"
               fill
               priority
@@ -964,27 +811,44 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             />
           </div>
 
-          {/* Directional Softening on Small Screens (ensures text readability over artwork on mobile) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent md:hidden pointer-events-none" />
+          {/* Mobile Smooth Slanted Papercut White Sheet (Matches Desktop Split) */}
+          <svg
+            viewBox="0 0 400 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="md:hidden absolute inset-0 w-full h-full pointer-events-none"
+          >
+            {/* Subtle Ice-Blue Backing Smooth Curve */}
+            <path
+              d="M0,0 L400,0 L400,472 C275,502 135,558 0,582 Z"
+              fill="rgba(186, 230, 253, 0.75)"
+            />
+            {/* Top Pure White Smooth Papercut Curve with Soft Elevation Shadow */}
+            <path
+              d="M0,0 L400,0 L400,455 C275,484 135,540 0,565 Z"
+              fill="#ffffff"
+              style={{ filter: "drop-shadow(0 10px 18px rgba(6, 40, 61, 0.14))" }}
+            />
+          </svg>
 
-          {/* Content Container Aligned to the Left & Founder Portrait on the Right (Light Blue Area) */}
-          <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-28 relative z-10">
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
+          {/* Content Container Aligned to the Left & Founder Portrait Grounded on the Right (Light Blue Area) */}
+          <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-12 sm:pt-16 md:pt-20 pb-0 relative z-10">
+            <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-6 lg:gap-12">
               {/* Left Column: Heading & Button */}
-              <div className="max-w-xl lg:max-w-xl mx-auto space-y-6 sm:space-y-8 w-full reveal-left fade-delay-1">
+              <div className="max-w-xl lg:max-w-xl mx-auto lg:mx-0 pb-4 lg:pb-24 space-y-6 sm:space-y-8 w-full reveal-left fade-delay-1">
                 <div>
                   <span className="text-xs sm:text-sm font-sans font-black tracking-widest text-neutral-700 uppercase block mb-3">
-                    THE STATE&apos;S NETWORK • KERALA ARTERIAL CORRIDORS
+                    {home.mindsSection.eyebrow}
                   </span>
                   <h2 className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.9] text-neutral-700">
-                    THE MINDS
+                    {home.mindsSection.titleLine1}
                     <br />
-                    WHO KEEP US
+                    {home.mindsSection.titleLine2}
                     <br />
-                    CHARGED
+                    {home.mindsSection.titleLine3}
                   </h2>
                   <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-neutral-800 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0 text-justify">
-                    Pioneering Kerala&apos;s electric mobility revolution. Driven by a bold mission to build an uninterrupted high-speed charging spine connecting every highway, district, and community from Kasaragod to Kanyakumari.
+                    {home.mindsSection.paragraph}
                   </p>
                 </div>
 
@@ -993,26 +857,32 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     onClick={onOpenFranchiseModal}
                     className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#00b4d8] hover:bg-[#0096b7] text-white font-display font-black text-sm sm:text-base uppercase tracking-wider transition-all shadow-xl hover:shadow-2xl cursor-pointer"
                   >
-                    <span>MEET OUR FOUNDER</span>
+                    <span>{home.mindsSection.ctaLabel}</span>
                     <ArrowRight className="w-5 h-5 text-white" />
                   </button>
                 </div>
               </div>
 
-              {/* Right Column: Founder Portrait in the Light Blue Area */}
-              <div className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[380px] xl:max-w-[420px] shrink-0 reveal-tilt-right fade-delay-2 group">
-                {/* Collegiate Editorial Hand-Torn Paper Cut Frame with Deckle Edge & Shadow */}
-                <TornPaperCard className="w-full aspect-[3/4]">
+              {/* Right Column: Founder Portrait Seamlessly Blended & Grounded in Sky-Blue Zone */}
+              <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px] xl:max-w-[460px] shrink-0 self-center lg:self-end reveal-zoom fade-delay-2 group">
+                <div
+                  className="relative w-full aspect-[3/4] overflow-hidden"
+                  style={{
+                    WebkitMaskImage:
+                      "radial-gradient(ellipse 76% 90% at 50% 62%, #000000 54%, rgba(0,0,0,0.85) 70%, transparent 98%)",
+                    maskImage:
+                      "radial-gradient(ellipse 76% 90% at 50% 62%, #000000 54%, rgba(0,0,0,0.85) 70%, transparent 98%)",
+                  }}
+                >
                   <Image
-                    src="/images/evion-founder-portrait.jpg"
+                    src={home.mindsSection.founderImageUrl}
                     alt="EVION Founder & Leadership"
                     fill
-                    sizes="(max-width: 768px) 320px, 420px"
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    sizes="(max-width: 768px) 340px, 460px"
+                    className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                     priority
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-                </TornPaperCard>
+                </div>
               </div>
             </div>
           </div>
@@ -1042,17 +912,17 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left relative z-10 reveal-zoom">
             <div>
               <h4 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-700">
-                EVERY DRIVER ANSWERS THE CALL
+                {home.callBanner.heading}
               </h4>
               <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto sm:mx-0 font-medium mt-0.5 text-justify">
-                In everything we make, deploy, and power, we are answering a call to unlock zero-emission travel across Kerala.
+                {home.callBanner.description}
               </p>
             </div>
             <button
               onClick={onOpenFranchiseModal}
               className="px-8 py-3 bg-neutral-700 hover:bg-neutral-800 text-white font-display font-black text-sm uppercase tracking-wider whitespace-nowrap shadow-md cursor-pointer"
             >
-              PARTNER WITH EVION
+              {home.callBanner.buttonLabel}
             </button>
           </div>
         </div>
@@ -1071,13 +941,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8 reveal-left">
             <div className="max-w-2xl mx-auto md:mx-0 space-y-3">
               <span className="text-xs font-sans font-black uppercase tracking-[0.22em] text-[#7ee3ce] block">
-                PARTNER WITH EVION
+                {home.becomeFranchise.eyebrow}
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-white">
-                Become a Franchise
+                {home.becomeFranchise.heading}
               </h2>
               <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed text-justify">
-                Own a fast-charging EV hub across Kerala with turnkey setup, 24x7 central monitoring, and flexible FICO, FICO-JV, and I-COCO partnership models.
+                {home.becomeFranchise.description}
               </p>
             </div>
 
@@ -1085,11 +955,11 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <Link href="/franchise" className="inline-flex">
                 <PaperCutBox
                   as="div"
-                  fillColor="#00b4d8"
+                  fillColor={brand.primaryAccent}
                   className="px-8 py-4 text-white font-display font-black text-sm sm:text-base uppercase tracking-wider hover:brightness-110 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <span>EXPLORE FRANCHISE</span>
+                    <span>{home.becomeFranchise.buttonLabel}</span>
                     <ArrowRight className="w-4 h-4" />
                   </span>
                 </PaperCutBox>
@@ -1108,7 +978,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           <TornPaperEdge fillColor="#00b4d8" heightClass="h-10 sm:h-16" />
         </div>
 
-        {/* Lower Section: Balanced 3-Column Showcase + Preserved RFID Card */}
+        {/* Lower Section: Balanced 4-Column Showcase */}
         <div className="bg-[#00b4d8] py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden text-white">
           {/* Subtle Paper Crease Fold Accent */}
           <div
@@ -1123,23 +993,17 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 reveal-left">
               <div className="max-w-2xl">
                 <span className="text-xs font-sans font-black uppercase tracking-[0.22em] text-[#06283d] block mb-2">
-                  EFFORTLESS ACCESS • THREE WAYS TO START
+                  {home.waysToCharge.eyebrow}
                 </span>
                 <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.94] text-white">
-                  Plug In. Tap. Or Go.
+                  {home.waysToCharge.heading}
                 </h2>
                 <div className="w-16 h-1.5 bg-white mt-3 shadow-xs" />
               </div>
 
               {/* Cut-Paper Arrow Mode Selector */}
               <div className="flex flex-wrap items-center gap-2.5">
-                {(
-                  [
-                    { id: "app", label: "01 Mobile App" },
-                    { id: "auto", label: "02 Auto Charge" },
-                    { id: "rfid", label: "03 RFID Card" },
-                  ] as const
-                ).map((mode) => {
+                {home.waysToCharge.modes.map((mode) => {
                   const isActive = activeChargeMode === mode.id;
                   return (
                     <button
@@ -1162,15 +1026,15 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                         clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 6% 50%)",
                       }}
                     >
-                      {mode.label}
+                      {mode.tabLabel}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Open 3-Column Unboxed Poster Layout with Watermark Numerals & Interactive Spotlight */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 lg:gap-12 items-start border-t border-white/30 pt-10 sm:pt-14">
+            {/* Open 4-Column Unboxed Poster Layout with Watermark Numerals & Interactive Spotlight */}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 md:gap-8 xl:gap-6 items-start border-t border-white/30 pt-10 sm:pt-14">
               {/* Column 1: MOBILE APP (Reveals individually on scroll in mobile) */}
               <div
                 ref={(el) => {
@@ -1182,7 +1046,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <div
                   onMouseEnter={() => setActiveChargeMode("app")}
                   onClick={() => setActiveChargeMode("app")}
-                  className={`relative flex flex-col items-center text-center md:pr-6 md:border-r md:border-white/25 group cursor-pointer transition-all duration-500 ${activeChargeMode === "app" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                  className={`relative flex flex-col items-center text-center xl:pr-6 xl:border-r xl:border-white/25 group cursor-pointer transition-all duration-500 ${activeChargeMode === "app" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
                     }`}
                 >
                   {/* Giant Editorial Watermark Numeral */}
@@ -1204,7 +1068,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     />
                     <div className="relative w-36 sm:w-40 h-52 sm:h-56">
                       <Image
-                        src="/images/evion-mobile-app-transparent.png"
+                        src={appMode?.imageUrl || "/images/evion-mobile-app-transparent.png"}
                         alt="EVION Mobile App on Google Play"
                         fill
                         sizes="(max-width: 640px) 144px, 160px"
@@ -1215,10 +1079,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </div>
 
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                    MOBILE APP
+                    {appMode?.title || "MOBILE APP"}
                   </h3>
                   <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
-                    Select The Charger Connect Your Vehicle. Click Start Charging.
+                    {appMode?.description || "Select The Charger Connect Your Vehicle. Click Start Charging."}
                   </p>
 
                   {/* Store Badges */}
@@ -1268,7 +1132,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <div
                   onMouseEnter={() => setActiveChargeMode("auto")}
                   onClick={() => setActiveChargeMode("auto")}
-                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 md:pt-0 md:border-t-0 md:pr-6 md:border-r md:border-white/25 group cursor-pointer transition-all duration-500 ${activeChargeMode === "auto" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 md:pt-0 md:border-t-0 xl:pr-6 xl:border-r xl:border-white/25 group cursor-pointer transition-all duration-500 ${activeChargeMode === "auto" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
                     }`}
                 >
                   {/* Giant Editorial Watermark Numeral */}
@@ -1304,10 +1168,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </div>
 
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                    JUST - PLUG &amp; CHARGE
+                    {autoMode?.title || "JUST - PLUG & CHARGE"}
                   </h3>
                   <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
-                    Avoid The Hassle Just Start Charging!
+                    {autoMode?.description || "Avoid The Hassle Just Start Charging!"}
                   </p>
 
                   {/* Open Editorial Micro Flow (No Box) */}
@@ -1332,7 +1196,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <div
                   onMouseEnter={() => setActiveChargeMode("rfid")}
                   onClick={() => setActiveChargeMode("rfid")}
-                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 md:pt-0 md:border-t-0 group cursor-pointer transition-all duration-500 ${activeChargeMode === "rfid" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 xl:pt-0 xl:border-t-0 xl:pr-6 xl:border-r xl:border-white/25 group cursor-pointer transition-all duration-500 ${activeChargeMode === "rfid" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
                     }`}
                 >
                   {/* Giant Editorial Watermark Numeral */}
@@ -1348,7 +1212,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <div className="h-52 sm:h-56 w-full flex items-center justify-center mb-6 relative z-10">
                     <div className="w-40 h-40 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.30),transparent_70%)] border border-white/30 animate-autocharge-breath pointer-events-none absolute" />
                     <Image
-                      src="/images/evion-rfid-card-transparent.png"
+                      src={rfidMode?.imageUrl || "/images/evion-rfid-card-transparent.png"}
                       alt="Official EVION Dual RFID Smart Cards"
                       width={1024}
                       height={652}
@@ -1358,14 +1222,81 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </div>
 
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                    RFID CARD
+                    {rfidMode?.title || "RFID CARD"}
                   </h3>
                   <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
-                    Connect Your Vehicle. Tap Your RFID Card To Start.
+                    {rfidMode?.description || "Connect Your Vehicle. Tap Your RFID Card To Start."}
                   </p>
 
                   <div className="pt-5 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
-                    Tap &amp; Go <span className="text-white">• Fleet Ready</span>
+                    {rfidMode?.footerTag || "Tap & Go"} <span className="text-white">{rfidMode?.footerHighlight || "• Fleet Ready"}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Column 4: UPI SCAN & PAY */}
+              <div
+                ref={(el) => {
+                  chargeModeRefs.current.upi = el;
+                }}
+                data-charge-mode="upi"
+                className="reveal-right fade-delay-3"
+              >
+                <div
+                  onMouseEnter={() => setActiveChargeMode("upi")}
+                  onClick={() => setActiveChargeMode("upi")}
+                  className={`relative flex flex-col items-center text-center pt-8 border-t border-white/25 xl:pt-0 xl:border-t-0 group cursor-pointer transition-all duration-500 ${activeChargeMode === "upi" ? "opacity-100 scale-[1.02]" : "opacity-85 hover:opacity-100"
+                    }`}
+                >
+                  {/* Giant Editorial Watermark Numeral */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -top-4 left-1/2 -translate-x-1/2 font-display font-black text-[124px] sm:text-[148px] leading-none select-none pointer-events-none transition-colors duration-500 ${activeChargeMode === "upi" ? "text-white/22" : "text-white/10"
+                      }`}
+                  >
+                    04
+                  </span>
+
+                  {/* Sleek Floating UPI Scan & Pay Emblem */}
+                  <div className="h-52 sm:h-56 w-full flex flex-col items-center justify-center mb-6 relative z-10">
+                    <div className="w-40 h-40 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.34),transparent_70%)] border border-white/35 animate-autocharge-breath pointer-events-none absolute" />
+                    <div
+                      className={`relative z-10 flex flex-col items-center gap-2.5 transition-all duration-500 ${activeChargeMode === "upi" ? "scale-105" : "group-hover:scale-[1.03]"
+                        }`}
+                    >
+                      <div className="bg-white rounded-2xl px-6 py-4 shadow-[0_20px_34px_rgba(6,40,61,0.36)] border border-white/60 flex flex-col items-center gap-2">
+                        <svg viewBox="0 0 92 28" className="h-8 w-auto" role="img" aria-label="UPI">
+                          <text
+                            x="2"
+                            y="22"
+                            fill="#06283d"
+                            fontFamily="'Montserrat', 'Plus Jakarta Sans', sans-serif"
+                            fontWeight="900"
+                            fontStyle="italic"
+                            fontSize="24"
+                            letterSpacing="-1"
+                          >
+                            UPI
+                          </text>
+                          <polygon points="56,4 70,14 56,24 61,14" fill="#f37920" />
+                          <polygon points="67,4 81,14 67,24 72,14" fill="#098140" />
+                        </svg>
+                        <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#06283d]/75">
+                          GPay • PhonePe • Paytm
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                    {upiMode?.title || "UPI"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                    {upiMode?.description || "Scan The Charger QR. Pay Instantly Using Any UPI App."}
+                  </p>
+
+                  <div className="pt-5 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
+                    {upiMode?.footerTag || "Scan & Pay"} <span className="text-white">{upiMode?.footerHighlight || "• Instant Start"}</span>
                   </div>
                 </div>
               </div>
@@ -1389,7 +1320,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             <div className="lg:col-span-4 space-y-4 fade-up fade-delay-1">
               <div className="flex items-center gap-2">
                 <Image
-                  src="/images/evion-logo.png"
+                  src={brand.logoDarkUrl}
                   alt="EVION"
                   width={140}
                   height={24}
@@ -1398,23 +1329,23 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 />
               </div>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm mx-auto md:mx-0 text-justify">
-                Evion Power Solutions Pvt. Ltd. Powering Kerala&apos;s highway EV charging revolution.
+                {footer.companySummary}
               </p>
               <div className="space-y-2 text-xs text-neutral-600 font-sans pt-2">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                  <span>Infopark Expressway, Kakkanad, Kochi, Kerala 682042</span>
+                  <span>{contact.officeAddress}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                  <a href="tel:+916238887611" className="hover:text-[#00b4d8] transition-colors">
-                    +91 6238-887611 (Franchise Helpline)
+                  <a href={contact.phoneHref} className="hover:text-[#00b4d8] transition-colors">
+                    {contact.phoneDisplay} (Franchise Helpline)
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                  <a href="mailto:Info@evioncharging.com" className="hover:text-[#00b4d8] transition-colors">
-                    Info@evioncharging.com
+                  <a href={contact.emailHref} className="hover:text-[#00b4d8] transition-colors">
+                    {contact.emailDisplay}
                   </a>
                 </div>
               </div>
@@ -1423,24 +1354,20 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             {/* Col 2: Network & Solutions */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-2">
               <h5 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
-                Charging Network
+                {footer.networkTitle}
               </h5>
               <ul className="space-y-2 text-xs text-neutral-600">
                 <li><Link href="/service" className="hover:text-[#00b4d8] transition-colors">Services &amp; Station Formats</Link></li>
                 <li><Link href="/about" className="hover:text-[#00b4d8] transition-colors">About Us &amp; Our Story</Link></li>
                 <li><a href="#why-evion" className="hover:text-[#00b4d8] transition-colors">Why EVION Charging</a></li>
                 <li><a href="#what-we-do" className="hover:text-[#00b4d8] transition-colors">What We Do &amp; Services</a></li>
-                <li><a href="#network" className="hover:text-[#00b4d8] transition-colors">NH-66 Arterial Corridors</a></li>
-                <li><a href="#network" className="hover:text-[#00b4d8] transition-colors">NH-544 Bypass Superhubs</a></li>
-                <li><a href="#stories" className="hover:text-[#00b4d8] transition-colors">180kW DC Dual Gun Specs</a></li>
-                <li><a href="#stories" className="hover:text-[#00b4d8] transition-colors">Universal CCS2 Protocol</a></li>
               </ul>
             </div>
 
             {/* Col 3: Franchise & Partnerships */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-3">
               <h5 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
-                Franchise Hubs
+                {footer.franchiseTitle}
               </h5>
               <ul className="space-y-2 text-xs text-neutral-600">
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FICO-JV</Link></li>
@@ -1448,44 +1375,79 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">COCO</Link></li>
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">SBI EV Mitra Loan Support</Link></li>
                 <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">Turnkey Site Feasibility Survey</Link></li>
-                <li><Link href="/franchise#apply" className="hover:text-[#00b4d8] transition-colors">Do you have land ?</Link></li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLandModalOpen(true)}
+                    className="hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
+                  >
+                    {footer.landCtaLabel}
+                  </button>
+                </li>
               </ul>
             </div>
 
             {/* Col 4: Follow Us with Square Boxed Social Icons */}
             <div className="lg:col-span-2 space-y-3 fade-up fade-delay-4">
               <h5 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
-                Follow EVION
+                {footer.followTitle}
               </h5>
               <div className="flex items-center gap-2">
-                {["X", "IN", "IG", "YT"].map((social) => (
-                  <div
-                    key={social}
-                    className="w-9 h-9 border border-neutral-300 bg-neutral-100 text-neutral-700 flex items-center justify-center font-sans font-bold text-xs hover:border-[#00b4d8] hover:text-[#00b4d8] hover:bg-white transition-colors cursor-pointer"
-                  >
-                    {social}
-                  </div>
-                ))}
+                {contact.socials.map((social) => {
+                  const isExternal = social.href.startsWith("http");
+                  return isExternal ? (
+                    <a
+                      key={social.code}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
+                      title={social.name}
+                      className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
+                    >
+                      <SocialIcon code={social.code} className="w-6 h-6" />
+                    </a>
+                  ) : (
+                    <Link
+                      key={social.code}
+                      href="/contact"
+                      aria-label={social.name}
+                      title={social.name}
+                      className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
+                    >
+                      <SocialIcon code={social.code} className="w-6 h-6" />
+                    </Link>
+                  );
+                })}
               </div>
               <p className="text-[11px] text-neutral-500 font-sans pt-2">
-                EVION EV Partner Network
+                {footer.followSubtext}
               </p>
             </div>
           </div>
 
           {/* Bottom Copyright */}
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-sans fade-up fade-delay-2">
-            <p>© 2026 EVION Power Solutions Pvt. Ltd. All rights reserved.</p>
+            <p>{footer.copyrightText}</p>
             <div className="flex items-center gap-4">
-              <a href="#" className="hover:text-neutral-800 transition-colors">Privacy Policy</a>
-              <span>•</span>
-              <a href="#" className="hover:text-neutral-800 transition-colors">Terms of Service</a>
-              <span>•</span>
-              <a href="#" className="hover:text-neutral-800 transition-colors">KSEB EV Tariffs</a>
+              {footer.legalLinks.map((lnk, idx) => (
+                <React.Fragment key={lnk.label + idx}>
+                  {idx > 0 && <span>•</span>}
+                  <a href={lnk.href || "#"} className="hover:text-neutral-800 transition-colors">
+                    {lnk.label}
+                  </a>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>
       </footer>
+
+      {/* Land Owner Enquiry Modal */}
+      <LandEnquiryModal
+        isOpen={landModalOpen}
+        onClose={() => setLandModalOpen(false)}
+      />
     </div>
   );
 }

@@ -16,133 +16,43 @@ import {
   Clock,
   Send,
   Zap,
+  Percent,
+  IndianRupee,
 } from "lucide-react";
 import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import RoiCalculator, { RoiModel } from "@/components/RoiCalculator";
 import FloatingHeader from "@/components/FloatingHeader";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
 type ModelTab = "cards" | "matrix" | "roles";
 type DocCategory = "All" | "KYC" | "Site & Power" | "Bank Loan" | "Agreement";
 
-const MODELS = [
-  {
-    id: "FICO",
-    title: "FICO",
-    fullName: "Franchise Invested, Company Operated",
-    whoInvests: "Franchisee, 100%",
-    whoOwns: "Franchisee",
-    whoRuns: "EVION",
-    investment: "₹21.66 L (₹28.16 L w/ transformer)",
-    share: "80% of station profit",
-    year1Return: "11.8%",
-    payback: "4 years 9 months",
-    bestFor: "Investors with own land or a site",
-    highlight: true,
-    variant: 1 as const,
-  },
-  {
-    id: "FICO-JV",
-    title: "FICO-JV (70:30)",
-    fullName: "FICO Joint Venture",
-    whoInvests: "Investor 70%, EVION 30%",
-    whoOwns: "Investor and EVION",
-    whoRuns: "EVION",
-    investment: "₹15.16 L (₹19.71 L w/ transformer)",
-    share: "56% of station profit",
-    year1Return: "13.2%",
-    payback: "4 years 7 months",
-    bestFor: "Investors who want EVION to co-invest",
-    highlight: false,
-    variant: 2 as const,
-  },
-  {
-    id: "I-COCO",
-    title: "I-COCO",
-    fullName: "Invest in Company Owned, Company Operated",
-    whoInvests: "Pooled investors",
-    whoOwns: "EVION",
-    whoRuns: "EVION",
-    investment: "To be supplied",
-    share: "As per scheme",
-    year1Return: "Min. 10% in Year 1",
-    payback: "To be supplied",
-    bestFor: "Smaller investors; large hubs",
-    highlight: false,
-    variant: 3 as const,
-  },
-  {
-    id: "COCO",
-    title: "COCO",
-    fullName: "Company Owned, Company Operated",
-    whoInvests: "EVION",
-    whoOwns: "EVION",
-    whoRuns: "EVION",
-    investment: "—",
-    share: "—",
-    year1Return: "—",
-    payback: "—",
-    bestFor: "EVION's flagship sites",
-    highlight: false,
-    variant: 4 as const,
-  },
-];
+const SBI_ICON_MAP = {
+  Percent,
+  IndianRupee,
+  Clock,
+  ShieldCheck,
+};
 
-const PARTNER_STEPS = [
-  {
-    step: "01",
-    title: "Enquire",
-    desc: "Fill in the form; our CRM team calls you within 24 hours.",
-    icon: Phone,
-    badgeBg: "#00b4d8",
-    badgeText: "#ffffff",
-    variant: 1 as const,
-  },
-  {
-    step: "02",
-    title: "Choose a model",
-    desc: "We explain FICO, FICO-JV and I-COCO and share a station proposal.",
-    icon: Building2,
-    badgeBg: "#06283d",
-    badgeText: "#7ee3ce",
-    variant: 2 as const,
-  },
-  {
-    step: "03",
-    title: "Build",
-    desc: "Design, DISCOM approval, installation and testing by our network partner.",
-    icon: Wrench,
-    badgeBg: "#0086a8",
-    badgeText: "#ffffff",
-    variant: 3 as const,
-  },
-  {
-    step: "04",
-    title: "Go live",
-    desc: "Launch, app listing and 24x7 monitoring with monthly statement & settlement.",
-    icon: CheckCircle2,
-    badgeBg: "#7ee3ce",
-    badgeText: "#06283d",
-    variant: 4 as const,
-  },
-];
-
-const DOCUMENTS: Array<{ doc: string; purpose: string; cat: Exclude<DocCategory, "All"> }> = [
-  { doc: "PAN and Aadhaar of the applicant", purpose: "KYC", cat: "KYC" },
-  { doc: "Address proof and passport-size photo", purpose: "KYC", cat: "KYC" },
-  { doc: "Land ownership deed or registered lease (if you have a site)", purpose: "Site", cat: "Site & Power" },
-  { doc: "Latest electricity bill and connection details for the site", purpose: "Power", cat: "Site & Power" },
-  { doc: "Site photos and Google Maps location pin", purpose: "Site check", cat: "Site & Power" },
-  { doc: "Bank statements, last 6 months", purpose: "Bank loan", cat: "Bank Loan" },
-  { doc: "Income tax returns, last 2 to 3 years", purpose: "Bank loan", cat: "Bank Loan" },
-  { doc: "GST and business registration (if a firm or company)", purpose: "Agreement", cat: "Agreement" },
-];
+const STEP_ICON_MAP = {
+  Phone,
+  Building2,
+  Wrench,
+  CheckCircle2,
+};
 
 export default function FranchisePage() {
+  const { content } = useSiteContent();
+  const { franchise, contact } = content;
+  const MODELS = franchise.models;
+  const PARTNER_STEPS = franchise.steps;
+  const DOCUMENTS = franchise.documents;
+
   const [activeTab, setActiveTab] = useState<ModelTab>("cards");
-  const [selectedModel, setSelectedModel] = useState<string>("FICO");
+  const [selectedModel, setSelectedModel] = useState<string>(MODELS[0]?.id || "FICO");
   const [docFilter, setDocFilter] = useState<DocCategory>("All");
 
   // Enquiry Form State matching Spec Section 8
@@ -178,14 +88,41 @@ export default function FranchisePage() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleApplySubmit = (e: React.FormEvent) => {
+  const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) return;
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      const chosenDistrict = district === "Other" ? customDistrict : district;
+      await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "partner",
+          name: fullName,
+          phone: mobile,
+          email,
+          location: siteLocation || chosenDistrict,
+          summary: `${interest} • ${investmentRange} • ${chosenDistrict}`,
+          details: {
+            district: chosenDistrict,
+            interest,
+            investmentRange,
+            hasSite,
+            siteLocation,
+            siteType,
+            bestTime,
+            heardFrom,
+            otpVerified,
+          },
+        }),
+      });
+    } catch {
+      // Keep user confirmation resilient
+    } finally {
       setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 500);
+    }
   };
 
   const visibleDocs =
@@ -211,12 +148,12 @@ export default function FranchisePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 reveal-left">
               <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
-                PARTNER WITH EVION • FRANCHISE &amp; INVEST
+                {franchise.heroEyebrow}
               </span>
               <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98]">
-                Own a share of India&apos;s EV charging network.{" "}
+                {franchise.heroTitleMain}{" "}
                 <span className="text-white block sm:inline">
-                  We build it, run it and keep it charging.
+                  {franchise.heroTitleSub}
                 </span>
               </h1>
               <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -239,11 +176,7 @@ export default function FranchisePage() {
 
             {/* Open Unboxed Editorial Stat Strip */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-y border-white/25 py-4 reveal-right fade-delay-1">
-              {[
-                { val: "₹21.66 L", label: "" },
-                { val: "10% Min.", label: "Assured Return" },
-                { val: "12–16 Wks", label: "Site to Live Hub" },
-              ].map((stat) => (
+              {franchise.heroStats.map((stat) => (
                 <div key={stat.val} className="px-4 py-2 sm:py-1 text-left sm:text-center flex flex-col justify-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-white leading-none">
                     {stat.val}
@@ -268,15 +201,94 @@ export default function FranchisePage() {
       {/* Main Content Container */}
       <main className="bg-[#f1f6fa]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
+          {/* 2B. Powered by EVION & SBI EV Mitra Scheme */}
+          <section id="sbi-ev-mitra" className="space-y-8 sm:space-y-10 pt-2">
+            {/* Left-Aligned Header & Story */}
+            <div className="max-w-3xl text-left space-y-4 reveal-left">
+              <div
+                className="inline-block bg-[#06283d] text-[#7ee3ce] font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-md"
+                style={{
+                  clipPath: "polygon(3% 0, 100% 0, 97% 100%, 0 100%)",
+                }}
+              >
+                {franchise.sbiMitra.badge}
+              </div>
+
+              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.25rem] uppercase tracking-tight text-neutral-800 leading-[0.96]">
+                {franchise.sbiMitra.titleMain}
+                <span className="text-[#00b4d8] block mt-1">
+                  {franchise.sbiMitra.titleHighlight}
+                </span>
+              </h2>
+
+              <div className="w-16 h-1.5 bg-[#00b4d8] reveal-line" />
+
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-2xl text-justify pt-1">
+                {franchise.sbiMitra.description}
+              </p>
+            </div>
+
+            {/* Full-Width 4-Card Papercut Financing Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+              {franchise.sbiMitra.highlights.map((item, idx) => {
+                const FeatureIcon = SBI_ICON_MAP[item.icon] || Percent;
+                return (
+                  <TornPaperCard
+                    key={item.title}
+                    variant={item.variant}
+                    borderPadding="p-1.5 sm:p-2"
+                    outerBgClassName={item.outerBg}
+                    innerBgClassName="bg-white"
+                    shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.12)]"
+                    className={`group transition-transform duration-300 hover:-translate-y-1.5 ${idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right"} fade-delay-${Math.min(4, idx + 1)}`}
+                  >
+                    <div className="px-5 py-7 sm:py-8 flex-1 flex flex-col items-center justify-center text-center gap-3.5">
+                      <div className="relative w-12 h-11 mx-auto">
+                        <div className="absolute bottom-0 right-0 w-10 h-10 rounded-full border-2 border-[#052436] bg-[#052436]" />
+                        <div className="relative w-10 h-10 rounded-full border-2 border-[#052436] bg-[#00b4d8] flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                          <FeatureIcon className="w-4 h-4 text-white" strokeWidth={2.4} />
+                        </div>
+                      </div>
+
+                      <div className="font-display font-black text-2xl sm:text-[1.75rem] uppercase tracking-tight text-neutral-800 leading-none">
+                        {item.title}
+                      </div>
+
+                      <div className="w-8 h-0.5 bg-[#00b4d8]/45 mx-auto" />
+
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-[210px] mx-auto">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </TornPaperCard>
+                );
+              })}
+            </div>
+
+            {/* Centered Contact Us CTA */}
+            <div className="flex justify-center pt-1 reveal-zoom fade-delay-2">
+              <Link href="/contact" className="inline-flex">
+                <PaperCutBox
+                  as="span"
+                  fillColor="#00b4d8"
+                  className="inline-flex items-center gap-2.5 px-8 py-4 text-white font-display font-black text-sm uppercase tracking-wider hover:brightness-110 cursor-pointer"
+                >
+                  <span>{franchise.sbiMitra.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </PaperCutBox>
+              </Link>
+            </div>
+          </section>
+
           {/* 3. Partnership Models & Compact Switcher */}
           <section id="models" className="space-y-6 reveal-zoom">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
-                  CHOOSE YOUR STRUCTURE
+                  {franchise.modelsEyebrow}
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
-                  Partner Models &amp; Breakdown
+                  {franchise.modelsHeading}
                 </h2>
               </div>
 
@@ -450,16 +462,7 @@ export default function FranchisePage() {
                       <span>What EVION Does For Partners</span>
                     </div>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-600">
-                      {[
-                        "Site study and feasibility",
-                        "Design and approvals",
-                        "Installation via network partner",
-                        "Branding and launch",
-                        "App listing and payments",
-                        "24x7 monitoring & fault response",
-                        "Monthly statement & settlement",
-                        "Bank finance help (SBI EV Mitra)",
-                      ].map((item) => (
+                      {franchise.evionDoes.map((item) => (
                         <li key={item} className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#00b4d8] shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -482,11 +485,7 @@ export default function FranchisePage() {
                       <span>What The Partner Provides</span>
                     </div>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-600">
-                      {[
-                        "The capital investment (or co-investment under FICO-JV)",
-                        "The site or land (or EVION finds a qualified site for you)",
-                        "Electricity connection in the partner's name where required",
-                      ].map((item) => (
+                      {franchise.partnerProvides.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <CheckCircle2 className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -507,7 +506,7 @@ export default function FranchisePage() {
           {/* Footnote + Open Editorial Assured Return Callout */}
           <div className="space-y-4 reveal-left">
             <p className="text-[11px] text-neutral-500 italic text-justify">
-              *Standard 120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.
+              {franchise.footnote}
             </p>
 
             <div className="border-l-4 border-[#00b4d8] pl-4 sm:pl-6 py-1.5">
@@ -515,10 +514,9 @@ export default function FranchisePage() {
                 <ShieldCheck className="w-5 h-5 text-[#00b4d8] shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed text-justify">
                   <strong className="font-display font-black uppercase tracking-wide text-neutral-800 mr-1.5">
-                    Assured Return Guarantee:
+                    {franchise.assuredGuaranteeTitle}
                   </strong>
-                  EVION assures every FICO, FICO-JV and I-COCO investor a minimum return of{" "}
-                  <strong className="text-[#0077b6]">10% of the investment for the first 12 months</strong>, or the actual return, whichever is higher (excluding taxes and statutory charges).
+                  {franchise.assuredGuaranteeText}
                 </p>
               </div>
             </div>
@@ -529,22 +527,22 @@ export default function FranchisePage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-300/80 pb-4">
               <div>
                 <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
-                  12 TO 16 WEEKS AFTER SITE APPROVAL
+                  {franchise.stepsEyebrow}
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
-                  How to Become a Partner
+                  {franchise.stepsHeading}
                 </h2>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-neutral-600">
                 <Clock className="w-3.5 h-3.5 text-[#00b4d8]" />
-                4 Simple Steps
+                {PARTNER_STEPS.length} Simple Steps
               </span>
             </div>
 
             {/* 4-Step Paper-Cut Journey Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
               {PARTNER_STEPS.map((st, idx) => {
-                const StepIcon = st.icon;
+                const StepIcon = STEP_ICON_MAP[st.icon] || Phone;
                 const stepAnim =
                   idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right";
                 return (
@@ -662,32 +660,32 @@ export default function FranchisePage() {
               <div className="lg:col-span-4 space-y-5">
                 <div>
                   <span className="text-[11px] font-sans font-bold tracking-widest uppercase text-[#00b4d8]">
-                    PARTNER ONBOARDING
+                    {franchise.applyEyebrow}
                   </span>
                   <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
-                    Apply to Partner
+                    {franchise.applyHeading}
                   </h2>
                   <p className="text-sm text-neutral-600 leading-relaxed mt-3 text-justify">
-                    Share your details and site preference. Our franchise specialists score your location and reach out within 24 hours.
+                    {franchise.applyDescription}
                   </p>
                 </div>
 
                 <div className="divide-y divide-neutral-300/70 border-y border-neutral-300/70 text-xs sm:text-sm text-neutral-700">
                   <div className="py-3 flex items-center gap-2.5">
                     <Phone className="w-4 h-4 text-[#00b4d8] shrink-0" />
-                    <a href="tel:+916238887611" className="font-bold hover:text-[#00b4d8]">
-                      +91 6238-887611
+                    <a href={contact.phoneHref} className="font-bold hover:text-[#00b4d8]">
+                      {contact.phoneDisplay}
                     </a>
                   </div>
                   <div className="py-3 flex items-center gap-2.5">
                     <Mail className="w-4 h-4 text-[#00b4d8] shrink-0" />
-                    <a href="mailto:Info@evioncharging.com" className="font-bold hover:text-[#00b4d8]">
-                      Info@evioncharging.com
+                    <a href={contact.emailHref} className="font-bold hover:text-[#00b4d8]">
+                      {contact.emailDisplay}
                     </a>
                   </div>
                   <div className="py-3 flex items-center gap-2.5">
                     <MapPin className="w-4 h-4 text-[#00b4d8] shrink-0" />
-                    <span>Infopark Expressway, Kakkanad, Kochi</span>
+                    <span>{contact.officeAddress}</span>
                   </div>
                 </div>
               </div>
@@ -794,15 +792,9 @@ export default function FranchisePage() {
                               onChange={(e) => setDistrict(e.target.value)}
                               className="w-full px-3.5 py-2.5 bg-[#f8fbfd] border border-neutral-300 text-sm text-neutral-800 focus:bg-white focus:outline-none focus:border-[#00b4d8]"
                             >
-                              <option value="Kochi / Ernakulam">Kochi / Ernakulam</option>
-                              <option value="Thiruvananthapuram">Thiruvananthapuram</option>
-                              <option value="Kozhikode">Kozhikode</option>
-                              <option value="Thrissur">Thrissur</option>
-                              <option value="Kollam">Kollam</option>
-                              <option value="Alappuzha">Alappuzha</option>
-                              <option value="Palakkad">Palakkad</option>
-                              <option value="Kannur">Kannur</option>
-                              <option value="Kottayam">Kottayam</option>
+                              {franchise.applyDistricts.map((dist) => (
+                                <option key={dist} value={dist}>{dist}</option>
+                              ))}
                               <option value="Other">Other City / District</option>
                             </select>
                             {district === "Other" && (

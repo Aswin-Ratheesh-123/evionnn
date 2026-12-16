@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Calculator, ArrowRight, Info, ShieldCheck, CheckCircle2 } from "lucide-react";
 import TornPaperCard from "@/components/TornPaperCard";
 import PaperCutBox from "@/components/PaperCutBox";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export type RoiModel = "FICO" | "FICO-JV";
 
@@ -101,19 +102,21 @@ function StepperNumberField({
 }
 
 export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
+  const { content } = useSiteContent();
+  const roi = content.franchise.roiDefaults;
+
   const [model, setModel] = useState<RoiModel>("FICO");
   const [transformerNeeded, setTransformerNeeded] = useState<boolean>(false);
-  const [vehiclesPerDay, setVehiclesPerDay] = useState<number>(6);
-  const [kwhPerVehicle, setKwhPerVehicle] = useState<number>(35);
-  const [tariff, setTariff] = useState<number>(23);
+  const [vehiclesPerDay, setVehiclesPerDay] = useState<number>(roi.defaultVehiclesPerDay);
+  const [kwhPerVehicle, setKwhPerVehicle] = useState<number>(roi.defaultKwhPerVehicle);
+  const [tariff, setTariff] = useState<number>(roi.defaultTariff);
   const [bankLoan, setBankLoan] = useState<boolean>(true);
-  const [showAfterTax, setShowAfterTax] = useState<boolean>(true);
 
   const projection = useMemo(() => {
-    const ficoInvestment = transformerNeeded ? 2816000 : 2166000;
-    const investment = model === "FICO-JV" ? ficoInvestment * 0.7 : ficoInvestment;
-    const partnerShare = model === "FICO-JV" ? 0.56 : 0.8;
-    const depreciableAssets = transformerNeeded ? 2847000 : 1765000;
+    const ficoInvestment = transformerNeeded ? roi.ficoCapexTransformer : roi.ficoCapexBase;
+    const investment = model === "FICO-JV" ? ficoInvestment * roi.jvInvestorRatio : ficoInvestment;
+    const partnerShare = model === "FICO-JV" ? roi.jvProfitShare : roi.ficoProfitShare;
+    const loanRate = (roi.loanInterestRatePct || 8) / 100;
 
     let cumulativeEarnings = 0;
     let paybackMonths: number | null = null;
@@ -139,14 +142,8 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
         energySold * 0.3;
       const operatingCost = energySold * platformCharge + revenue * 0.035;
       const ebitda = revenue - directCost - operatingCost;
-
-      const profitBeforeTax =
-        ebitda -
-        (depreciableAssets * 0.1) / 12 -
-        (bankLoan ? (investment * 0.08) / 12 : 0);
-      const profitAfterTax = profitBeforeTax * 0.75;
       const monthlyPartnerEarnings =
-        (showAfterTax ? profitAfterTax : ebitda) * partnerShare;
+        (ebitda - (bankLoan ? (investment * loanRate) / 12 : 0)) * partnerShare;
 
       if (y === 0) {
         year1MonthlyRevenue = revenue;
@@ -182,12 +179,8 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
           energySold * gridCost + fixedCharge + revenue * 0.015 + energySold * 0.3;
         const operatingCost = energySold * platformCharge + revenue * 0.035;
         const ebitda = revenue - directCost - operatingCost;
-        const pbt =
-          ebitda -
-          (depreciableAssets * 0.1) / 12 -
-          (bankLoan ? (investment * 0.08) / 12 : 0);
         const monthlyPartnerEarnings =
-          (showAfterTax ? pbt * 0.75 : ebitda) * partnerShare;
+          (ebitda - (bankLoan ? (investment * 0.08) / 12 : 0)) * partnerShare;
 
         for (let m = 1; m <= 12; m++) {
           const globalMonth = y * 12 + m;
@@ -221,7 +214,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
       yearlyBars,
       maxBarEarnings,
     };
-  }, [model, transformerNeeded, vehiclesPerDay, kwhPerVehicle, tariff, bankLoan, showAfterTax]);
+  }, [model, transformerNeeded, vehiclesPerDay, kwhPerVehicle, tariff, bankLoan]);
 
   const formatPayback = (months: number | null) => {
     if (months === null) return "120+ months";
@@ -261,7 +254,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: "FICO", label: "FICO (80% Share)" },
+                      { id: "FICO", label: "FICO" },
                       { id: "FICO-JV", label: "FICO-JV (70:30)" },
                     ] as const
                   ).map((item) => (
@@ -353,63 +346,37 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 />
               </div>
 
-              {/* 5. Tariff & 7. Returns Basis */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                    5. Tariff (₹18–₹28/kWh)
-                  </label>
-                  <div className="flex items-center border border-neutral-300 bg-white">
-                    <button
-                      type="button"
-                      onClick={() => setTariff((t) => Math.max(18, t - 1))}
-                      className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
-                    >
-                      −
-                    </button>
-                    <input
-                      type="number"
-                      min={18}
-                      max={28}
-                      value={tariff}
-                      onChange={(e) => {
-                        const val = Number(e.target.value);
-                        if (!Number.isNaN(val)) setTariff(Math.min(28, Math.max(18, val)));
-                      }}
-                      className="w-full text-center text-sm font-black text-neutral-800 py-1.5 focus:outline-none bg-transparent"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setTariff((t) => Math.min(28, t + 1))}
-                      className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                    7. Show Returns
-                  </label>
-                  <div className="grid grid-cols-2 border border-neutral-300 bg-white overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => setShowAfterTax(true)}
-                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
-                        }`}
-                    >
-                      After tax
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setShowAfterTax(false)}
-                      className={`py-2 text-[11px] font-bold transition-colors cursor-pointer ${!showAfterTax ? "bg-[#00b4d8] text-white" : "text-neutral-600 hover:bg-neutral-50"
-                        }`}
-                    >
-                      EBITDA
-                    </button>
-                  </div>
+              {/* 5. Tariff */}
+              <div>
+                <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  5. Tariff (₹18–₹28/kWh)
+                </label>
+                <div className="flex items-center border border-neutral-300 bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setTariff((t) => Math.max(18, t - 1))}
+                    className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    min={18}
+                    max={28}
+                    value={tariff}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      if (!Number.isNaN(val)) setTariff(Math.min(28, Math.max(18, val)));
+                    }}
+                    className="w-full text-center text-sm font-black text-neutral-800 py-1.5 focus:outline-none bg-transparent"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setTariff((t) => Math.min(28, t + 1))}
+                    className="px-3 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 cursor-pointer"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
 
@@ -432,7 +399,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 <div className="bg-[#00b4d8] text-white p-5 border-2 border-[#0096b7] shadow-sm transition-all duration-300">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-white/90">
-                      Year-1 Return ({showAfterTax ? "After Tax" : "EBITDA"})
+                      Year-1 Return
                     </span>
                     {projection.isAssuredActive && (
                       <span className="px-2 py-0.5 bg-white text-[#0077b6] text-[10px] font-black uppercase">
@@ -500,7 +467,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                     Annual Partner Earnings (Years 1 – 7)
                   </span>
                   <span className="text-[10px] font-sans text-neutral-500">
-                    {showAfterTax ? "After-Tax Net" : "EBITDA Basis"}
+                    Partner Share
                   </span>
                 </div>
 

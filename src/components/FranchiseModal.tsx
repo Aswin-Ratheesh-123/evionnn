@@ -53,8 +53,25 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "host_modal",
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          location: `${formData.cityOrTown}, ${formData.district}`,
+          summary: `${formData.preferredModel} • ${formData.propertyType}`,
+          details: formData,
+        }),
+      });
+    } catch {
+      // Keep confirmation flow resilient
+    }
     setSubmitted(true);
   };
 

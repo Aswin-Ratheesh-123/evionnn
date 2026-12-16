@@ -15,10 +15,12 @@ import {
   PlugZap,
   Gauge,
   CheckCircle2,
+  CreditCard,
 } from "lucide-react";
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import FloatingHeader from "@/components/FloatingHeader";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
 /* -------------------------------------------------------------------------- */
@@ -38,138 +40,32 @@ const FAN_ARCH_CLIP =
 /* Content Data (Strictly Grounded in User's Provided Content Brief Images)   */
 /* -------------------------------------------------------------------------- */
 
-const SERVICES = [
-  {
-    num: "01",
-    title: "Public DC fast charging",
-    text: "Up to 120 kW charging for cars, taxis and fleets at highway, city and destination sites.",
-    icon: Zap,
-    solidIcon: true,
-  },
-  {
-    num: "02",
-    title: "Turnkey station set-up",
-    text: "Site study, design, approvals, installation and commissioning through our charging network partner.",
-    icon: Wrench,
-    solidIcon: false,
-  },
-  {
-    num: "03",
-    title: "24x7 network operations",
-    text: "Our central control room watches every charger, every session and every fault, around the clock.",
-    icon: Activity,
-    solidIcon: false,
-  },
-  {
-    num: "04",
-    title: "Franchise and investment models",
-    text: "Own a station, co-invest with EVION, or invest in an EVION-owned station.",
-    icon: Handshake,
-    solidIcon: false,
-  },
-  {
-    num: "05",
-    title: "Fleet and corporate charging",
-    text: "Charging plans and bulk arrangements for taxi, delivery, logistics and corporate fleets.",
-    icon: Truck,
-    solidIcon: false,
-  },
-  {
-    num: "06",
-    title: "EVION app",
-    text: "Find a station, check availability, start charging and pay in one app.",
-    icon: Smartphone,
-    solidIcon: false,
-  },
-];
+const SERVICE_ICON_MAP = {
+  Zap,
+  Wrench,
+  Activity,
+  Handshake,
+  Truck,
+  Smartphone,
+};
 
-const STATION_FORMATS = [
-  {
-    cls: "A",
-    name: "Evion Hub",
-    where: "Large sites on highways and city edges",
-    offers: "Charging plus food court, shops, ATM and parking",
-    pennantColor: "#00b4d8",
-    pennantText: "#ffffff",
-  },
-  {
-    cls: "B",
-    name: "Evion Express",
-    where: "Roadside, city and highway-edge sites",
-    offers: "Fast charging, petrol-pump style, open to all",
-    pennantColor: "#06283d",
-    pennantText: "#7ee3ce",
-  },
-  {
-    cls: "C",
-    name: "Host Premises",
-    where: "Malls, hotels, offices, hospitals, apartments",
-    offers: "Charging while you dine, shop, stay or work",
-    pennantColor: "#7ee3ce",
-    pennantText: "#06283d",
-  },
-  {
-    cls: "D",
-    name: "Fleet & Depot",
-    where: "Taxi, delivery and bus depots",
-    offers: "High-power and overnight charging for fleets",
-    pennantColor: "#0086a8",
-    pennantText: "#ffffff",
-  },
-  {
-    cls: "E",
-    name: "Evion Spark",
-    where: "Cafes, colleges, markets and high-footfall spots",
-    offers: "Dedicated two-wheeler charging on specific spots",
-    pennantColor: "#0c2340",
-    pennantText: "#ffffff",
-  },
-] as const;
-
-const STANDARD_STATION_SPECS = [
-  "one 120 kW DC fast charger",
-  "metering and distribution panels",
-  "canopy",
-  "500 sq.ft. bay",
-  "CCTV surveillance",
-  "battery back-up",
-  "EVION branding",
-  "160 kVA transformer where the site needs one",
-];
-
-const CHARGING_STEPS = [
-  {
-    step: "1",
-    text: "Find a station in the EVION app.",
-    icon: MapPin,
-    discBg: "#00b4d8",
-    discInk: "#ffffff",
-  },
-  {
-    step: "2",
-    text: "Plug in and scan or tap Start.",
-    icon: PlugZap,
-    discBg: "#06283d",
-    discInk: "#7ee3ce",
-  },
-  {
-    step: "3",
-    text: "Watch the charge live in the app.",
-    icon: Gauge,
-    discBg: "#7ee3ce",
-    discInk: "#06283d",
-  },
-  {
-    step: "4",
-    text: "Pay in the app and drive on.",
-    icon: CheckCircle2,
-    discBg: "#0086a8",
-    discInk: "#ffffff",
-  },
-];
+const STEP_ICON_MAP = {
+  MapPin,
+  PlugZap,
+  Gauge,
+  CheckCircle2,
+};
 
 export default function ServicePage() {
-  const [activeFormat, setActiveFormat] = useState<"A" | "B" | "C" | "D" | "E">("A");
+  const { content } = useSiteContent();
+  const { service, brand } = content;
+  const SERVICES = service.servicesList;
+  const STATION_FORMATS = service.stationFormats;
+  const FAST_CHARGING_SPECS = service.hardware.fastSpecs;
+  const ULTRA_FAST_CHARGING_SPECS = service.hardware.ultraSpecs;
+  const CHARGING_STEPS = service.howItWorks.steps;
+
+  const [activeFormat, setActiveFormat] = useState<string>(STATION_FORMATS[0]?.cls || "A");
   const archClipId = useId().replace(/[^a-zA-Z0-9]/g, "_");
 
   useEffect(() => {
@@ -229,19 +125,18 @@ export default function ServicePage() {
                   clipPath: "polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%)",
                 }}
               >
-                03 • WHAT WE DO • EVION SERVICES
+                {service.heroEyebrow}
               </div>
 
               <h1 className="font-montserrat font-extrabold tracking-tight text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] text-white">
-                Turnkey EV charging,{" "}
+                {service.heroTitleMain}{" "}
                 <span className="text-[#7ee3ce] block sm:inline">
-                  handled end-to-end.
+                  {service.heroTitleHighlight}
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
-                EVION handles every step of a charging station, from finding the site to running it
-                day and night. Partners invest; we do the rest.
+                {service.heroDescription}
               </p>
 
               {/* Open Unboxed Quick Jump Anchors */}
@@ -296,7 +191,7 @@ export default function ServicePage() {
                   style={{ clipPath: `url(#${archClipId})` }}
                 >
                   <Image
-                    src="/images/evion-station-cafe-plaza-travelers-desktop-wide.jpg"
+                    src={service.heroBackdropImageUrl}
                     alt="EVION Public DC Fast Charging Station"
                     fill
                     sizes="(max-width: 768px) 380px, 440px"
@@ -309,7 +204,7 @@ export default function ServicePage() {
                 {/* Overlapping Free-Cut 120kW Charger Silhouette Peeking Over Foreground */}
                 <div className="absolute -bottom-6 -left-6 sm:-left-10 w-36 sm:w-44 h-48 sm:h-56 pointer-events-none z-20 animate-float-gentle">
                   <Image
-                    src="/images/evion-dc-dual-gun-charger.png"
+                    src={service.heroChargerImageUrl}
                     alt="EVION 120 kW DC Fast Charger"
                     fill
                     sizes="180px"
@@ -347,21 +242,21 @@ export default function ServicePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b-2 border-neutral-300/75 reveal-left">
             <div>
               <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
-                END-TO-END CAPABILITIES
+                {service.servicesEyebrow}
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
-                Our Services
+                {service.servicesHeading}
               </h2>
             </div>
             <p className="text-xs sm:text-sm font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
-              Six core pillars powering every EVION charging hub across Kerala and India.
+              {service.servicesSubtitle}
             </p>
           </div>
 
           {/* 6 Open Unboxed Editorial Streams with Double-Circle Sticker Icon Badges */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 lg:gap-x-20 gap-y-12 sm:gap-y-16 pt-12 sm:pt-16">
             {SERVICES.map((svc, idx) => {
-              const Icon = svc.icon;
+              const Icon = SERVICE_ICON_MAP[svc.icon] || Zap;
               return (
                 <div
                   key={svc.num}
@@ -431,10 +326,10 @@ export default function ServicePage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
             <div>
               <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#00b4d8] block">
-                STATION FORMATS
+                {service.formatsEyebrow}
               </span>
               <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-neutral-800 mt-1">
-                Five Station Formats
+                {service.formatsHeading}
               </h2>
             </div>
 
@@ -536,73 +431,93 @@ export default function ServicePage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal-zoom">
-            <span className="text-xs font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] block">
-              HARDWARE &amp; SITE CONFIGURATION
-            </span>
-            <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white mt-1">
-              Standard Station
-            </h2>
-            <p className="text-xs sm:text-sm font-sans text-white/70 mt-2 max-w-md mx-auto text-justify">
-              Every standard EVION site is engineered around a unified 120 kW footprint.
-            </p>
-          </div>
-
-          {/* Exploded Radial Callouts Flanking Free-Floating Charger Cutout (Zero Boxes!) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-            {/* Left 4 Callout Stems */}
-            <div className="lg:col-span-4 space-y-8 reveal-left">
-              {STANDARD_STATION_SPECS.slice(0, 4).map((spec, idx) => (
-                <div
-                  key={spec}
-                  className="lg:text-right border-b border-dashed border-[#7ee3ce]/35 pb-4 relative"
+          {/* Balanced Two-Tier Blueprint Flanking Free-Floating Charger */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            {/* Left Side: Fast Charging */}
+            <div className="lg:col-span-4 order-2 lg:order-1 reveal-left">
+              <div className="flex flex-col items-start lg:items-end mb-5">
+                <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#7ee3ce] mb-2">
+                  {service.hardware.fastSpecTag}
+                </span>
+                <span
+                  className="inline-block bg-[#7ee3ce] text-[#06283d] font-display font-black text-xl sm:text-2xl uppercase tracking-wider px-5 py-1.5 shadow-md"
+                  style={{
+                    clipPath: "polygon(0 0, 95% 0, 100% 100%, 0 100%)",
+                  }}
                 >
-                  <span className="font-sans text-[11px] font-bold text-[#7ee3ce] uppercase tracking-widest block mb-1">
-                    Spec 0{idx + 1}
-                  </span>
-                  <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug">
-                    {spec}
-                  </p>
-                </div>
-              ))}
+                  {service.hardware.fastTitle}
+                </span>
+              </div>
+
+              <div className="divide-y divide-dashed divide-[#7ee3ce]/25 border-y border-dashed border-[#7ee3ce]/25">
+                {FAST_CHARGING_SPECS.map((spec, idx) => (
+                  <div
+                    key={spec}
+                    className="py-3 flex items-center justify-between lg:justify-end gap-3.5 group"
+                  >
+                    <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug lg:text-right group-hover:text-[#7ee3ce] transition-colors">
+                      {spec}
+                    </p>
+                    <span className="font-sans text-[11px] font-black text-[#7ee3ce]/85 shrink-0 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Center Free-Floating Charger Cutout */}
-            <div className="lg:col-span-4 flex flex-col items-center justify-center relative py-4 reveal-zoom">
+            <div className="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center justify-center relative py-2 reveal-zoom">
               {/* Soft Paper-Cut Radial Halo Behind Charger (Circular Cutout) */}
               <div
-                className="w-64 h-64 sm:w-80 sm:h-80 bg-[#00b4d8]/25 absolute pointer-events-none"
+                className="w-60 h-60 sm:w-72 sm:h-72 bg-[#00b4d8]/25 absolute pointer-events-none"
                 style={{ clipPath: TORN_DISC_CLIP }}
               />
-              <div className="relative w-60 sm:w-72 h-80 sm:h-96 z-10 animate-float-gentle">
+              <div className="relative w-52 sm:w-64 h-72 sm:h-[340px] z-10 animate-float-gentle">
                 <Image
-                  src="/images/evion-dc-dual-gun-charger.png"
-                  alt="Standard 120 kW DC Fast Charger Station"
+                  src={service.hardware.chargerImageUrl}
+                  alt="EVION Fast & Ultra Fast DC Charger Station"
                   fill
-                  sizes="300px"
+                  sizes="280px"
                   className="object-contain drop-shadow-[0_26px_45px_rgba(0,0,0,0.55)]"
                 />
               </div>
-              <span className="mt-4 font-sans text-[11px] uppercase tracking-[0.2em] text-[#7ee3ce]">
-                120 kW DC Standard Footprint
+              <span className="mt-3 font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#7ee3ce]">
+                {service.hardware.seriesCaption}
               </span>
             </div>
 
-            {/* Right 4 Callout Stems */}
-            <div className="lg:col-span-4 space-y-8 reveal-right fade-delay-1">
-              {STANDARD_STATION_SPECS.slice(4, 8).map((spec, idx) => (
-                <div
-                  key={spec}
-                  className="border-b border-dashed border-[#7ee3ce]/35 pb-4 relative"
+            {/* Right Side: Ultra Fast Charging */}
+            <div className="lg:col-span-4 order-3 reveal-right fade-delay-1">
+              <div className="flex flex-col items-start mb-5">
+                <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#00b4d8] mb-2">
+                  {service.hardware.ultraSpecTag}
+                </span>
+                <span
+                  className="inline-block bg-[#00b4d8] text-white font-display font-black text-xl sm:text-2xl uppercase tracking-wider px-5 py-1.5 shadow-md"
+                  style={{
+                    clipPath: "polygon(5% 0, 100% 0, 100% 100%, 0 100%)",
+                  }}
                 >
-                  <span className="font-sans text-[11px] font-bold text-[#7ee3ce] uppercase tracking-widest block mb-1">
-                    Spec 0{idx + 5}
-                  </span>
-                  <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug">
-                    {spec}
-                  </p>
-                </div>
-              ))}
+                  {service.hardware.ultraTitle}
+                </span>
+              </div>
+
+              <div className="divide-y divide-dashed divide-[#7ee3ce]/25 border-y border-dashed border-[#7ee3ce]/25">
+                {ULTRA_FAST_CHARGING_SPECS.map((spec, idx) => (
+                  <div
+                    key={spec}
+                    className="py-3 flex items-center gap-3.5 group"
+                  >
+                    <span className="font-sans text-[11px] font-black text-[#00b4d8] shrink-0 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug group-hover:text-[#7ee3ce] transition-colors">
+                      {spec}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -624,20 +539,20 @@ export default function ServicePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="max-w-2xl mx-auto md:mx-0 mb-14 sm:mb-16 reveal-left">
             <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#06283d]/75 block">
-              DRIVER EXPERIENCE
+              {service.howItWorks.eyebrow}
             </span>
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#06283d] mt-1">
-              How charging works
+              {service.howItWorks.heading}
             </h2>
             <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2 text-justify">
-              Four simple steps from arrival to departure.
+              {service.howItWorks.subtitle}
             </p>
           </div>
 
           {/* 4-Step Diagonal Stepped Trajectory (No Boxes!) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 relative">
             {CHARGING_STEPS.map((s, idx) => {
-              const Icon = s.icon;
+              const Icon = STEP_ICON_MAP[s.icon] || MapPin;
               const stepReveal =
                 idx === 0
                   ? "reveal-tilt"
@@ -690,19 +605,71 @@ export default function ServicePage() {
           <div className="mt-16 sm:mt-24 pt-8 border-t-2 border-dashed border-[#06283d]/30 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal-left">
             <div>
               <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#06283d]/70 block">
-                COMPATIBILITY &amp; CHECKOUT
+                {service.howItWorks.paymentsEyebrow}
               </span>
               <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d] mt-1">
-                Accepted connectors and payment methods
+                {service.howItWorks.paymentsHeading}
               </h3>
             </div>
-            <div
-              className="inline-block bg-white text-[#06283d] font-sans font-bold text-xs sm:text-sm px-7 py-3 shadow-md"
-              style={{
-                clipPath: "polygon(3% 0, 100% 4%, 97% 100%, 0 95%)",
-              }}
-            >
-              [To be supplied]
+            <div className="flex flex-wrap items-center gap-3">
+              {/* EV Fast Connector */}
+              <div className="inline-flex items-center gap-2 bg-white text-[#06283d] px-4 py-2.5 shadow-md font-sans font-extrabold text-xs sm:text-sm">
+                <PlugZap className="w-4 h-4 text-[#00b4d8]" />
+                <span>CCS2</span>
+              </div>
+
+              {/* Clean Tight UPI Badge */}
+              <div
+                className="inline-flex items-center bg-white px-4 py-2 shadow-md"
+                aria-label="UPI"
+              >
+                <svg
+                  viewBox="0 0 92 28"
+                  className="h-5 sm:h-6 w-auto"
+                  role="img"
+                  aria-label="UPI"
+                >
+                  <text
+                    x="2"
+                    y="22"
+                    fill="#06283d"
+                    fontFamily="'Montserrat', 'Plus Jakarta Sans', sans-serif"
+                    fontWeight="900"
+                    fontStyle="italic"
+                    fontSize="24"
+                    letterSpacing="-1"
+                  >
+                    UPI
+                  </text>
+                  <polygon points="56,4 70,14 56,24 61,14" fill="#f37920" />
+                  <polygon points="67,4 81,14 67,24 72,14" fill="#098140" />
+                </svg>
+              </div>
+
+              {/* Google Pay (GPay) */}
+              <div className="inline-flex items-center gap-1.5 bg-white text-neutral-800 px-4 py-2.5 shadow-md font-sans font-extrabold text-xs sm:text-sm">
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" />
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+                </svg>
+                <span>GPay</span>
+              </div>
+
+              {/* PhonePe */}
+              <div className="inline-flex items-center gap-1.5 bg-white text-[#5f259f] px-4 py-2.5 shadow-md font-sans font-extrabold text-xs sm:text-sm">
+                <span className="w-4 h-4 rounded-full bg-[#5f259f] text-white text-[10px] font-black flex items-center justify-center leading-none">
+                  ₹
+                </span>
+                <span>PhonePe</span>
+              </div>
+
+              {/* Debit / Credit Cards */}
+              <div className="inline-flex items-center gap-1.5 bg-white text-[#06283d] px-4 py-2.5 shadow-md font-sans font-extrabold text-xs sm:text-sm">
+                <CreditCard className="w-4 h-4 text-[#00b4d8]" />
+                <span>Cards</span>
+              </div>
             </div>
           </div>
 
@@ -743,14 +710,14 @@ export default function ServicePage() {
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans">
           <div className="flex items-center gap-3">
             <Image
-              src="/images/evion-logo.png"
+              src={brand.logoDarkUrl}
               alt="EVION"
               width={110}
               height={20}
               className="h-5 w-auto object-contain"
               style={{ width: "auto" }}
             />
-            <span>© 2026 EVION Charging Private Limited. All rights reserved.</span>
+            <span>{content.about.copyrightText}</span>
           </div>
           <div className="flex items-center gap-6 font-bold uppercase tracking-wider">
             <Link href="/" className="hover:text-[#00b4d8] transition-colors">

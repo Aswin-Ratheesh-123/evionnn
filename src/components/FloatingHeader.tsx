@@ -4,6 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
+  Bot,
   Briefcase,
   Calculator,
   ClipboardList,
@@ -13,6 +14,8 @@ import {
   Phone,
   Users,
 } from "lucide-react";
+import EvionChatbot from "@/components/EvionChatbot";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export interface FloatingNavItem {
   label: string;
@@ -36,12 +39,15 @@ interface FloatingHeaderProps {
 
 export default function FloatingHeader({
   items,
-  ctaLabel,
-  ctaHref,
-  onCtaClick,
 }: FloatingHeaderProps) {
+  const { content } = useSiteContent();
+  const resolvedItems = items.map((item) => {
+    const matched = content.navigation.items.find((nav) => nav.href === item.href);
+    return matched ? { ...item, label: matched.label } : item;
+  });
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
   const lastScrollYRef = useRef(0);
 
@@ -82,8 +88,8 @@ export default function FloatingHeader({
     return Boolean(item.active);
   };
 
-  const dockKey = items.map((i) => i.href).join("|");
-  const rawActiveIndex = items.findIndex((item) => isItemActive(item));
+  const dockKey = resolvedItems.map((i) => i.href).join("|");
+  const rawActiveIndex = resolvedItems.findIndex((item) => isItemActive(item));
   const activeIndex = rawActiveIndex >= 0 ? rawActiveIndex : 0;
 
   const [displayIndex, setDisplayIndex] = useState(activeIndex);
@@ -187,14 +193,14 @@ export default function FloatingHeader({
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 bg-transparent pointer-events-none transition-transform duration-300 ease-in-out ${
-          hidden ? "-translate-y-full" : "translate-y-0"
+          hidden && !chatOpen ? "-translate-y-full" : "translate-y-0"
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4 relative">
           {/* Left: EVION Brand Logo */}
           <Link href="/" className="flex items-center group relative z-10 pointer-events-auto">
             <Image
-              src={scrolled ? "/images/evion-logo.png" : "/images/evion-logo-white.png"}
+              src={scrolled ? content.brand.logoDarkUrl : content.brand.logoWhiteUrl}
               alt="EVION"
               width={150}
               height={26}
@@ -209,7 +215,7 @@ export default function FloatingHeader({
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-1 rounded-full bg-[#dbe4ee]/85 backdrop-blur-md p-1.5 shadow-[0_8px_24px_rgba(6,40,61,0.14)] border border-white/60 md:absolute md:left-1/2 md:-translate-x-1/2 pointer-events-auto"
           >
-            {items.map((item) => {
+            {resolvedItems.map((item) => {
               const active = isItemActive(item);
               const classes = `rounded-full px-4 lg:px-5 py-1.5 text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${
                 active
@@ -238,42 +244,35 @@ export default function FloatingHeader({
             })}
           </nav>
 
-          {/* Right CTA Action */}
+          {/* Right Chatbot Trigger (Replaces Partner With Us button in Navbar) */}
           <div className="flex items-center gap-2.5 sm:gap-3 relative z-10 pointer-events-auto">
-            {ctaLabel &&
-              (onCtaClick ? (
-                <button
-                  type="button"
-                  onClick={onCtaClick}
-                  className={`px-4 sm:px-5 py-2 rounded-full font-display font-black text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer shadow-md hover:scale-[1.03] active:scale-95 ${
-                    scrolled
-                      ? "bg-[#00b4d8] hover:bg-[#0096b7] text-white"
-                      : "bg-white hover:bg-[#f1f6fa] text-[#0c2340]"
-                  }`}
-                >
-                  {ctaLabel}
-                </button>
-              ) : ctaHref ? (
-                <Link
-                  href={ctaHref}
-                  className={`px-4 sm:px-5 py-2 rounded-full font-display font-black text-xs sm:text-sm tracking-wider uppercase transition-all shadow-md hover:scale-[1.03] active:scale-95 ${
-                    scrolled
-                      ? "bg-[#00b4d8] hover:bg-[#0096b7] text-white"
-                      : "bg-white hover:bg-[#f1f6fa] text-[#0c2340]"
-                  }`}
-                >
-                  {ctaLabel}
-                </Link>
-              ) : null)}
+            <button
+              type="button"
+              onClick={() => setChatOpen((prev) => !prev)}
+              aria-label="Open EVION Chatbot"
+              aria-expanded={chatOpen}
+              className={`relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full font-display font-black text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer shadow-md hover:scale-[1.03] active:scale-95 ${
+                scrolled || chatOpen
+                  ? "bg-[#00b4d8] hover:bg-[#0096b7] text-white"
+                  : "bg-white hover:bg-[#f1f6fa] text-[#0c2340]"
+              }`}
+            >
+              <Bot className="w-4 h-4 shrink-0" strokeWidth={2.3} />
+              <span>{content.navigation.chatbotButtonLabel}</span>
+              <span className="w-2 h-2 rounded-full bg-[#7ee3ce] animate-pulse" />
+            </button>
           </div>
         </div>
       </header>
+
+      {/* EVION Interactive Chatbot Drawer */}
+      <EvionChatbot isOpen={chatOpen} onClose={() => setChatOpen(false)} />
 
       {/* Mobile Floating Bottom Pill Navbar (Frosted Glassmorphism with Sliding Pill) */}
       <nav
         aria-label="Mobile Bottom Navigation"
         className={`md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.25rem)] ${
-          items.length <= 4 ? "max-w-[296px]" : "max-w-[348px]"
+          resolvedItems.length <= 4 ? "max-w-[296px]" : "max-w-[348px]"
         } rounded-full bg-neutral-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 px-1 py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.08)] overflow-hidden`}
       >
         {/* Subtle Specular Glass Sheen */}
@@ -284,13 +283,13 @@ export default function FloatingHeader({
 
         <div
           className="relative grid w-full items-center"
-          style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+          style={{ gridTemplateColumns: `repeat(${resolvedItems.length}, minmax(0, 1fr))` }}
         >
           {/* Smooth Sliding Frosted Active Capsule */}
           <div
             aria-hidden="true"
             style={{
-              width: `${100 / Math.max(items.length, 1)}%`,
+              width: `${100 / Math.max(resolvedItems.length, 1)}%`,
               transform: `translateX(${displayIndex * 100}%)`,
             }}
             className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-white/25 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_8px_rgba(0,0,0,0.16)] ${
@@ -300,7 +299,7 @@ export default function FloatingHeader({
             }`}
           />
 
-          {items.map((item, idx) => {
+          {resolvedItems.map((item, idx) => {
             const active = idx === displayIndex;
             const shortLabel = getMobileShortLabel(item);
             const pillClasses = `relative z-10 h-[44px] w-full min-w-0 rounded-full flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all duration-300 ease-out active:scale-95 ${
