@@ -580,17 +580,19 @@ export default function ServicePage() {
                 >
                   {/* Rough Torn Circular Disc (Zero Rectangular Card) */}
                   <div className="flex items-center gap-4 mb-5">
-                    <div
-                      className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center filter drop-shadow-[0_10px_18px_rgba(6,40,61,0.22)]"
-                      style={{
-                        backgroundColor: s.discBg,
-                        color: s.discInk,
-                        clipPath: TORN_DISC_CLIP,
-                      }}
-                    >
-                      <span className="font-display font-black text-3xl sm:text-4xl leading-none">
-                        {s.step}
-                      </span>
+                    <div className="drop-shadow-[0_10px_18px_rgba(6,40,61,0.20)]">
+                      <div
+                        className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center"
+                        style={{
+                          backgroundColor: s.discBg,
+                          color: s.discInk,
+                          clipPath: TORN_DISC_CLIP,
+                        }}
+                      >
+                        <span className="font-display font-black text-3xl sm:text-4xl leading-none">
+                          {s.step}
+                        </span>
+                      </div>
                     </div>
                     <Icon className="w-6 h-6 text-[#06283d]" />
                   </div>

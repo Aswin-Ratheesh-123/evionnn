@@ -293,7 +293,7 @@ export default function FranchisePage() {
               </div>
 
               {/* Compact Tabs so tables never bloat default view */}
-              <div className="inline-flex flex-wrap border border-neutral-300 bg-white shadow-xs">
+              <div className="inline-flex w-fit max-w-full self-start md:self-auto border border-neutral-300 bg-white shadow-xs">
                 {(
                   [
                     { id: "cards", label: "4 Models" },
@@ -305,7 +305,7 @@ export default function FranchisePage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3.5 sm:px-4 py-2 text-xs font-display font-black uppercase tracking-wider transition-colors cursor-pointer ${activeTab === tab.id
+                    className={`px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-display font-black uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${activeTab === tab.id
                       ? "bg-[#00b4d8] text-white"
                       : "bg-white text-neutral-600 hover:bg-neutral-50"
                       }`}

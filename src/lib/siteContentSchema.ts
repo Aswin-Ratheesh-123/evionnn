@@ -813,7 +813,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       fastSpecTag: "",
       fastTitle: "Fast Charging",
       fastSpecs: [
-        "30–120 kW DC fast charger",
+        "30–120 kW fast charger",
         "Metering and distribution panels",
         "Canopy",
         "400 sq.ft. bay",
@@ -857,7 +857,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           step: "3",
           text: "Watch the charge live in the app.",
           icon: "Gauge",
-          discBg: "#7ee3ce",
+          discBg: "#ffffff",
           discInk: "#06283d",
         },
         {
