@@ -391,7 +391,7 @@ export default function AboutPage() {
                   </span>
                 </h1>
 
-                <p className="text-lg sm:text-xl lg:text-2xl text-white font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
+                <p className="text-lg sm:text-xl text-white font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
                   {about.heroDescription}
                 </p>
 
@@ -578,7 +578,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
 
-                <p className="text-lg sm:text-xl lg:text-2xl text-neutral-600 leading-relaxed text-justify">
+                <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
                   {about.founder.storyParagraph}
                 </p>
 
@@ -626,7 +626,7 @@ export default function AboutPage() {
                   {about.atAGlance.heading}
                 </h2>
               </div>
-              <p className="text-sm sm:text-base font-sans text-neutral-500">
+              <p className="text-lg sm:text-xl font-sans text-neutral-500">
                 {about.atAGlance.subtitle}
               </p>
             </div>
@@ -867,7 +867,7 @@ export default function AboutPage() {
                             {item.title}
                           </h3>
                           <p
-                            className={`text-lg sm:text-xl lg:text-2xl font-medium mt-2.5 leading-relaxed text-left ${
+                            className={`text-lg sm:text-xl font-medium mt-2.5 leading-relaxed text-left ${
                               item.alignRight ? "md:text-right" : ""
                             } ${item.textDark ? "text-neutral-600" : "text-white/95"}`}
                           >
