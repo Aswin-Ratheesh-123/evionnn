@@ -82,10 +82,10 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                   style={{ width: "auto" }}
                 />
               </div>
-              <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed max-w-sm text-left">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-sm text-left">
                 {footer.companySummary}
               </p>
-              <div className="space-y-2.5 text-lg sm:text-xl text-neutral-600 font-sans pt-2">
+              <div className="space-y-2.5 text-base sm:text-lg text-neutral-600 font-sans pt-2">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-5 h-5 text-[#00b4d8] shrink-0 mt-1" />
                   <span>{contact.officeAddress}</span>
@@ -107,10 +107,10 @@ export default function SiteFooter({ id }: SiteFooterProps) {
 
             {/* Col 2: Network & Solutions */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-2">
-              <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.networkTitle}
               </h3>
-              <ul className="space-y-2.5 text-lg sm:text-xl text-neutral-600">
+              <ul className="space-y-2.5 text-base sm:text-lg text-neutral-600">
                 <li>
                   <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
                     Services &amp; Station Formats
@@ -136,10 +136,10 @@ export default function SiteFooter({ id }: SiteFooterProps) {
 
             {/* Col 3: Franchise & Partnerships */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-3">
-              <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.franchiseTitle}
               </h3>
-              <ul className="space-y-2.5 text-lg sm:text-xl text-neutral-600">
+              <ul className="space-y-2.5 text-base sm:text-lg text-neutral-600">
                 <li>
                   <Link href="/franchise#models" className="hover:text-[#00b4d8] transition-colors">
                     FICO
@@ -179,7 +179,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
 
             {/* Col 4: Follow Us with Square Boxed Social Icons */}
             <div className="lg:col-span-2 space-y-3 fade-up fade-delay-4">
-              <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.followTitle}
               </h3>
               <div className="flex items-center gap-2">
@@ -210,14 +210,14 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                   );
                 })}
               </div>
-              <p className="text-lg sm:text-xl text-neutral-500 font-sans pt-2">
+              <p className="text-base sm:text-lg text-neutral-500 font-sans pt-2">
                 {footer.followSubtext}
               </p>
             </div>
           </div>
 
           {/* Bottom Copyright */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-lg sm:text-xl text-neutral-500 font-sans fade-up fade-delay-2">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-base sm:text-lg text-neutral-500 font-sans fade-up fade-delay-2">
             <p>{footer.copyrightText}</p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               {footer.legalLinks.map((lnk, idx) => (

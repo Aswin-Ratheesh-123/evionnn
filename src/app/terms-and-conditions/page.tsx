@@ -51,7 +51,7 @@ export default function TermsAndConditionsPage() {
             Terms and Conditions
           </h1>
 
-          <p className="text-lg sm:text-xl text-white/90 leading-relaxed max-w-3xl text-justify">
+          <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-3xl text-justify">
             Welcome to EVION. These Terms and Conditions govern your access to and use of EVION
             charging stations, mobile digital services, and website operated by EVION Mobility
             Network Ltd (&ldquo;EVION&rdquo;). By connecting to any EVION charger or using our
@@ -85,7 +85,7 @@ export default function TermsAndConditionsPage() {
                   1. Scope of Services
                 </h2>
               </div>
-              <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
                 EVION provides electric vehicle charging equipment, station discovery services, and
                 energy delivery. EVION is exclusively an EV charging network infrastructure provider.
                 EVION does not manufacture vehicles, sell cars, or warrant the mechanical or
@@ -102,7 +102,7 @@ export default function TermsAndConditionsPage() {
                 2. Station Use and Bay Etiquette
               </h2>
             </div>
-            <ul className="space-y-3 text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <ul className="space-y-3 text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               <li className="border-l-2 border-[#00b4d8] pl-4">
                 Charging bays are reserved exclusively for electric vehicles actively receiving power.
               </li>
@@ -127,7 +127,7 @@ export default function TermsAndConditionsPage() {
                 3. Pricing and Billing
               </h2>
             </div>
-            <ul className="list-disc pl-6 space-y-2 text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <ul className="list-disc pl-6 space-y-2 text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               <li>
                 Applicable per-kWh charging rates and connection fees are clearly displayed on the
                 station screen prior to session initiation.
@@ -152,7 +152,7 @@ export default function TermsAndConditionsPage() {
                 4. Limitation of Liability
               </h2>
             </div>
-            <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               EVION maintains its charging network in accordance with industry safety standards (ISO
               15118, IEC 61851). However, EVION is not liable for indirect damages, vehicle battery
               degradation inherent to manufacturer fast-charging profiles, or interruptions caused
@@ -177,7 +177,7 @@ export default function TermsAndConditionsPage() {
                   5. Support and Dispute Resolution
                 </h2>
               </div>
-              <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
                 For billing queries, hardware assistance, or service reports, contact our 24/7
                 Operations Desk at{" "}
                 <a

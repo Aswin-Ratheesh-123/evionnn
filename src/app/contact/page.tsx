@@ -169,7 +169,7 @@ export default function ContactPage() {
                 <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-neutral-700 mt-1">
                   {c.channelsHeading}
                 </h2>
-                <p className="text-lg sm:text-xl text-neutral-500 mt-1 text-justify">
+                <p className="text-base sm:text-lg text-neutral-500 mt-1 text-justify">
                   {c.channelsSubtext}
                 </p>
               </div>
@@ -185,7 +185,7 @@ export default function ContactPage() {
                       </span>
                       <a
                         href={CONTACT_DETAILS.phoneHref}
-                        className="text-lg sm:text-xl font-bold text-neutral-800 hover:text-[#00b4d8] transition-colors"
+                        className="text-base sm:text-lg font-bold text-neutral-800 hover:text-[#00b4d8] transition-colors"
                       >
                         {CONTACT_DETAILS.phoneDisplay}
                       </a>
@@ -205,7 +205,7 @@ export default function ContactPage() {
                         href={CONTACT_DETAILS.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-lg sm:text-xl font-bold text-neutral-800 hover:text-emerald-600 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold text-neutral-800 hover:text-emerald-600 transition-colors"
                       >
                         <span>{CONTACT_DETAILS.whatsappDisplay}</span>
                         <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
@@ -224,7 +224,7 @@ export default function ContactPage() {
                       </span>
                       <a
                         href={CONTACT_DETAILS.emailHref}
-                        className="text-lg sm:text-xl font-bold text-neutral-800 hover:text-[#00b4d8] transition-colors"
+                        className="text-base sm:text-lg font-bold text-neutral-800 hover:text-[#00b4d8] transition-colors"
                       >
                         {CONTACT_DETAILS.emailDisplay}
                       </a>
@@ -240,10 +240,10 @@ export default function ContactPage() {
                       <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
                         Head Office Address
                       </span>
-                      <p className="text-lg sm:text-xl font-bold text-neutral-800">
+                      <p className="text-base sm:text-lg font-bold text-neutral-800">
                         {CONTACT_DETAILS.officeCompany}
                       </p>
-                      <p className="text-lg sm:text-xl text-neutral-600 mt-0.5 text-justify">
+                      <p className="text-base sm:text-lg text-neutral-600 mt-0.5 text-justify">
                         {CONTACT_DETAILS.officeAddress}
                       </p>
                     </div>
@@ -263,10 +263,10 @@ export default function ContactPage() {
                       <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-neutral-400 block">
                         Customer Support
                       </span>
-                      <p className="text-lg sm:text-xl font-bold text-neutral-800">
+                      <p className="text-base sm:text-lg font-bold text-neutral-800">
                         {CONTACT_DETAILS.supportAvailability.title}
                       </p>
-                      <p className="text-lg sm:text-xl text-neutral-600 mt-0.5">
+                      <p className="text-base sm:text-lg text-neutral-600 mt-0.5">
                         {CONTACT_DETAILS.supportAvailability.detail}
                       </p>
                     </div>
@@ -403,7 +403,7 @@ export default function ContactPage() {
                       <h3 className="font-display font-black text-xl uppercase text-neutral-800">
                         Message Received
                       </h3>
-                      <p className="text-lg sm:text-xl text-neutral-600 max-w-sm mx-auto text-justify">
+                      <p className="text-base sm:text-lg text-neutral-600 max-w-sm mx-auto text-justify">
                         Thank you, <strong>{name || "there"}</strong>. Our team will respond to your message about <strong>{topic}</strong> shortly.
                       </p>
                       <button

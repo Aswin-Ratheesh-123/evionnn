@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
 
-          <p className="text-lg sm:text-xl text-white/90 leading-relaxed max-w-3xl text-justify">
+          <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-3xl text-justify">
             At EVION (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), we take your privacy and personal
             data seriously. This Privacy Policy outlines how EVION Mobility Network Ltd collects,
             handles, processes, and protects information when you access our electric vehicle
@@ -78,12 +78,12 @@ export default function PrivacyPolicyPage() {
                 </h2>
               </div>
 
-              <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
                 To deliver rapid and dependable charging services, we collect limited personal and
                 technical information, including:
               </p>
 
-              <ul className="space-y-3 text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+              <ul className="space-y-3 text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
                 <li className="border-l-2 border-[#00b4d8] pl-4">
                   <strong className="text-[#06283d]">Session Telemetry:</strong> Charging energy
                   consumed (kWh), peak power draw (kW), vehicle battery state of charge (SoC),
@@ -115,10 +115,10 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
               2. How We Use Your Data
             </h2>
-            <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               Your information is processed exclusively for legitimate operational purposes:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <ul className="list-disc pl-6 space-y-2 text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               <li>Facilitating charging station access, connection verification, and session completion.</li>
               <li>Accurate per-kilowatt-hour invoicing and issuing digital receipts.</li>
               <li>Real-time network capacity management, dynamic load balancing, and fault diagnosis.</li>
@@ -134,7 +134,7 @@ export default function PrivacyPolicyPage() {
                 3. Data Sharing &amp; Third Parties
               </h2>
             </div>
-            <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               EVION does not sell, rent, or trade your personal data. We share necessary data only
               with certified service providers, such as payment processors (PCI-DSS compliant),
               cloud telemetry infrastructure providers, and mapping providers under strict data
@@ -150,7 +150,7 @@ export default function PrivacyPolicyPage() {
                 4. Data Security &amp; Retention
               </h2>
             </div>
-            <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
               We implement state-of-the-art encryption (TLS 1.3 in transit, AES-256 at rest) across
               all charging station communications, using OCPP 2.0.1 secure profiles. Telemetry data
               is pseudonymized after 90 days.
@@ -174,7 +174,7 @@ export default function PrivacyPolicyPage() {
                   5. Your Legal Rights
                 </h2>
               </div>
-              <p className="text-lg sm:text-xl text-neutral-600 leading-relaxed text-justify">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
                 Under applicable privacy laws (including GDPR and UK Data Protection Act), you have
                 the right to access, rectify, export, or request erasure of your personal data. To
                 exercise these rights, email{" "}
