@@ -122,7 +122,7 @@ export default function ServicePage() {
             <div className="lg:col-span-7 space-y-6 reveal-left">
               {/* Slanted Hand-Cut Forward Arrow Ribbon Eyebrow */}
               <div
-                className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
+                className="inline-block bg-[#0086a8] text-white font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
                 style={{
                   clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
                 }}
@@ -137,7 +137,7 @@ export default function ServicePage() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
+              <p className="text-lg sm:text-xl lg:text-2xl text-white/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
                 {service.heroDescription}
               </p>
 
@@ -250,7 +250,7 @@ export default function ServicePage() {
                 {service.servicesHeading}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
+            <p className="text-sm sm:text-base lg:text-lg font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
               {service.servicesSubtitle}
             </p>
           </div>
@@ -288,7 +288,7 @@ export default function ServicePage() {
                         {svc.num}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed text-justify">
+                    <p className="text-base sm:text-lg lg:text-xl text-neutral-600 leading-relaxed text-justify">
                       {svc.text}
                     </p>
                   </div>
@@ -390,7 +390,7 @@ export default function ServicePage() {
                     <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#0086a8] block">
                       Where
                     </span>
-                    <p className="text-sm sm:text-base font-normal text-neutral-700 mt-0.5">
+                    <p className="text-base sm:text-lg font-normal text-neutral-700 mt-0.5">
                       {fmt.where}
                     </p>
                   </div>
@@ -400,7 +400,7 @@ export default function ServicePage() {
                     <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400 block">
                       What it offers
                     </span>
-                    <p className="text-sm sm:text-base font-normal text-neutral-700 mt-0.5">
+                    <p className="text-base sm:text-lg font-normal text-neutral-700 mt-0.5">
                       {fmt.offers}
                     </p>
                   </div>
@@ -459,7 +459,7 @@ export default function ServicePage() {
                     key={spec}
                     className="py-3 flex items-center justify-between lg:justify-end gap-3.5 group"
                   >
-                    <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug lg:text-right group-hover:text-[#7ee3ce] transition-colors">
+                    <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug lg:text-right group-hover:text-[#7ee3ce] transition-colors">
                       {spec}
                     </p>
                     <span className="font-sans text-[11px] font-black text-[#7ee3ce]/85 shrink-0 tabular-nums">
@@ -518,7 +518,7 @@ export default function ServicePage() {
                     <span className="font-sans text-[11px] font-black text-[#00b4d8] shrink-0 tabular-nums">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug group-hover:text-[#7ee3ce] transition-colors">
+                    <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#7ee3ce] transition-colors">
                       {spec}
                     </p>
                   </div>
@@ -550,7 +550,7 @@ export default function ServicePage() {
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#06283d] mt-1">
               {service.howItWorks.heading}
             </h2>
-            <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2 text-justify">
+            <p className="text-base sm:text-lg font-bold text-[#06283d]/80 mt-2 text-justify">
               {service.howItWorks.subtitle}
             </p>
           </div>

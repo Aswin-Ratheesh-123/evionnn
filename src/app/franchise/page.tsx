@@ -334,7 +334,7 @@ export default function FranchisePage() {
 
                     <div className="w-20 h-1.5 bg-[#00b4d8] reveal-line" />
 
-                    <p className="text-sm sm:text-base text-white/85 leading-relaxed text-justify">
+                    <p className="text-base sm:text-lg text-white/85 leading-relaxed text-justify">
                       {franchise.sbiMitra.description}
                     </p>
 
@@ -408,7 +408,7 @@ export default function FranchisePage() {
                                 {item.title}
                               </div>
                               <p
-                                className={`text-xs sm:text-sm leading-relaxed ${
+                                className={`text-sm sm:text-base leading-relaxed ${
                                   isDarkTile ? "text-white/85" : "text-neutral-600"
                                 }`}
                               >
@@ -710,7 +710,7 @@ export default function FranchisePage() {
                   <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#06283d] uppercase tracking-tight">
                     INVESTMENT BREAKDOWN
                   </h2>
-                  <p className="text-sm text-neutral-600 mt-1 max-w-2xl">
+                  <p className="text-base sm:text-lg text-neutral-600 mt-1 max-w-2xl">
                     Itemized turnkey setup cost for a 120 kW dual-gun station — compare
                     without transformer vs. with a dedicated transformer.
                   </p>
@@ -1048,7 +1048,7 @@ export default function FranchisePage() {
                           <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-800 leading-tight group-hover:text-[#0077b6] transition-colors">
                             {st.title}
                           </h3>
-                          <p className="text-sm text-neutral-600 mt-2 leading-relaxed text-justify">
+                          <p className="text-base sm:text-lg text-neutral-600 mt-2 leading-relaxed text-justify">
                             {st.desc}
                           </p>
                         </div>
@@ -1157,7 +1157,7 @@ export default function FranchisePage() {
                         </span>
                       </button>
                       {isOpen && (
-                        <div className="px-5 sm:px-7 pb-5 pt-0 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-4xl">
+                        <div className="px-5 sm:px-7 pb-5 pt-0 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-4xl">
                           {faq.a}
                         </div>
                       )}
@@ -1180,7 +1180,7 @@ export default function FranchisePage() {
                   <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
                     {franchise.applyHeading}
                   </h2>
-                  <p className="text-sm text-neutral-600 leading-relaxed mt-3 text-justify">
+                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mt-3 text-justify">
                     {franchise.applyDescription}
                   </p>
                 </div>

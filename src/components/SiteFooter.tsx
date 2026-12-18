@@ -82,7 +82,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                   style={{ width: "auto" }}
                 />
               </div>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm mx-auto md:mx-0 text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-sm text-left">
                 {footer.companySummary}
               </p>
               <div className="space-y-2 text-xs text-neutral-600 font-sans pt-2">

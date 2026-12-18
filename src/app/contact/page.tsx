@@ -169,7 +169,7 @@ export default function ContactPage() {
                 <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-neutral-700 mt-1">
                   {c.channelsHeading}
                 </h2>
-                <p className="text-xs text-neutral-500 mt-1 text-justify">
+                <p className="text-sm sm:text-base text-neutral-500 mt-1 text-justify">
                   {c.channelsSubtext}
                 </p>
               </div>
@@ -243,7 +243,7 @@ export default function ContactPage() {
                       <p className="text-sm font-bold text-neutral-800">
                         {CONTACT_DETAILS.officeCompany}
                       </p>
-                      <p className="text-xs sm:text-sm text-neutral-600 mt-0.5 text-justify">
+                      <p className="text-sm sm:text-base text-neutral-600 mt-0.5 text-justify">
                         {CONTACT_DETAILS.officeAddress}
                       </p>
                     </div>
@@ -266,7 +266,7 @@ export default function ContactPage() {
                       <p className="text-sm sm:text-base font-bold text-neutral-800">
                         {CONTACT_DETAILS.supportAvailability.title}
                       </p>
-                      <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                      <p className="text-sm sm:text-base text-neutral-600 mt-0.5">
                         {CONTACT_DETAILS.supportAvailability.detail}
                       </p>
                     </div>

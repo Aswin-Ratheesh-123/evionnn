@@ -871,16 +871,16 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         name: "EVION Express",
         where: "Roadside, city and highway-edge sites",
         offers: "Fast charging, petrol-pump style, open to all",
-        pennantColor: "#06283d",
-        pennantText: "#7ee3ce",
+        pennantColor: "#0086a8",
+        pennantText: "#ffffff",
       },
       {
         cls: "C",
         name: "Host Premises",
         where: "Malls, hotels, offices, hospitals, apartments",
         offers: "Charging while you dine, shop, stay or work",
-        pennantColor: "#7ee3ce",
-        pennantText: "#06283d",
+        pennantColor: "#00b4d8",
+        pennantText: "#ffffff",
       },
       {
         cls: "D",
@@ -993,9 +993,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       subtitle: "EVION Charging Private Limited • Kerala, India",
       counters: [
         { label: "Stations, Year 1 target", target: 25, suffix: "", variant: 1 },
-        { label: "Kerala districts in Phase 1", target: 10, suffix: "", variant: 2 },
+        { label: "Monitoring", target: 24, suffix: "x7", variant: 2 },
         { label: "Team members at launch", target: 15, suffix: "", variant: 3 },
-        { label: "Monitoring", target: 24, suffix: "x7", variant: 4 },
+        { label: "Kerala districts in Phase 1", target: 10, suffix: "", variant: 4 },
       ],
     },
     missionVision: {
