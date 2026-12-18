@@ -12,6 +12,7 @@ module.exports = {
         foreground: "var(--foreground)",
       },
       fontFamily: {
+        sans: ['Poppins', 'Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         montserrat: ['Montserrat', 'Arial Black', 'sans-serif'],
       },
     },
