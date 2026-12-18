@@ -14,6 +14,8 @@ export interface GridStation {
   mapQuery: string;
   lat: number;
   lng: number;
+  status?: "LIVE" | "UPCOMING";
+  openingMonth?: string;
 }
 
 export interface ChargeModeConfig {
@@ -25,6 +27,7 @@ export interface ChargeModeConfig {
   footerTag: string;
   footerHighlight: string;
   imageUrl?: string;
+  comingSoon?: boolean;
 }
 
 export interface ServiceItemConfig {
@@ -80,6 +83,13 @@ export interface SbiHighlightConfig {
   variant: 1 | 2 | 3 | 4;
 }
 
+export interface PartnerModelTierConfig {
+  label: string;
+  investment: string;
+  year1Return: string;
+  payback: string;
+}
+
 export interface PartnerModelConfig {
   id: string;
   title: string;
@@ -92,6 +102,7 @@ export interface PartnerModelConfig {
   year1Return: string;
   payback: string;
   bestFor: string;
+  tiers?: PartnerModelTierConfig[];
   highlight: boolean;
   variant: 1 | 2 | 3 | 4;
 }
@@ -100,10 +111,32 @@ export interface PartnerStepConfig {
   step: string;
   title: string;
   desc: string;
-  icon: "Phone" | "Building2" | "Wrench" | "CheckCircle2";
+  icon: "Phone" | "Building2" | "MapPin" | "FileCheck2" | "Wrench" | "CheckCircle2";
   badgeBg: string;
   badgeText: string;
   variant: 1 | 2 | 3 | 4;
+}
+
+export interface OpenInvestmentSiteConfig {
+  id: string;
+  siteName: string;
+  district: string;
+  siteType: string;
+  dailyFootfall: string;
+  investment: string;
+  model: "FICO" | "FICO-JV";
+}
+
+export interface InvestmentBreakdownItemConfig {
+  item: string;
+  withoutTransformer: number;
+  withTransformer: number;
+  note: string;
+}
+
+export interface FranchiseFaqConfig {
+  q: string;
+  a: string;
 }
 
 export interface DocumentItemConfig {
@@ -160,12 +193,15 @@ export interface SiteContent {
     heroApplyMobileLabel: string;
     heroLink1Label: string;
     heroLink2Label: string;
+    heroSubtitle?: string;
     heroImageUrl: string;
     whyEvion: {
       heading: string;
       paragraph: string;
       link1Label: string;
       link2Label: string;
+      link3Label?: string;
+      link4Label?: string;
       imageUrl: string;
     };
     whatWeDo: {
@@ -176,6 +212,7 @@ export interface SiteContent {
       imageUrl: string;
     };
     mosaic: {
+      heading?: string;
       card1Title: string;
       card1Subtitle: string;
       card1ImageUrl: string;
@@ -190,6 +227,8 @@ export interface SiteContent {
       card4Title: string;
       card4Subtitle: string;
       card4ImageUrl: string;
+      card5Title?: string;
+      card5Subtitle?: string;
     };
     findEvion: {
       heading: string;
@@ -201,10 +240,13 @@ export interface SiteContent {
       titleLine1: string;
       titleLine2: string;
       titleLine3: string;
+      subtitle?: string;
       paragraph: string;
+      quote?: string;
       ctaLabel: string;
       bannerImageUrl: string;
       founderImageUrl: string;
+      founderCaption?: string;
     };
     callBanner: {
       heading: string;
@@ -266,6 +308,8 @@ export interface SiteContent {
     heroStat1Label: string;
     heroStat2Value: string;
     heroStat2Label: string;
+    heroStat3Value?: string;
+    heroStat3Label?: string;
     heroImageUrl: string;
     heroBookmarkTag: string;
     founder: {
@@ -322,6 +366,7 @@ export interface SiteContent {
       description: string;
       highlights: SbiHighlightConfig[];
       ctaLabel: string;
+      smallPrint?: string;
     };
     modelsEyebrow: string;
     modelsHeading: string;
@@ -351,6 +396,9 @@ export interface SiteContent {
     applyHeading: string;
     applyDescription: string;
     applyDistricts: string[];
+    openSites?: OpenInvestmentSiteConfig[];
+    investmentBreakdown?: InvestmentBreakdownItemConfig[];
+    faqs?: FranchiseFaqConfig[];
   };
   contact: {
     heroEyebrow: string;
@@ -402,9 +450,9 @@ export interface SiteContent {
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   brand: {
-    siteTitle: "Evion Charging | Fast EV Charging Network & Franchise in Kerala",
+    siteTitle: "EVION Charging | Fast EV Charging Network & Franchise in Kerala",
     siteDescription:
-      "A day's charge in 10 minutes. Kerala's premier electric vehicle charging station network and turnkey franchise partner.",
+      "Own an EV charging station in Kerala. EVION finds the site, builds it and runs it 24x7.",
     logoDarkUrl: "/images/evion-logo.png",
     logoWhiteUrl: "/images/evion-logo-white.png",
     primaryAccent: "#00b4d8",
@@ -424,33 +472,38 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     chatbotButtonLabel: "ASK EVION",
   },
   home: {
-    heroLine1: "Be a part of India's",
-    heroLine2: "fast-growing",
-    heroLine3: "EV Charging Network",
+    heroLine1: "Kerala's next",
+    heroLine2: "EV charging station",
+    heroLine3: "could be yours",
     heroCutout1: "HOW WILL",
-    heroCutout2: "YOU CHARGE?",
+    heroCutout2: "YOU PARTNER?",
     heroApplyDesktopLabel: "APPLY FOR FRANCHISE",
-    heroApplyMobileLabel: "APPLY",
-    heroLink1Label: "EXPLORE STATIONS",
-    heroLink2Label: "GET INFO",
+    heroApplyMobileLabel: "APPLY FOR FRANCHISE",
+    heroLink1Label: "SEE UPCOMING STATIONS",
+    heroLink2Label: "CHECK YOUR RETURNS",
+    heroSubtitle:
+      "You invest. EVION finds the site, builds the station and runs it 24x7.",
     heroImageUrl: "/images/hero-station-charger-family-v5.jpg",
     whyEvion: {
       heading: "Why EVION?",
       paragraph:
-        "Ranked No. 1 for High-Speed EV Infrastructure and Arterial Network Reliability across Kerala (Clean Mobility Index, 2026), EVION is a place that's big on opportunity and making a difference. There are countless reasons to join the EVION franchise family, and we can't wait to welcome you as a hub partner so you can make meaningful returns and build Kerala's clean energy future.",
-      link1Label: "300+ ARTERIAL HIGHWAY BAYS & HUBS",
-      link2Label: "180kW DUAL GUN CCS FAST CHARGING",
+        "EVION is a franchise-first EV charging company from Kerala. Own a station, or co-invest with us. We choose the site on data, build it and run it around the clock, with no staff needed at the station.",
+      link1Label: "UNMANNED, MONITORED 24X7",
+      link2Label: "120KW DUAL GUN CCS FAST CHARGING",
+      link3Label: "EVERY SITE SCORED OUT OF 100",
+      link4Label: "FOUNDED BY A FRANCHISE OWNER",
       imageUrl: "/images/why-evion-india-gate.jpg",
     },
     whatWeDo: {
       heading: "What We Do",
       paragraph:
-        "EVION handles every step of a charging station, from finding the site to running it day and night. Partners invest; we do the rest — delivering public DC fast charging up to 120 kW, turnkey station set-up, 24x7 central network operations, fleet plans, and the EVION app.",
+        "EVION handles every step of a charging station, from finding the site to running it day and night. Partners invest; we do the rest.",
       link1Label: "TURNKEY SET-UP & 24x7 OPS",
       link2Label: "120kW DC & FLEET CHARGING",
       imageUrl: "/images/what-we-do-taj-mahal.jpg",
     },
     mosaic: {
+      heading: "EVION Promises",
       card1Title: "Easy to charge",
       card1Subtitle: "Simple, guided charging from plug-in to payment.",
       card1ImageUrl: "/images/evion-station-cafe-plaza-travelers-desktop-wide.jpg",
@@ -465,6 +518,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       card4Title: "Real support",
       card4Subtitle: "Real people on call, 24x7.",
       card4ImageUrl: "/images/evion-station-evening-travelers-hero-wide.jpg",
+      card5Title: "Easy to find",
+      card5Subtitle: "Every station on Google Maps and in the EVION app.",
     },
     findEvion: {
       heading: "Find EVION Near You",
@@ -472,7 +527,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       stations: [
         {
           id: "kannur",
-          name: "Evion Kannur Superhub",
+          name: "EVION Kannur Superhub",
           city: "Kannur",
           highway: "NH-66 Malabar Spine",
           power: "120kW DC",
@@ -481,10 +536,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Kannur, Kerala",
           lat: 11.8745,
           lng: 75.3704,
+          status: "UPCOMING",
+          openingMonth: "April 2027",
         },
         {
           id: "kasaragod",
-          name: "Evion Kasaragod Hub",
+          name: "EVION Kasaragod Hub",
           city: "Kasaragod",
           highway: "NH-66 North Gateway",
           power: "120kW DC",
@@ -493,10 +550,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Kasaragod, Kerala",
           lat: 12.4996,
           lng: 74.9869,
+          status: "UPCOMING",
+          openingMonth: "March 2027",
         },
         {
           id: "wayanad",
-          name: "Evion Wayanad Gateway",
+          name: "EVION Wayanad Gateway",
           city: "Wayanad",
           highway: "NH-766 Foothills",
           power: "120kW DC",
@@ -505,10 +564,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Kalpetta, Wayanad, Kerala",
           lat: 11.6103,
           lng: 76.0828,
+          status: "UPCOMING",
+          openingMonth: "May 2027",
         },
         {
           id: "kozhikode",
-          name: "Evion Malabar Coast Hub",
+          name: "EVION Malabar Coast Hub",
           city: "Kozhikode",
           highway: "NH-66 Malabar Spine",
           power: "120kW DC",
@@ -517,10 +578,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Kozhikode, Kerala",
           lat: 11.2588,
           lng: 75.7804,
+          status: "UPCOMING",
+          openingMonth: "April 2027",
         },
         {
           id: "malappuram",
-          name: "Evion Malappuram Hub",
+          name: "EVION Malappuram Hub",
           city: "Malappuram",
           highway: "NH-66 Corridor",
           power: "120kW DC",
@@ -529,10 +592,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Malappuram, Kerala",
           lat: 11.0046,
           lng: 76.0044,
+          status: "UPCOMING",
+          openingMonth: "March 2027",
         },
         {
           id: "palakkad",
-          name: "Evion Palakkad Gateway",
+          name: "EVION Palakkad Gateway",
           city: "Palakkad",
           highway: "NH-544 Gateway",
           power: "180kW DC",
@@ -541,10 +606,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Palakkad, Kerala",
           lat: 10.7867,
           lng: 76.6548,
+          status: "UPCOMING",
+          openingMonth: "June 2027",
         },
         {
           id: "thrissur",
-          name: "Evion Mannuthy Superhub",
+          name: "EVION Mannuthy Superhub",
           city: "Thrissur",
           highway: "NH-544 Corridor",
           power: "180kW DC",
@@ -553,10 +620,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Mannuthy, Thrissur, Kerala",
           lat: 10.5303,
           lng: 76.265,
+          status: "UPCOMING",
+          openingMonth: "June 2027",
         },
         {
           id: "ernakulam",
-          name: "Evion Superhub Edappally",
+          name: "EVION Superhub Edappally",
           city: "Ernakulam",
           highway: "NH-66 / NH-544 Junction",
           power: "180kW DC",
@@ -565,10 +634,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Edappally, Kochi, Ernakulam, Kerala",
           lat: 10.0261,
           lng: 76.3125,
+          status: "UPCOMING",
+          openingMonth: "July 2027",
         },
         {
           id: "idukki",
-          name: "Evion Tea Highlands Hub",
+          name: "EVION Tea Highlands Hub",
           city: "Idukki",
           highway: "NH-85 Hill Corridor",
           power: "60kW DC + 22kW AC",
@@ -577,10 +648,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Munnar, Idukki, Kerala",
           lat: 10.0889,
           lng: 77.0595,
+          status: "UPCOMING",
+          openingMonth: "August 2027",
         },
         {
           id: "kottayam",
-          name: "Evion Kottayam Hub",
+          name: "EVION Kottayam Hub",
           city: "Kottayam",
           highway: "MC Road Spine",
           power: "120kW DC",
@@ -589,10 +662,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Kottayam, Kerala",
           lat: 9.5916,
           lng: 76.5222,
+          status: "UPCOMING",
+          openingMonth: "August 2027",
         },
         {
           id: "alappuzha",
-          name: "Evion Cherthala Waypoint",
+          name: "EVION Cherthala Waypoint",
           city: "Alappuzha",
           highway: "NH-66 Coastal Route",
           power: "120kW DC",
@@ -601,10 +676,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Alappuzha, Kerala",
           lat: 9.6836,
           lng: 76.336,
+          status: "UPCOMING",
+          openingMonth: "September 2027",
         },
         {
           id: "pathanamthitta",
-          name: "Evion Pathanamthitta Hub",
+          name: "EVION Pathanamthitta Hub",
           city: "Pathanamthitta",
           highway: "Central Travancore Route",
           power: "120kW DC",
@@ -613,10 +690,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Pathanamthitta, Kerala",
           lat: 9.2648,
           lng: 76.787,
+          status: "UPCOMING",
+          openingMonth: "September 2027",
         },
         {
           id: "kollam",
-          name: "Evion Kollam Coastal Hub",
+          name: "EVION Kollam Coastal Hub",
           city: "Kollam",
           highway: "NH-66 Bypass",
           power: "120kW DC",
@@ -625,10 +704,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Kollam, Kerala",
           lat: 8.8932,
           lng: 76.6141,
+          status: "UPCOMING",
+          openingMonth: "October 2027",
         },
         {
           id: "thiruvananthapuram",
-          name: "Evion Flagship Technopark",
+          name: "EVION Flagship Technopark",
           city: "Thiruvananthapuram",
           highway: "NH-66 Bypass",
           power: "180kW DC",
@@ -637,19 +718,24 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           mapQuery: "Technopark Phase 3, Thiruvananthapuram, Kerala",
           lat: 8.5499,
           lng: 76.8794,
+          status: "UPCOMING",
+          openingMonth: "October 2027",
         },
       ],
     },
     mindsSection: {
-      eyebrow: "",
-      titleLine1: "THE MINDS",
-      titleLine2: "WHO KEEP US",
-      titleLine3: "CHARGED",
+      eyebrow: "BORN IN KERALA • GROWING ACROSS INDIA",
+      titleLine1: "THE MIND",
+      titleLine2: "BEHIND",
+      titleLine3: "EVION",
+      subtitle: "IN BUSINESS AT 18. NOW BUILDING FOR INDIA.",
       paragraph:
-        "Pioneering Kerala's electric mobility revolution. Driven by a bold mission to build an uninterrupted high-speed charging spine connecting every highway, district, and community from Kasaragod to Kanyakumari.",
+        "Sayanth Suresh started his first business in 2021, in clothing retail. A mechanical engineer by training, he chose to build companies of his own. While running his stores, he saw what was coming next: electric vehicles, and the charging stations they would need. That is how EVION began in Kerala. The goal is 500 stations across India in five years.",
+      quote: "Building businesses today. Powering India's electric future tomorrow.",
       ctaLabel: "MEET OUR FOUNDER",
       bannerImageUrl: "/images/the-states-network-banner-evion.jpg",
       founderImageUrl: "/images/evion-founder-portrait.jpg",
+      founderCaption: "Sayanth Suresh, Founder & Managing Director",
     },
     callBanner: {
       heading: "EVERY DRIVER ANSWERS THE CALL",
@@ -661,11 +747,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       eyebrow: "PARTNER WITH EVION",
       heading: "Become a Franchise",
       description:
-        "Own a fast-charging EV hub across Kerala with turnkey setup, 24x7 central monitoring, and flexible FICO, FICO-JV, and I-COCO partnership models.",
+        "Own a fast-charging EV hub across Kerala with turnkey setup, 24x7 central monitoring, and flexible FICO, FICO-JV, and COCO site-lease partnership models.",
       buttonLabel: "EXPLORE FRANCHISE",
     },
     waysToCharge: {
-      eyebrow: "EFFORTLESS ACCESS • FOUR WAYS TO START",
+      eyebrow: "WAYS TO CHARGE • MOBILE APP READY AT LAUNCH",
       heading: "Plug In. Tap. Or Go.",
       modes: [
         {
@@ -674,9 +760,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           numeral: "01",
           title: "MOBILE APP",
           description: "Select The Charger Connect Your Vehicle. Click Start Charging.",
-          footerTag: "Google Play",
-          footerHighlight: "App Store",
+          footerTag: "Launch Day Ready",
+          footerHighlight: "• EVION App",
           imageUrl: "/images/evion-mobile-app-transparent.png",
+          comingSoon: false,
         },
         {
           id: "auto",
@@ -684,8 +771,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           numeral: "02",
           title: "JUST - PLUG & CHARGE",
           description: "Avoid The Hassle Just Start Charging!",
-          footerTag: "Plug In → Auto Auth",
-          footerHighlight: "Charge",
+          footerTag: "Coming soon",
+          footerHighlight: "• Phase 2 Rollout",
+          comingSoon: true,
         },
         {
           id: "rfid",
@@ -693,24 +781,26 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           numeral: "03",
           title: "RFID CARD",
           description: "Connect Your Vehicle. Tap Your RFID Card To Start.",
-          footerTag: "Tap & Go",
-          footerHighlight: "• Fleet Ready",
+          footerTag: "Coming soon",
+          footerHighlight: "• Fleet Cards",
           imageUrl: "/images/evion-rfid-card-transparent.png",
+          comingSoon: true,
         },
         {
           id: "upi",
-          tabLabel: "04 UPI",
+          tabLabel: "04 UPI QR",
           numeral: "04",
-          title: "UPI",
+          title: "UPI QR",
           description: "Scan The Charger QR. Pay Instantly Using Any UPI App.",
-          footerTag: "Scan & Pay",
-          footerHighlight: "• Instant Start",
+          footerTag: "Coming soon",
+          footerHighlight: "• QR Scan & Pay",
+          comingSoon: true,
         },
       ],
     },
   },
   service: {
-    heroEyebrow: "03 • WHAT WE DO • EVION SERVICES",
+    heroEyebrow: "WHAT WE DO",
     heroTitleMain: "Turnkey EV charging,",
     heroTitleHighlight: "handled end-to-end.",
     heroDescription:
@@ -766,11 +856,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
     ],
     formatsEyebrow: "STATION FORMATS",
-    formatsHeading: "Five Station Formats",
+    formatsHeading: "Four Station Formats",
     stationFormats: [
       {
         cls: "A",
-        name: "Evion Hub",
+        name: "EVION Hub",
         where: "Large sites on highways and city edges",
         offers: "Charging plus food court, shops, ATM and parking",
         pennantColor: "#00b4d8",
@@ -778,7 +868,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
       {
         cls: "B",
-        name: "Evion Express",
+        name: "EVION Express",
         where: "Roadside, city and highway-edge sites",
         offers: "Fast charging, petrol-pump style, open to all",
         pennantColor: "#06283d",
@@ -800,25 +890,20 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         pennantColor: "#0086a8",
         pennantText: "#ffffff",
       },
-      {
-        cls: "E",
-        name: "Evion Spark",
-        where: "Cafes, colleges, markets and high-footfall spots",
-        offers: "Dedicated two-wheeler charging on specific spots",
-        pennantColor: "#0c2340",
-        pennantText: "#ffffff",
-      },
     ],
     hardware: {
-      fastSpecTag: "",
+      fastSpecTag: "STANDARD EVION STATION",
       fastTitle: "Fast Charging",
       fastSpecs: [
-        "30–120 kW fast charger",
-        "Metering and distribution panels",
+        "One 120 kW DC fast charger",
+        "Dual gun CCS2",
+        "500 sq.ft. bay",
         "Canopy",
-        "400 sq.ft. bay",
+        "Metering and distribution panels",
         "CCTV surveillance",
+        "Battery back-up",
         "EVION branding",
+        "160 kVA transformer (where site needs one)",
       ],
       ultraSpecTag: "",
       ultraTitle: "Ultra Fast Charging",
@@ -874,15 +959,17 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
   },
   about: {
-    heroEyebrow: "01 • WHO WE ARE • ABOUT EVION",
-    heroTitleMain: "Your reliable",
-    heroTitleHighlight: "EV charging network.",
+    heroEyebrow: "WHO WE ARE",
+    heroTitleMain: "A charging network",
+    heroTitleHighlight: "built with its partners.",
     heroDescription:
       "EVION Charging Private Limited is a Kerala-based EV charging company. We design, install, run and monitor DC fast-charging stations, so EV drivers can charge with confidence and partners can own a share of India's charging network. We start in Kerala and grow one city and one corridor at a time.",
-    heroStat1Value: "15+",
-    heroStat1Label: "Stations • Kerala to India",
-    heroStat2Value: "30–360 kW DC",
-    heroStat2Label: "Unmanned • Monitored 24x7",
+    heroStat1Value: "25 STATIONS",
+    heroStat1Label: "KERALA, YEAR 1 TARGET",
+    heroStat3Value: "500 STATIONS",
+    heroStat3Label: "INDIA, YEAR 5 TARGET",
+    heroStat2Value: "120 kW DC",
+    heroStat2Label: "UNMANNED, MONITORED 24X7",
     heroImageUrl: "/images/evion-station-family-hub.jpg",
     heroBookmarkTag: "Charge Ahead, Together.",
     founder: {
@@ -905,18 +992,19 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       heading: "At a Glance",
       subtitle: "EVION Charging Private Limited • Kerala, India",
       counters: [
-        { label: "Team Members", target: 15, suffix: "+", variant: 1 },
-        { label: "Districts Covered", target: 5, suffix: "+", variant: 2 },
-        { label: "Projects", target: 20, suffix: "+", variant: 3 },
-        { label: "Number of Charging Section", target: 100, suffix: "+", variant: 4 },
+        { label: "Stations, Year 1 target", target: 25, suffix: "", variant: 1 },
+        { label: "Kerala districts in Phase 1", target: 10, suffix: "", variant: 2 },
+        { label: "Team members at launch", target: 15, suffix: "", variant: 3 },
+        { label: "Monitoring", target: 24, suffix: "x7", variant: 4 },
       ],
     },
     missionVision: {
       eyebrow: "02 • MISSION, VISION AND VALUES",
       missionText:
-        "To fuel India's EV growth and stand with the nation's Go Green mission by building a trusted charging network where every investor, landowner and community grows with us.",
+        "To build an EV charging network people can trust: stations that are easy to find, easy to use, clearly priced and always supported, run in partnership with local investors and site owners.",
       visionEyebrow: "SCALE ROADMAP",
-      visionText: "Charge anywhere. Drive everywhere.",
+      visionText:
+        "To become India's most reliable partner-owned EV charging network, growing from 25 stations in Kerala to 500 stations across India.",
       brandLineEyebrow: "BRAND LINE",
       brandLineMain: "Charge Ahead,",
       brandLineHighlight: "Together.",
@@ -997,50 +1085,51 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   franchise: {
     heroEyebrow: "PARTNER WITH EVION • FRANCHISE & INVEST",
-    heroTitleMain: "Own a share of India's EV charging network.",
+    heroTitleMain: "Own an EV charging station.",
     heroTitleSub: "We build it, run it and keep it charging.",
     heroStats: [
-      { val: "₹21.66 L", label: "" },
-      { val: "10% Min.", label: "Assured Return" },
+      { val: "₹17.5 L", label: "FICO INVESTMENT • 120 KW STATION, WITHOUT TRANSFORMER" },
       { val: "12–16 Wks", label: "Site to Live Hub" },
     ],
     sbiMitra: {
-      badge: "SBI EV MITRA SCHEME • ₹25 LAKHS – ₹10 CR",
-      titleMain: "Powered by EVION.",
-      titleHighlight: "Enabled by SBI's EV Mitra Scheme.",
+      badge: "SBI EV MITRA SCHEME • ABOVE ₹10 LAKH – ₹5 CRORE",
+      titleMain: "Need a bank loan?",
+      titleHighlight: "We help you apply for SBI's EV Mitra loan.",
       description:
-        "Whether you're stepping into your first smart investment or looking to expand into future-ready infrastructure, the EVION Franchise program is backed by India's most trusted financial partner, State Bank of India and powered by EVION’s market-leading EV tech ecosystem. From ₹25 Lakhs to ₹10 Cr, you can build your station without breaking the bank.",
+        "Whether you're setting up your first EV charging station or expanding your commercial portfolio, EVION assists partners with project reports and loan application support under State Bank of India's EV Mitra scheme — covering loans above ₹10 lakh, up to ₹5 crore.",
       highlights: [
         {
-          icon: "Percent",
-          title: "6.7%*",
-          desc: "Interest rates as low as 6.7%*",
+          icon: "IndianRupee",
+          title: "Above ₹10L – ₹5 Cr",
+          desc: "Above ₹10 lakh, up to ₹5 crore",
           variant: 1,
           outerBg: "bg-[#00b4d8]",
         },
         {
-          icon: "IndianRupee",
-          title: "Up to 75%",
-          desc: "Finance up to 75% of your total setup cost",
+          icon: "Percent",
+          title: "From 7.50% / yr",
+          desc: "From 7.50% a year (SBI rate from 15 October 2026)",
           variant: 2,
           outerBg: "bg-[#06283d]",
         },
         {
-          icon: "Clock",
-          title: "Up to 7 Years*",
-          desc: "Repay with flexible tenure over up to 7 years*",
+          icon: "ShieldCheck",
+          title: "Up to 75%",
+          desc: "Up to 75%. You bring at least 25%.",
           variant: 3,
           outerBg: "bg-[#00b4d8]",
         },
         {
-          icon: "ShieldCheck",
-          title: "Collateral-Free Loans",
-          desc: "No personal guarantees required",
+          icon: "Clock",
+          title: "Up to 8 Years",
+          desc: "Up to 8 years, including a moratorium of up to 9 months",
           variant: 4,
           outerBg: "bg-[#06283d]",
         },
       ],
       ctaLabel: "Contact Us",
+      smallPrint:
+        "Rates and terms are set by SBI and can change. Loan approval is at the bank's discretion.",
     },
     modelsEyebrow: "CHOOSE YOUR STRUCTURE",
     modelsHeading: "Partner Models & Breakdown",
@@ -1052,11 +1141,25 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         whoInvests: "Franchisee, 100%",
         whoOwns: "Franchisee",
         whoRuns: "EVION",
-        investment: "₹21.66 L (₹28.16 L w/ transformer)",
+        investment: "Without transformer: ₹17.5 L | With transformer: ₹24.0 L",
         share: "80% of station profit",
-        year1Return: "11.8%",
-        payback: "4 years 9 months",
+        year1Return: "15.7% / 8.6%",
+        payback: "4 years 1 month / 5 years 5 months",
         bestFor: "Investors with own land or a site",
+        tiers: [
+          {
+            label: "Without transformer",
+            investment: "₹17.5 L",
+            year1Return: "15.7%",
+            payback: "4 years 1 month",
+          },
+          {
+            label: "With transformer",
+            investment: "₹24.0 L",
+            year1Return: "8.6%",
+            payback: "5 years 5 months",
+          },
+        ],
         highlight: true,
         variant: 1,
       },
@@ -1067,28 +1170,27 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         whoInvests: "Investor 70%, EVION 30%",
         whoOwns: "Investor and EVION",
         whoRuns: "EVION",
-        investment: "₹15.16 L (₹19.71 L w/ transformer)",
+        investment: "Without transformer: ₹12.25 L | With transformer: ₹16.80 L",
         share: "56% of station profit",
-        year1Return: "13.2%",
-        payback: "4 years 7 months",
+        year1Return: "17.2% / 10.0%",
+        payback: "3 years 11 months / 5 years 2 months",
         bestFor: "Investors who want EVION to co-invest",
+        tiers: [
+          {
+            label: "Without transformer",
+            investment: "₹12.25 L",
+            year1Return: "17.2%",
+            payback: "3 years 11 months",
+          },
+          {
+            label: "With transformer",
+            investment: "₹16.80 L",
+            year1Return: "10.0%",
+            payback: "5 years 2 months",
+          },
+        ],
         highlight: false,
         variant: 2,
-      },
-      {
-        id: "I-COCO",
-        title: "I-COCO",
-        fullName: "Invest in Company Owned, Company Operated",
-        whoInvests: "Pooled investors",
-        whoOwns: "EVION",
-        whoRuns: "EVION",
-        investment: "As per scheme",
-        share: "As per scheme",
-        year1Return: "Min. 10% in Year 1",
-        payback: "As per scheme",
-        bestFor: "Smaller investors; large hubs",
-        highlight: false,
-        variant: 3,
       },
       {
         id: "COCO",
@@ -1097,13 +1199,13 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         whoInvests: "EVION",
         whoOwns: "EVION",
         whoRuns: "EVION",
-        investment: "—",
-        share: "—",
-        year1Return: "—",
-        payback: "—",
-        bestFor: "EVION's flagship sites",
+        investment: "EVION's own stations",
+        share: "Site Lease",
+        year1Return: "",
+        payback: "",
+        bestFor: "EVION's own stations. Have land on a good road? Lease it to us.",
         highlight: false,
-        variant: 4,
+        variant: 3,
       },
     ],
     evionDoes: [
@@ -1122,8 +1224,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "Electricity connection in the partner's name where required",
     ],
     roiDefaults: {
-      ficoCapexBase: 2166000,
-      ficoCapexTransformer: 2816000,
+      ficoCapexBase: 1750000,
+      ficoCapexTransformer: 2400000,
       jvInvestorRatio: 0.7,
       ficoProfitShare: 0.8,
       jvProfitShare: 0.56,
@@ -1135,9 +1237,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
     footnote:
       "*Standard 120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.",
-    assuredGuaranteeTitle: "Assured Return Guarantee:",
+    assuredGuaranteeTitle: "Minimum return, first 12 months (after legal clearance):",
     assuredGuaranteeText:
-      "EVION assures every FICO, FICO-JV and I-COCO investor a minimum return of 10% of the investment for the first 12 months, or the actual return, whichever is higher (excluding taxes and statutory charges).",
+      "EVION assures every FICO and FICO-JV investor a minimum return of 10% of the investment for the first 12 months, or the actual return, whichever is higher (excluding taxes and statutory charges).",
     stepsEyebrow: "12 TO 16 WEEKS AFTER SITE APPROVAL",
     stepsHeading: "How to Become a Partner",
     steps: [
@@ -1153,7 +1255,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         step: "02",
         title: "Choose a model",
-        desc: "We explain FICO, FICO-JV and I-COCO and share a station proposal.",
+        desc: "We explain FICO and FICO-JV and share a station proposal.",
         icon: "Building2",
         badgeBg: "#06283d",
         badgeText: "#7ee3ce",
@@ -1161,21 +1263,39 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
       {
         step: "03",
-        title: "Build",
-        desc: "Design, DISCOM approval, installation and testing by our network partner.",
-        icon: "Wrench",
-        badgeBg: "#0086a8",
+        title: "Site check",
+        desc: "Our team checks plot visibility, highway access, and power feasibility.",
+        icon: "MapPin",
+        badgeBg: "#00b4d8",
         badgeText: "#ffffff",
         variant: 3,
       },
       {
         step: "04",
+        title: "Agreement",
+        desc: "Sign the franchise agreement and complete KYC and loan documentation.",
+        icon: "FileCheck2",
+        badgeBg: "#06283d",
+        badgeText: "#7ee3ce",
+        variant: 4,
+      },
+      {
+        step: "05",
+        title: "Build",
+        desc: "Design, DISCOM approval, installation and testing by our network partner.",
+        icon: "Wrench",
+        badgeBg: "#0086a8",
+        badgeText: "#ffffff",
+        variant: 1,
+      },
+      {
+        step: "06",
         title: "Go live",
         desc: "Launch, app listing and 24x7 monitoring with monthly statement & settlement.",
         icon: "CheckCircle2",
         badgeBg: "#7ee3ce",
         badgeText: "#06283d",
-        variant: 4,
+        variant: 2,
       },
     ],
     documents: [
@@ -1193,15 +1313,98 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     applyDescription:
       "Share your details and site preference. Our franchise specialists score your location and reach out within 24 hours.",
     applyDistricts: [
-      "Kochi / Ernakulam",
-      "Thiruvananthapuram",
-      "Kozhikode",
-      "Thrissur",
-      "Kollam",
-      "Alappuzha",
-      "Palakkad",
+      "Malappuram (First Launch Phase)",
+      "Kasaragod (First Launch Phase)",
       "Kannur",
+      "Kozhikode",
+      "Wayanad",
+      "Palakkad",
+      "Thrissur",
+      "Ernakulam (Kochi)",
+      "Idukki",
       "Kottayam",
+      "Alappuzha",
+      "Pathanamthitta",
+      "Kollam",
+      "Thiruvananthapuram",
+    ],
+    openSites: [
+      {
+        id: "site-kottakkal",
+        siteName: "NH-66 Kottakkal Highway Plaza",
+        district: "Malappuram (First Launch Phase)",
+        siteType: "Highway Food & Transit Stop",
+        dailyFootfall: "4,200+ vehicles/day (est. 6–10 EVs/day)",
+        investment: "₹17.5 L (without transformer)",
+        model: "FICO",
+      },
+      {
+        id: "site-kasaragod",
+        siteName: "NH-66 Vidyanagar Corridor Bay",
+        district: "Kasaragod (First Launch Phase)",
+        siteType: "Roadside Commercial Forecourt",
+        dailyFootfall: "3,400+ vehicles/day (est. 6–8 EVs/day)",
+        investment: "₹12.25 L (70% FICO-JV share)",
+        model: "FICO-JV",
+      },
+      {
+        id: "site-kozhikode",
+        siteName: "Thondayad Bypass Retail Hub",
+        district: "Kozhikode",
+        siteType: "Retail & Hospitality Complex",
+        dailyFootfall: "5,100+ vehicles/day (est. 8–12 EVs/day)",
+        investment: "₹24.0 L (with transformer)",
+        model: "FICO",
+      },
+      {
+        id: "site-kannur",
+        siteName: "Koothuparamba–Kannur Arterial Bay",
+        district: "Kannur",
+        siteType: "Commercial Petrol-Style Forecourt",
+        dailyFootfall: "3,100+ vehicles/day (est. 6–9 EVs/day)",
+        investment: "₹16.80 L (70% FICO-JV, w/ transformer)",
+        model: "FICO-JV",
+      },
+    ],
+    investmentBreakdown: [
+      {
+        item: "120 kW Turnkey Station Package",
+        withoutTransformer: 1750000,
+        withTransformer: 1750000,
+        note: "One 120 kW dual-gun CCS2 charger, 500 sq.ft. bay canopy, metering/distribution panels, CCTV, battery back-up & EVION branding",
+      },
+      {
+        item: "160 kVA Transformer & HT Grid Hookup",
+        withoutTransformer: 0,
+        withTransformer: 650000,
+        note: "Included where the site requires a dedicated 160 kVA transformer",
+      },
+    ],
+    faqs: [
+      {
+        q: "How much do I invest?",
+        a: "Under FICO (100% partner investment), total investment is ₹17,50,000 (₹17.5 L) without a transformer—covering the 120 kW dual-gun CCS2 station package, 500 sq.ft. bay canopy, metering/distribution panels, CCTV, battery back-up, and EVION branding—or ₹24,00,000 (₹24.0 L) where a 160 kVA transformer is needed. Under FICO-JV (70:30), your 70% share is ₹12.25 L without a transformer or ₹16.80 L with one.",
+      },
+      {
+        q: "Do I need staff?",
+        a: "No. EVION stations operate unmanned around the clock and are monitored 24x7 from our central control room. Drivers self-serve via the EVION app, UPI QR, Auto Charge, or RFID card while our operations desk handles monitoring and maintenance coordination.",
+      },
+      {
+        q: "Do I need my own land?",
+        a: "No. Having your own land is optional—if you do not have a site, EVION identifies high-potential locations scored out of 100 for FICO and FICO-JV partners. Conversely, if you have highway land and prefer not to invest in chargers, you can lease it to EVION under COCO.",
+      },
+      {
+        q: "What return can I expect?",
+        a: "At 6 vehicles a day (35 kWh each at ₹23/kWh), an 8% bank loan, 10% p.a. asset depreciation, and 25% tax, estimated Year-1 after-tax partner return is 15.7% (₹22,960/month, 49-month payback) for FICO without a transformer, and 17.2% (47-month payback) for FICO-JV without a transformer. With a transformer, Year-1 return is 8.6% (65-month payback) for FICO and 10.0% (62-month payback) for FICO-JV.",
+      },
+      {
+        q: "Can I take a bank loan?",
+        a: "Yes. We assist partners in applying under SBI's EV Mitra loan scheme for amounts above ₹10 lakh up to ₹5 crore, with interest starting from 7.50% a year (SBI rate from 15 October 2026), financing up to 75% (you bring at least 25%), and tenure up to 8 years including a moratorium of up to 9 months. Approval and rates remain at the bank's discretion.",
+      },
+      {
+        q: "How am I paid?",
+        a: "All charging transactions paid through the EVION app, UPI, or RFID are tracked digitally. Your partner share (80% of station profit under FICO or 56% under FICO-JV) is settled directly to your registered bank account every month alongside a transparent itemized statement.",
+      },
     ],
   },
   contact: {
@@ -1235,7 +1438,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     socials: [
       { code: "IG", name: "Instagram", href: "https://www.instagram.com/evioncharging?avpt=MXI3dnl2bzFmb3N4cQ==", status: "@evioncharging" },
       { code: "IN", name: "LinkedIn", href: "#linkedin", status: "Coming soon" },
-      { code: "X", name: "X (Twitter)", href: "#x", status: "Coming soon" },
+      { code: "X", name: "X (Twitter)", href: "https://x.com/evioncharging?s=11", status: "@evioncharging" },
       { code: "YT", name: "YouTube", href: "#youtube", status: "Coming soon" },
     ],
     appStores: [
@@ -1257,7 +1460,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     botName: "EVION Assistant",
     botSubtitle: "24x7 Instant Franchise & Hub Help",
     welcomeMessage:
-      "Hi! I am the EVION Assistant. Ask me about franchise models (FICO, FICO-JV, I-COCO), SBI EV Mitra loans, charger specs, or Kerala hub locations.",
+      "Hi! I am the EVION Assistant. Ask me about franchise models (FICO, FICO-JV, COCO Site Lease), SBI EV Mitra loans, charger specs, or Kerala hub locations.",
     quickPrompts: [
       "Franchise Models",
       "SBI EV Mitra Loan",
@@ -1266,13 +1469,13 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "Contact Support",
     ],
     fallbackReply:
-      "I can help with EVION Franchise Models (FICO / FICO-JV / I-COCO), SBI EV Mitra loan support, station space & 30–360 kW specs, charging & UPI payments, or 24x7 customer support (+91 6238-887611). Try one of the quick topics below or submit an enquiry!",
+      "I can help with EVION Franchise Models (FICO / FICO-JV / COCO Site Lease), SBI EV Mitra loan support, station space & 30–360 kW specs, charging & UPI payments, or 24x7 customer support (+91 6238-887611). Try one of the quick topics below or submit an enquiry!",
     rules: [
       {
         id: "sbi",
         keywords: "sbi,loan,mitra,finance,interest",
         reply:
-          "Under SBI's EV Mitra Scheme (₹25 Lakhs – ₹10 Cr), partners can access interest rates as low as 6.7%*, finance up to 75% of setup cost, repay over up to 7 years*, and apply for collateral-free loans with no personal guarantees required.",
+          "We help you apply for State Bank of India's EV Mitra loan: above ₹10 lakh up to ₹5 crore, interest from 7.50% a year (SBI rate from 15 October 2026), financing up to 75% (you bring at least 25%), and tenure up to 8 years including a moratorium of up to 9 months.",
         linkLabel: "View SBI EV Mitra Details",
         linkHref: "/franchise#sbi-ev-mitra",
       },
@@ -1280,15 +1483,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         id: "model",
         keywords: "model,fico,coco,franchise,invest,roi,return,payback",
         reply:
-          "EVION offers FICO (100% partner investment, 80% station profit share), FICO-JV (70:30 co-investment, 56% partner share), I-COCO (pooled investors), and COCO. For the first 12 months only, investors receive 10% of investment or actual profit, whichever is higher. You can simulate returns live in our calculator.",
+          "EVION offers FICO (100% partner investment, 80% station profit share), FICO-JV (70:30 co-investment, 56% partner share), and COCO (EVION's own stations — landowners can lease commercial highway sites to us). For the first 12 months only, investors receive 10% of investment or actual profit, whichever is higher. You can simulate returns live in our calculator.",
         linkLabel: "Open ROI Calculator",
         linkHref: "/franchise#calculator",
       },
       {
         id: "spec",
-        keywords: "space,sq,kw,spec,charger,fast,ultra",
+        keywords: "space,sq,kw,spec,charger,fast,ultra,transformer,ccs2",
         reply:
-          "EVION builds two station hardware tiers: Fast Charging (30–120 kW DC charger in a 400 sq.ft. bay with canopy, metering, CCTV, and branding) and Ultra Fast Charging (180–360 kW charger in a 1000+ sq.ft. bay with battery back-up). Go-live takes 12–16 weeks after site approval.",
+          "EVION builds two station hardware tiers: Fast Charging — Standard EVION Station (one 120 kW DC dual-gun CCS2 fast charger, 500 sq.ft. bay, canopy, metering and distribution panels, CCTV, battery back-up, EVION branding, plus a 160 kVA transformer where the site needs one) and Ultra Fast Charging (180–360 kW charger in a 1000+ sq.ft. bay). Go-live takes 12–16 weeks after site approval.",
         linkLabel: "See Station Hardware",
         linkHref: "/service#standard-station",
       },

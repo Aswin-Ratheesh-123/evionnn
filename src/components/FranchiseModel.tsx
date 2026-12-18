@@ -57,7 +57,7 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
         "Increases retail customer dwell time and basket size",
         "Captures commercial EV fleets & premium private EVs",
         "Smart dynamic load balancing prevents power tripping",
-        "Branded QR payments with UPI, cards & Evion App"
+        "Branded QR payments with UPI, cards & EVION App"
       ]
     },
     {
@@ -91,7 +91,7 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
     {
       step: "02",
       title: "KSEB Approvals & Power Sanction",
-      desc: "Evion handles end-to-end KSEB liaisoning, transformer installation approvals, and electrical inspectorate clearances."
+      desc: "EVION handles end-to-end KSEB liaisoning, transformer installation approvals, and electrical inspectorate clearances."
     },
     {
       step: "03",
@@ -101,7 +101,7 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
     {
       step: "04",
       title: "Go-Live & Automated Payouts",
-      desc: "Live listing on Evion App, Google Maps, and PlugShare. Automated weekly revenue payouts directly to your bank account."
+      desc: "Live listing on EVION App, Google Maps, and PlugShare. Automated weekly revenue payouts directly to your bank account."
     }
   ];
 
@@ -114,13 +114,13 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider mb-4">
             <Zap className="w-3.5 h-3.5 text-[#40E0D0]" />
-            <span>Evion Grid Franchise</span>
+            <span>EVION Grid Franchise</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-black mb-4">
-            Host an Evion Station. Build Recurring Green Revenue.
+            Host an EVION Station. Build Recurring Green Revenue.
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Turn your parking space, petrol pump, or highway frontage into a high-yield EV charging hub. Evion supplies the industrial hardware, secures KSEB transformer sanctions, and manages software and payments.
+            Turn your parking space, petrol pump, or highway frontage into a high-yield EV charging hub. EVION supplies the industrial hardware, secures KSEB transformer sanctions, and manages software and payments.
           </p>
         </div>
 
@@ -236,7 +236,7 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
                 <ul className="space-y-2 text-xs text-neutral-700">
                   <li className="flex items-center justify-between py-1 border-b border-neutral-200/60">
                     <span className="text-neutral-500">Civil & Bay Preparation:</span>
-                    <span className="font-bold text-black">Turnkey by Evion</span>
+                    <span className="font-bold text-black">Turnkey by EVION</span>
                   </li>
                   <li className="flex items-center justify-between py-1 border-b border-neutral-200/60">
                     <span className="text-neutral-500">KSEB Approvals:</span>
@@ -247,7 +247,7 @@ export default function FranchiseModel({ onOpenModal }: FranchiseModelProps) {
                     <span className="font-bold text-black">5 Years Comprehensive</span>
                   </li>
                   <li className="flex items-center justify-between py-1 border-b border-neutral-200/60">
-                    <span className="text-neutral-500">Evion App Listing:</span>
+                    <span className="text-neutral-500">EVION App Listing:</span>
                     <span className="font-bold text-black">Kerala-wide Promotion</span>
                   </li>
                 </ul>

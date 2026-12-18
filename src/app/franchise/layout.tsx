@@ -8,12 +8,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: "EV Charging Franchise, ROI Calculator & SBI EV Mitra Loan",
     description:
-      "Partner with EVION under FICO, FICO-JV (70:30), or I-COCO models. Calculate live 7-year ROI, payback period, and explore SBI EV Mitra financing from 6.7%* interest.",
+      "Partner with EVION under FICO or FICO-JV (70:30) models, or lease highway land for COCO stations. Calculate live 7-year ROI, payback period, and explore SBI EV Mitra financing from 7.50% p.a.",
     path: "/franchise",
     keywords: [
       "EV charging franchise cost India",
-      "EVION FICO FICO-JV I-COCO franchise",
-      "SBI EV Mitra Scheme loan 6.7%",
+      "EVION FICO FICO-JV COCO franchise",
+      "SBI EV Mitra Scheme loan",
       "EV charging station ROI payback calculator",
       "start EV charging station Kerala",
     ],
@@ -38,7 +38,7 @@ export default async function FranchiseLayout({
         name: "What franchise partnership models does EVION offer?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "EVION offers FICO (100% franchisee investment with 80% station profit share), FICO-JV (70:30 co-investment with 56% partner share), I-COCO (pooled investment), and COCO.",
+          text: "EVION offers FICO (100% franchisee investment with 80% station profit share), FICO-JV (70:30 co-investment with 56% partner share), and COCO (EVION's own stations on leased commercial land).",
         },
       },
       {

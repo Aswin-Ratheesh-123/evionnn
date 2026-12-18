@@ -10,24 +10,24 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    q: "How to become an Evion charging franchise partner or host in Kerala?",
+    q: "How to become an EVION charging franchise partner or host in Kerala?",
     a: "If you own or manage commercial land, highway frontage along NH-66/NH-544, a retail mall, restaurant, or eco-resort in Kerala, you can apply online or request a callback. Our technical team conducts a free site survey, evaluates grid feasibility, and prepares a customized financial projection."
   },
   {
     q: "What is the KSEB power requirement and how are electricity tariffs handled?",
-    a: "For EVION DC Dual Gun CCS Fast Chargers (60kW to 180kW), a dedicated KSEB LT-EV or HT commercial power connection is required. Evion handles the entire end-to-end liaison with the Kerala State Electricity Board, transformer sanctioning, and electrical inspectorate approvals. Electricity costs are calculated at official KSEB commercial EV tariffs."
+    a: "For EVION DC Dual Gun CCS Fast Chargers (60kW to 180kW), a dedicated KSEB LT-EV or HT commercial power connection is required. EVION handles the entire end-to-end liaison with the Kerala State Electricity Board, transformer sanctioning, and electrical inspectorate approvals. Electricity costs are calculated at official KSEB commercial EV tariffs."
   },
   {
     q: "What are the different charging options available for electric four-wheelers?",
-    a: "Evion deploys EVION DC Dual Gun CCS Fast Chargers (60kW to 180kW) with dynamic power sharing that top up compatible electric cars like Tata Nexon EV, Punch EV, MG ZS EV, Mahindra XUV400, Hyundai Ioniq 5, and BYD in 15 to 45 minutes, alongside 22kW Type-2 AC chargers for overnight destination stays."
+    a: "EVION deploys EVION DC Dual Gun CCS Fast Chargers (60kW to 180kW) with dynamic power sharing that top up compatible electric cars like Tata Nexon EV, Punch EV, MG ZS EV, Mahindra XUV400, Hyundai Ioniq 5, and BYD in 15 to 45 minutes, alongside 22kW Type-2 AC chargers for overnight destination stays."
   },
   {
     q: "How long does it take to set up and commission a station in Kerala?",
-    a: "From site approval and agreement signing, our turnkey civil, structural canopy, cabling, and hardware installation takes approximately 21 to 30 days. As soon as KSEB energizes the transformer line, the station goes live on the Evion app and Google Maps."
+    a: "From site approval and agreement signing, our turnkey civil, structural canopy, cabling, and hardware installation takes approximately 21 to 30 days. As soon as KSEB energizes the transformer line, the station goes live on the EVION app and Google Maps."
   },
   {
     q: "How are revenue payouts settled with franchise hosts?",
-    a: "All driver charging payments made via the Evion Mobile App, UPI, QR code, or RFID cards are tracked in real-time on your Evion Partner Cloud CMS. Net revenue after KSEB power costs is automatically disbursed every Monday directly to your registered bank account."
+    a: "All driver charging payments made via the EVION Mobile App, UPI, QR code, or RFID cards are tracked in real-time on your EVION Partner Cloud CMS. Net revenue after KSEB power costs is automatically disbursed every Monday directly to your registered bank account."
   }
 ];
 

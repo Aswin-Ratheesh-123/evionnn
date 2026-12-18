@@ -21,7 +21,7 @@ export default function AppShowcase() {
     {
       icon: <QrCode className="w-5 h-5 text-black" />,
       title: "Instant Scan & Charge",
-      desc: "Scan the QR code on the Evion totem or tap your Evion RFID card to start instantly."
+      desc: "Scan the QR code on the EVION totem or tap your EVION RFID card to start instantly."
     },
     {
       icon: <CreditCard className="w-5 h-5 text-black" />,
@@ -54,7 +54,7 @@ export default function AppShowcase() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-neutral-800 text-xs font-bold uppercase tracking-wider mb-4 border border-neutral-200">
             <Smartphone className="w-3.5 h-3.5 text-neutral-800" />
-            <span>Evion Cloud & Mobile Platform</span>
+            <span>EVION Cloud & Mobile Platform</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-black mb-4">
             Connected Cloud & Mobile Telemetry
@@ -77,7 +77,7 @@ export default function AppShowcase() {
 
               <div>
                 <h3 className="text-2xl font-black text-black mb-2">
-                  Evion Driver Companion
+                  EVION Driver Companion
                 </h3>
                 <p className="text-sm text-neutral-600">
                   Plan effortless Kerala road trips with real-time station status, slot reservations, and automated charging sessions.

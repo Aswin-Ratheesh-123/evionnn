@@ -31,7 +31,7 @@ interface Station {
 const STATIONS: Station[] = [
   {
     id: "kochi-edappally",
-    name: "Evion Superhub Edappally",
+    name: "EVION Superhub Edappally",
     city: "Kochi",
     highway: "NH 66 / NH 544 Junction",
     address: "Near Lulu Mall & Metro Pillar 382, Edappally, Kochi",
@@ -45,7 +45,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "kochi-infopark",
-    name: "Evion Tech Corridor Hub",
+    name: "EVION Tech Corridor Hub",
     city: "Kochi",
     highway: "Seaport-Airport Road",
     address: "Infopark Phase 1 Entrance, Kakkanad, Kochi",
@@ -59,7 +59,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "tvm-technopark",
-    name: "Evion Flagship Technopark",
+    name: "EVION Flagship Technopark",
     city: "Thiruvananthapuram",
     highway: "NH 66 Kazhakkoottam Bypass",
     address: "Opposite Technopark Phase 3 Gate, Trivandrum",
@@ -73,7 +73,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "alappuzha-nh66",
-    name: "Evion Coastal Waypoint",
+    name: "EVION Coastal Waypoint",
     city: "Alappuzha",
     highway: "NH 66 Cherthala Bypass",
     address: "Indian Oil Highway Plaza, Cherthala, Alappuzha",
@@ -87,7 +87,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "calicut-beach",
-    name: "Evion Malabar Coast Hub",
+    name: "EVION Malabar Coast Hub",
     city: "Kozhikode",
     highway: "Beach Road & Mini Bypass",
     address: "South Beach Promenade, Kozhikode",
@@ -101,7 +101,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "thrissur-nh544",
-    name: "Evion Cultural Capital Superhub",
+    name: "EVION Cultural Capital Superhub",
     city: "Thrissur",
     highway: "NH 544 Mannuthy Bypass",
     address: "Highway Food Street Complex, Mannuthy, Thrissur",
@@ -115,7 +115,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "munnar-resort",
-    name: "Evion Tea Highlands Hub",
+    name: "EVION Tea Highlands Hub",
     city: "Munnar",
     highway: "Kochi-Dhanushkodi NH 85",
     address: "Valley View Luxury Retreat, Pallivasal, Munnar",
@@ -129,7 +129,7 @@ const STATIONS: Station[] = [
   },
   {
     id: "wayanad-gateway",
-    name: "Evion Wayanad Forest Gateway",
+    name: "EVION Wayanad Forest Gateway",
     city: "Wayanad",
     highway: "NH 766 Thamarassery Churam Pass",
     address: "Adivaram Highway Junction, Wayanad Foothills",
@@ -166,7 +166,7 @@ export default function KeralaNetworkMap({ onOpenModal, selectedCity }: KeralaNe
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 text-xs font-bold uppercase tracking-wider mb-4 border border-neutral-200">
             <MapPin className="w-3.5 h-3.5 text-neutral-800" />
-            <span>Evion Grid Network</span>
+            <span>EVION Grid Network</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-black mb-4">
             Fast Charging Stations Across Kerala
@@ -288,7 +288,7 @@ export default function KeralaNetworkMap({ onOpenModal, selectedCity }: KeralaNe
               Own commercial space or highway frontage in Kerala?
             </h4>
             <p className="text-xs sm:text-sm text-neutral-600">
-              Apply to become an authorized Evion Station Host and tap into regular EV footfall.
+              Apply to become an authorized EVION Station Host and tap into regular EV footfall.
             </p>
           </div>
 
@@ -296,7 +296,7 @@ export default function KeralaNetworkMap({ onOpenModal, selectedCity }: KeralaNe
             onClick={onOpenModal}
             className="px-6 py-3 rounded-full bg-black text-white hover:bg-neutral-800 font-bold text-xs whitespace-nowrap transition-transform hover:scale-105"
           >
-            Apply to Host an Evion Station
+            Apply to Host an EVION Station
           </button>
         </div>
       </div>

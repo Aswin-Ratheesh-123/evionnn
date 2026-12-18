@@ -10,7 +10,7 @@ export default function Testimonials() {
       stat: "₹2.9 Lakhs/mo",
       statLabel: "Average Net Profit",
       quote:
-        "Converting 4 parking bays along our highway restaurant into an Evion Superhub was the best decision. EV owners from Kochi and Trivandrum stop for 30 minutes, charge their cars, and dine in our restaurant. Evion handled the KSEB power sanction smoothly.",
+        "Converting 4 parking bays along our highway restaurant into an EVION Superhub was the best decision. EV owners from Kochi and Trivandrum stop for 30 minutes, charge their cars, and dine in our restaurant. EVION handled the KSEB power sanction smoothly.",
     },
     {
       partner: "Anjali Menon",
@@ -19,7 +19,7 @@ export default function Testimonials() {
       stat: "+34% Bookings",
       statLabel: "EV Traveler Occupancy",
       quote:
-        "Luxury tourists driving EVs from Bangalore and Kochi used to hesitate visiting the hills due to charging fears. Installing Evion fast chargers made our resort a certified EV hub on the tourist circuit. The revenue split is automated every Monday.",
+        "Luxury tourists driving EVs from Bangalore and Kochi used to hesitate visiting the hills due to charging fears. Installing EVION fast chargers made our resort a certified EV hub on the tourist circuit. The revenue split is automated every Monday.",
     },
     {
       partner: "Faizal Mohammed",
@@ -28,7 +28,7 @@ export default function Testimonials() {
       stat: "14 Months",
       statLabel: "Complete Capex Payback",
       quote:
-        "We had unused corner space in our tech park complex. Evion came in, laid down the civil foundation, installed dual 120kW chargers, and connected everything to the cloud. The chargers have had zero breakdown even during the heavy monsoon.",
+        "We had unused corner space in our tech park complex. EVION came in, laid down the civil foundation, installed dual 120kW chargers, and connected everything to the cloud. The chargers have had zero breakdown even during the heavy monsoon.",
     },
   ];
 
@@ -44,7 +44,7 @@ export default function Testimonials() {
             Trusted by Commercial Property Owners Across Kerala
           </h2>
           <p className="text-base sm:text-lg text-neutral-600">
-            Hear from landowners, resort operators, and commercial building hosts who partnered with Evion.
+            Hear from landowners, resort operators, and commercial building hosts who partnered with EVION.
           </p>
         </div>
 

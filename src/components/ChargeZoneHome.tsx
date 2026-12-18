@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ExternalLink,
@@ -11,26 +10,18 @@ import {
   Zap,
   ShieldCheck,
   Building2,
-  Calendar,
   ChevronRight,
-  Phone,
-  Mail,
-  User,
-  Sparkles,
-  CheckCircle2,
 } from "lucide-react";
 import TornPaperEdge, { TORN_TOP_LINE_PATH, getTornTopClipPath } from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperCard from "@/components/TornPaperCard";
 import FloatingHeader from "@/components/FloatingHeader";
-import SocialIcon from "@/components/SocialIcon";
 import { useSiteContent } from "@/components/SiteContentProvider";
-import { CookiePreferencesTrigger, useCookieConsent } from "@/components/CookieConsent";
+import StoreBadges from "@/components/StoreBadges";
+import SiteFooter from "@/components/SiteFooter";
+import { useCookieConsent } from "@/components/CookieConsent";
 import { observeScrollReveals } from "@/lib/scrollReveal";
-
-const LandEnquiryModal = dynamic(() => import("@/components/LandEnquiryModal"), {
-  ssr: false,
-});
+import { DEFAULT_SITE_CONTENT } from "@/lib/siteContentSchema";
 
 interface ChargeZoneHomeProps {
   onOpenFranchiseModal: () => void;
@@ -39,10 +30,29 @@ interface ChargeZoneHomeProps {
 export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeProps) {
   const { content } = useSiteContent();
   const { allowMaps, savePreferences, consent } = useCookieConsent();
-  const { home, contact, footer, brand } = content;
-  const GRID_STATIONS = home.findEvion.stations;
+  const { home, brand, contact } = content;
+  const defaultModesById = new Map(
+    DEFAULT_SITE_CONTENT.home.waysToCharge.modes.map((m) => [m.id, m])
+  );
+  const enrichedChargeModes = home.waysToCharge.modes.map((m) => {
+    const fallback = defaultModesById.get(m.id);
+    return {
+      ...m,
+      comingSoon: m.comingSoon ?? fallback?.comingSoon ?? m.id !== "app",
+    };
+  });
+  const defaultStationsById = new Map(
+    DEFAULT_SITE_CONTENT.home.findEvion.stations.map((s) => [s.id, s])
+  );
+  const GRID_STATIONS = home.findEvion.stations.map((st) => {
+    const fallback = defaultStationsById.get(st.id);
+    return {
+      ...st,
+      status: st.status ?? fallback?.status ?? ("UPCOMING" as const),
+      openingMonth: st.openingMonth || fallback?.openingMonth || "Q2 2027",
+    };
+  });
   const [activeStationIdx, setActiveStationIdx] = useState(0);
-  const [landModalOpen, setLandModalOpen] = useState(false);
   const [mapWidthBucket, setMapWidthBucket] = useState(0);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const lastMapWidthRef = useRef(0);
@@ -55,10 +65,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
   });
 
   const activeStation = GRID_STATIONS[activeStationIdx] || GRID_STATIONS[0];
-  const appMode = home.waysToCharge.modes.find((m) => m.id === "app") || home.waysToCharge.modes[0];
-  const autoMode = home.waysToCharge.modes.find((m) => m.id === "auto") || home.waysToCharge.modes[1];
-  const rfidMode = home.waysToCharge.modes.find((m) => m.id === "rfid") || home.waysToCharge.modes[2];
-  const upiMode = home.waysToCharge.modes.find((m) => m.id === "upi") || home.waysToCharge.modes[3];
+  const appMode = enrichedChargeModes.find((m) => m.id === "app") || enrichedChargeModes[0];
+  const autoMode = enrichedChargeModes.find((m) => m.id === "auto") || enrichedChargeModes[1];
+  const rfidMode = enrichedChargeModes.find((m) => m.id === "rfid") || enrichedChargeModes[2];
+  const upiMode = enrichedChargeModes.find((m) => m.id === "upi") || enrichedChargeModes[3];
 
   const statesTopClip = getTornTopClipPath(52);
 
@@ -196,8 +206,8 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             {/* Left Column: Bold Headline Typography + Mobile Poster CTA Block */}
             <div className="lg:col-span-6 text-white relative">
-              <div className="relative block lg:inline-block ml-2 sm:ml-8 md:ml-12 lg:ml-14 xl:ml-16 mt-8 sm:mt-14 md:mt-16 lg:mt-24 xl:mt-28">
-                <h1 className="font-montserrat font-extrabold tracking-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.25rem] leading-[1.08] sm:leading-[1.05] select-none relative z-0 pb-4 sm:pb-6 lg:pb-8">
+              <div className="relative block lg:inline-block ml-2 sm:ml-8 md:ml-12 lg:ml-14 xl:ml-16 mt-8 sm:mt-14 md:mt-16 lg:mt-20 xl:mt-24">
+                <h1 className="font-montserrat font-extrabold tracking-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.25rem] leading-[1.08] sm:leading-[1.05] select-none relative z-0 pb-3 sm:pb-4 lg:pb-4">
                   <span className="block text-white animate-hero-line animate-hero-line-1">
                     {home.heroLine1}
                   </span>
@@ -208,6 +218,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     {home.heroLine3}
                   </span>
                 </h1>
+
+                {home.heroSubtitle && (
+                  <p className="text-sm sm:text-base lg:text-[17px] text-white/95 font-medium leading-relaxed max-w-lg pb-4 sm:pb-5 lg:pb-6 animate-hero-line animate-hero-line-3">
+                    {home.heroSubtitle}
+                  </p>
+                )}
 
                 {/* Mobile Only: Reference Poster Stacked Black Cutouts + White APPLY Button + Links */}
                 <div className="lg:hidden mt-3 space-y-5 relative z-10">
@@ -222,21 +238,20 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </div>
 
                   {/* White Rectangular APPLY Button + Stacked White Arrow Links */}
-                  <div className="pt-2 flex items-center gap-5 fade-up fade-delay-2">
-                    <button
-                      type="button"
-                      onClick={onOpenFranchiseModal}
-                      className="px-7 py-3.5 bg-white hover:bg-[#f1f6fa] text-[#00b4d8] font-display font-black text-base sm:text-lg tracking-widest uppercase shadow-[0_10px_24px_rgba(6,40,61,0.22)] active:scale-95 transition-all cursor-pointer shrink-0"
+                  <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-5 fade-up fade-delay-2">
+                    <Link
+                      href="/franchise#apply"
+                      className="inline-block px-6 py-3.5 bg-white hover:bg-[#f1f6fa] text-[#00b4d8] font-sans font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(6,40,61,0.22)] active:scale-95 transition-all cursor-pointer shrink-0"
                     >
                       {home.heroApplyMobileLabel}
-                    </button>
+                    </Link>
 
                     <div className="flex flex-col gap-1.5 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider text-white">
                       <a href="#network" className="inline-flex items-center gap-1.5 hover:text-[#7ee3ce] transition-colors">
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                         <span>{home.heroLink1Label}</span>
                       </a>
-                      <Link href="/franchise" className="inline-flex items-center gap-1.5 hover:text-[#7ee3ce] transition-colors">
+                      <Link href="/franchise#calculator" className="inline-flex items-center gap-1.5 hover:text-[#7ee3ce] transition-colors">
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                         <span>{home.heroLink2Label}</span>
                       </Link>
@@ -305,20 +320,21 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
                 {/* Action Buttons & Quick Nav Links */}
                 <div className="pt-2 flex flex-wrap items-center gap-6 fade-up fade-delay-2">
-                  <PaperCutBox
-                    as="button"
-                    onClick={onOpenFranchiseModal}
-                    fillColor={brand.primaryAccent}
-                    className="px-8 py-3.5 text-white font-display font-black text-base uppercase tracking-wider hover:-translate-y-0.5 hover:brightness-105 active:scale-95 cursor-pointer shadow-xl"
-                  >
-                    {home.heroApplyDesktopLabel}
-                  </PaperCutBox>
+                  <Link href="/franchise#apply" className="inline-flex">
+                    <PaperCutBox
+                      as="span"
+                      fillColor={brand.primaryAccent}
+                      className="px-8 py-3.5 text-white font-sans font-extrabold text-sm uppercase tracking-[0.14em] hover:-translate-y-0.5 hover:brightness-105 active:scale-95 cursor-pointer shadow-xl"
+                    >
+                      {home.heroApplyDesktopLabel}
+                    </PaperCutBox>
+                  </Link>
 
                   <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-wider text-[#00b4d8]">
                     <a href="#network" className="hover:underline hover:text-[#0077b6] flex items-center gap-1">
                       <span>&gt; {home.heroLink1Label}</span>
                     </a>
-                    <Link href="/franchise" className="hover:underline hover:text-[#0077b6] flex items-center gap-1">
+                    <Link href="/franchise#calculator" className="hover:underline hover:text-[#0077b6] flex items-center gap-1">
                       <span>&gt; {home.heroLink2Label}</span>
                     </Link>
                   </div>
@@ -381,27 +397,36 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </p>
                 </div>
 
-                {/* Prominent Action Links with Arrows & Grey Underlines */}
-                <div className="flex flex-col space-y-5 sm:space-y-6">
-                  <Link
-                    href="/franchise"
-                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
-                  >
-                    <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
-                      {home.whyEvion.link1Label}
-                    </span>
-                    <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
-                  </Link>
-
-                  <Link
-                    href="/franchise"
-                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
-                  >
-                    <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
-                      {home.whyEvion.link2Label}
-                    </span>
-                    <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
-                  </Link>
+                {/* Prominent Action Links with Arrows */}
+                <div className="flex flex-col space-y-4 sm:space-y-5">
+                  {[home.whyEvion.link1Label, home.whyEvion.link2Label]
+                    .filter((label): label is string => Boolean(label))
+                    .map((label) => (
+                      <Link
+                        key={label}
+                        href="/franchise"
+                        className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-[2rem] uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
+                      >
+                        <span>{label}</span>
+                        <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all shrink-0" />
+                      </Link>
+                    ))}
+                  {(home.whyEvion.link3Label || home.whyEvion.link4Label) && (
+                    <Link
+                      href="/franchise"
+                      className="group flex flex-col items-start font-display font-black text-2xl sm:text-3xl md:text-[2rem] uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors leading-tight"
+                    >
+                      {home.whyEvion.link3Label && (
+                        <span>{home.whyEvion.link3Label}</span>
+                      )}
+                      {home.whyEvion.link4Label && (
+                        <span className="inline-flex items-center mt-1">
+                          <span>{home.whyEvion.link4Label}</span>
+                          <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all shrink-0" />
+                        </span>
+                      )}
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -425,7 +450,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       {/* ========================================================================= */}
       {/* 3B. SECTION: WHAT WE DO (Taj Mahal Artwork Full-Bleed Background)         */}
       {/* ========================================================================= */}
-      <section id="what-we-do" className="relative z-10 pt-8 sm:pt-12 pb-0 lg:pb-40 overflow-hidden bg-[#f1f6fa]">
+      <section id="what-we-do" className="relative z-10 pt-24 sm:pt-28 lg:pt-32 pb-0 lg:pb-20 overflow-hidden bg-[#f1f6fa] scroll-mt-20">
         {/* Desktop Full-Bleed Background Image (Right 58% Clear for Taj Mahal) */}
         <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none">
           <Image
@@ -464,13 +489,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </p>
                 </div>
 
-                {/* Two Prominent Action Links with Arrows & Grey Underlines (Matching Why EVION) */}
+                {/* Two Prominent Action Links with Arrows (Matching Why EVION) */}
                 <div className="flex flex-col space-y-5 sm:space-y-6">
                   <Link
                     href="/franchise"
                     className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
-                    <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
+                    <span>
                       {home.whatWeDo.link1Label}
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
@@ -480,7 +505,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     href="/franchise"
                     className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
-                    <span className="border-b-4 sm:border-b-[5px] border-neutral-400 group-hover:border-neutral-500 pb-1 transition-colors">
+                    <span>
                       {home.whatWeDo.link2Label}
                     </span>
                     <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all" />
@@ -509,10 +534,21 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. SECTION: STATS & RECOGNITION MOSAIC (Exact Reference Layout)            */}
+      {/* 4. SECTION: EVION PROMISES MOSAIC (Exact Reference Layout)                 */}
       {/* ========================================================================= */}
-      <section className="pt-12 sm:pt-20 pb-0 bg-white relative">
+      <section className="pt-12 sm:pt-16 pb-0 bg-white relative">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pb-10 sm:pb-16">
+          {/* Section Heading */}
+          <div className="mb-8 sm:mb-12 reveal-left">
+            <span className="font-sans font-bold text-xs uppercase tracking-[0.2em] text-[#0096c7] block mb-1.5">
+              OUR FIVE COMMITMENTS
+            </span>
+            <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-700 leading-[0.95]">
+              {home.mosaic.heading || "EVION Promises"}
+            </h2>
+            <div className="w-16 sm:w-20 h-1.5 bg-[#00b4d8] mt-3 reveal-line" />
+          </div>
+
           {/* Asymmetric 6-Card Mosaic Grid (Full Paper Cut Design) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
             {/* ----------------------------------------------------------------- */}
@@ -526,7 +562,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 outerBgClassName="bg-white"
                 innerBgClassName="bg-[#00b4d8]"
                 shadowClassName="drop-shadow-[0_18px_36px_rgba(0,0,0,0.22)]"
-                className="relative -mt-16 sm:-mt-24 lg:-mt-32 z-20 min-h-[220px] sm:min-h-[260px] reveal-zoom"
+                className="relative z-20 min-h-[220px] sm:min-h-[260px] reveal-zoom"
               >
                 <div className="relative flex-1 flex flex-col justify-center items-center text-center p-8 sm:p-12 text-white">
                   <Image
@@ -541,7 +577,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       {home.mosaic.card1Title}
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold tracking-normal text-white">
-                      <span className="underline decoration-1 underline-offset-4">{home.mosaic.card1Subtitle}</span>
+                      {home.mosaic.card1Subtitle}
                     </p>
                   </div>
                 </div>
@@ -580,7 +616,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                         {home.mosaic.card2Title}
                       </h3>
                       <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
-                        <span className="underline decoration-1 underline-offset-4">{home.mosaic.card2Subtitle}</span>
+                        {home.mosaic.card2Subtitle}
                       </p>
                     </div>
                   </div>
@@ -625,7 +661,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                         {home.mosaic.card3Title}
                       </h3>
                       <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-500">
-                        <span className="underline decoration-1 underline-offset-4">{home.mosaic.card3Subtitle}</span>
+                        {home.mosaic.card3Subtitle}
                       </p>
                     </div>
                   </div>
@@ -654,13 +690,37 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       {home.mosaic.card4Title}
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold tracking-normal text-neutral-300">
-                      <span className="underline decoration-1 underline-offset-4">{home.mosaic.card4Subtitle}</span>
+                      {home.mosaic.card4Subtitle}
                     </p>
                   </div>
                 </div>
               </TornPaperCard>
             </div>
           </div>
+
+          {/* Card 5 (Full-Width 5th Promise Strip matching About Page) */}
+          <TornPaperCard
+            variant={3}
+            borderPadding="p-2 sm:p-2.5"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-[#06283d]"
+            shadowClassName="drop-shadow-[0_14px_28px_rgba(6,40,61,0.20)]"
+            className="mt-5 sm:mt-6 reveal-zoom fade-delay-2"
+          >
+            <div className="relative flex-1 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 sm:gap-8 px-6 sm:px-12 py-7 sm:py-9 text-center sm:text-left text-white">
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8]/20 border border-[#7ee3ce]/50 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-[#7ee3ce]" />
+                </div>
+                <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-white">
+                  {home.mosaic.card5Title || "Easy to find"}
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm md:text-base font-semibold tracking-normal text-[#7ee3ce]">
+                {home.mosaic.card5Subtitle || "Every station on Google Maps and in the EVION app."}
+              </p>
+            </div>
+          </TornPaperCard>
         </div>
 
         {/* Authentic Torn Paper Cutting Edge Transition into Sky Blue Stories Section */}
@@ -693,6 +753,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <button
                     key={station.id}
                     type="button"
+                    title={`${station.name} • ${station.status} (${station.openingMonth})`}
                     onClick={() => setActiveStationIdx(idx)}
                     className={`shrink-0 pl-5 pr-6 py-2 font-display font-black text-sm uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${isActive
                       ? "bg-[#00b4d8] text-white md:scale-105 shadow-lg"
@@ -710,10 +771,24 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
             {/* Open Typographic Hub Readout Strip (Zero Boxes — Hairline Rules Only) */}
             <div className="border-t border-white/40 pt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <h3 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-white leading-none">
-                  {activeStation.name}
-                </h3>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-white leading-none">
+                    {activeStation.name}
+                  </h3>
+                  <span
+                    className={`inline-flex items-center px-3.5 py-1 font-sans font-extrabold text-[11px] uppercase tracking-[0.14em] shadow-xs ${
+                      activeStation.status === "LIVE"
+                        ? "bg-emerald-600 text-white"
+                        : "bg-[#06283d] text-[#7ee3ce]"
+                    }`}
+                    style={{
+                      clipPath: "polygon(0 0, 94% 0, 100% 50%, 94% 100%, 0 100%, 4% 50%)",
+                    }}
+                  >
+                    {activeStation.status === "LIVE" ? "LIVE" : "UPCOMING"}
+                  </span>
+                </div>
                 <p className="text-xs sm:text-sm text-[#06283d] font-semibold flex items-center gap-1.5 pt-0.5">
                   <MapPin className="w-3.5 h-3.5 shrink-0" />
                   <span>{activeStation.address}</span>
@@ -734,7 +809,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   as="button"
                   onClick={onOpenFranchiseModal}
                   fillColor="#06283d"
-                  className="px-5 py-2.5 text-[#7ee3ce] font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-110"
+                  className="px-5 py-2.5 text-[#7ee3ce] font-sans font-extrabold text-xs uppercase tracking-[0.14em] cursor-pointer hover:brightness-110"
                 >
                   {home.findEvion.partnerButtonLabel}
                 </PaperCutBox>
@@ -848,12 +923,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           >
             {/* Subtle Ice-Blue Backing Smooth Curve */}
             <path
-              d="M0,0 L400,0 L400,472 C275,502 135,558 0,582 Z"
+              d="M0,0 L400,0 L400,537 C275,567 135,622 0,647 Z"
               fill="rgba(186, 230, 253, 0.75)"
             />
             {/* Top Pure White Smooth Papercut Curve with Soft Elevation Shadow */}
             <path
-              d="M0,0 L400,0 L400,455 C275,484 135,540 0,565 Z"
+              d="M0,0 L400,0 L400,520 C275,550 135,605 0,630 Z"
               fill="#ffffff"
               style={{ filter: "drop-shadow(0 10px 18px rgba(6, 40, 61, 0.14))" }}
             />
@@ -877,24 +952,40 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     <br />
                     {home.mindsSection.titleLine3}
                   </h2>
-                  <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-neutral-800 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0 text-justify">
+                  {(home.mindsSection.subtitle ||
+                    DEFAULT_SITE_CONTENT.home.mindsSection.subtitle) && (
+                    <p className="mt-4 font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] text-[#0077b6]">
+                      {home.mindsSection.subtitle ||
+                        DEFAULT_SITE_CONTENT.home.mindsSection.subtitle}
+                    </p>
+                  )}
+                  <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-neutral-600 font-normal leading-relaxed max-w-lg mx-auto lg:mx-0 text-left">
                     {home.mindsSection.paragraph}
                   </p>
+                  {(home.mindsSection.quote ||
+                    DEFAULT_SITE_CONTENT.home.mindsSection.quote) && (
+                    <blockquote className="mt-4 pl-4 border-l-4 border-[#00b4d8] text-sm sm:text-base italic font-semibold text-[#06283d] max-w-lg">
+                      &ldquo;
+                      {home.mindsSection.quote ||
+                        DEFAULT_SITE_CONTENT.home.mindsSection.quote}
+                      &rdquo;
+                    </blockquote>
+                  )}
                 </div>
 
                 <div>
                   <button
                     onClick={onOpenFranchiseModal}
-                    className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#00b4d8] hover:bg-[#0096b7] text-white font-display font-black text-sm sm:text-base uppercase tracking-wider transition-all shadow-xl hover:shadow-2xl cursor-pointer"
+                    className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#00b4d8] hover:bg-[#0096b7] text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all shadow-xl hover:shadow-2xl cursor-pointer"
                   >
                     <span>{home.mindsSection.ctaLabel}</span>
-                    <ArrowRight className="w-5 h-5 text-white" />
+                    <ArrowRight className="w-5 h-5 text-white shrink-0" />
                   </button>
                 </div>
               </div>
 
               {/* Right Column: Founder Portrait Seamlessly Blended & Grounded in Sky-Blue Zone */}
-              <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px] xl:max-w-[460px] shrink-0 self-center lg:self-end reveal-zoom fade-delay-2 group">
+              <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px] xl:max-w-[460px] shrink-0 self-center lg:self-end pb-12 sm:pb-14 lg:pb-20 flex flex-col items-center reveal-zoom fade-delay-2 group">
                 <div
                   className="relative w-full aspect-[3/4] overflow-hidden"
                   style={{
@@ -906,12 +997,15 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 >
                   <Image
                     src={home.mindsSection.founderImageUrl}
-                    alt="EVION Founder & Leadership"
+                    alt={home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
                     fill
                     sizes="(max-width: 768px) 340px, 460px"
                     className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                   />
                 </div>
+                <p className="mt-2 px-4 py-2 bg-[#06283d]/90 text-white text-xs sm:text-sm font-sans font-bold tracking-wide text-center shadow-md">
+                  {home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
+                </p>
               </div>
             </div>
           </div>
@@ -949,7 +1043,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
             </div>
             <button
               onClick={onOpenFranchiseModal}
-              className="px-8 py-3 bg-neutral-700 hover:bg-neutral-800 text-white font-display font-black text-sm uppercase tracking-wider whitespace-nowrap shadow-md cursor-pointer"
+              className="px-8 py-3 bg-neutral-700 hover:bg-neutral-800 text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] whitespace-nowrap shadow-md cursor-pointer"
             >
               {home.callBanner.buttonLabel}
             </button>
@@ -985,7 +1079,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <PaperCutBox
                   as="div"
                   fillColor={brand.primaryAccent}
-                  className="px-8 py-4 text-white font-display font-black text-sm sm:text-base uppercase tracking-wider hover:brightness-110 hover:-translate-y-0.5 cursor-pointer"
+                  className="px-8 py-4 text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] hover:brightness-110 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <span>{home.becomeFranchise.buttonLabel}</span>
@@ -1032,7 +1126,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
               {/* Cut-Paper Arrow Mode Selector */}
               <div className="flex flex-wrap items-center gap-2.5">
-                {home.waysToCharge.modes.map((mode) => {
+                {enrichedChargeModes.map((mode) => {
                   const isActive = activeChargeMode === mode.id;
                   return (
                     <button
@@ -1047,7 +1141,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                           });
                         }
                       }}
-                      className={`pl-4 pr-6 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${isActive
+                      className={`inline-flex items-center gap-2 pl-4 pr-6 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${isActive
                         ? "bg-[#06283d] text-[#7ee3ce] shadow-lg scale-105"
                         : "bg-white/20 text-white hover:bg-white/30"
                         }`}
@@ -1055,7 +1149,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                         clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 6% 50%)",
                       }}
                     >
-                      {mode.tabLabel}
+                      <span>{mode.tabLabel}</span>
+                      {mode.comingSoon && (
+                        <span className="px-1.5 py-0.5 rounded bg-white/20 text-[9px] font-sans font-bold uppercase tracking-wider">
+                          Soon
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -1107,6 +1206,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </div>
                   </div>
 
+                  <span className="inline-flex items-center px-3 py-1 mb-2.5 rounded-full bg-white text-[#06283d] font-sans font-extrabold text-[10px] uppercase tracking-[0.16em] shadow-xs">
+                    Available on Launch Day
+                  </span>
+
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {appMode?.title || "MOBILE APP"}
                   </h3>
@@ -1115,38 +1218,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </p>
 
                   {/* Store Badges */}
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-5">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
-                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                        <path d="M3.609 1.814L13.793 12 3.61 22.186A1.854 1.854 0 0 1 3 20.88V3.12c0-.528.225-.996.609-1.306z" fill="#00E676" />
-                        <path d="M17.18 8.613l-3.387 3.387 3.387 3.387 3.82-2.17a1.69 1.69 0 0 0 0-2.434l-3.82-2.17z" fill="#FFD600" />
-                        <path d="M13.793 12L3.609 1.814A1.85 1.85 0 0 1 4.887 1.5c.57 0 1.13.167 1.61.44l10.683 6.073-3.387 3.387z" fill="#00B0FF" />
-                        <path d="M13.793 12l3.387 3.387L6.497 21.46a2.825 2.825 0 0 1-1.61.44 1.85 1.85 0 0 1-1.278-.314L13.793 12z" fill="#FF3D00" />
-                      </svg>
-                      <div className="text-left">
-                        <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
-                          GET IT ON
-                        </div>
-                        <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
-                          Google Play
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 hover:border-[#7ee3ce] transition-colors cursor-pointer shadow-md">
-                      <svg className="w-4 h-4 shrink-0 fill-white" viewBox="0 0 24 24">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1 .08 2.02-.48 2.63-1.23z" />
-                      </svg>
-                      <div className="text-left">
-                        <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
-                          Download on the
-                        </div>
-                        <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
-                          App Store
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <StoreBadges
+                    stores={contact.appStores}
+                    className="justify-center pt-5"
+                  />
                 </div>
               </div>
 
@@ -1196,6 +1271,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </div>
                   </div>
 
+                  <span className="inline-flex items-center px-3 py-1 mb-2.5 rounded-full bg-[#06283d] text-[#7ee3ce] font-sans font-extrabold text-[10px] uppercase tracking-[0.16em] shadow-xs">
+                    {autoMode?.comingSoon ? "Coming Soon" : "Launch Day Ready"}
+                  </span>
+
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {autoMode?.title || "JUST - PLUG & CHARGE"}
                   </h3>
@@ -1203,13 +1282,20 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     {autoMode?.description || "Avoid The Hassle Just Start Charging!"}
                   </p>
 
-                  {/* Open Editorial Micro Flow (No Box) */}
-                  <div className="pt-5 inline-flex items-center justify-center gap-2 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
-                    <span>Plug In</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
-                    <span>Auto Auth</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
-                    <span className="text-white">Charge</span>
+                  <div className="pt-5 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
+                    {autoMode?.comingSoon ? (
+                      <>
+                        Coming soon <span className="text-white">• Phase 2 Rollout</span>
+                      </>
+                    ) : (
+                      <span className="inline-flex items-center justify-center gap-2">
+                        <span>Plug In</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-white" />
+                        <span>Auto Auth</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-white" />
+                        <span className="text-white">Charge</span>
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1250,6 +1336,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     />
                   </div>
 
+                  <span className="inline-flex items-center px-3 py-1 mb-2.5 rounded-full bg-[#06283d] text-[#7ee3ce] font-sans font-extrabold text-[10px] uppercase tracking-[0.16em] shadow-xs">
+                    {rfidMode?.comingSoon ? "Coming Soon" : "Launch Day Ready"}
+                  </span>
+
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {rfidMode?.title || "RFID CARD"}
                   </h3>
@@ -1258,7 +1348,16 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </p>
 
                   <div className="pt-5 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
-                    {rfidMode?.footerTag || "Tap & Go"} <span className="text-white">{rfidMode?.footerHighlight || "• Fleet Ready"}</span>
+                    {rfidMode?.comingSoon ? (
+                      <>
+                        Coming soon <span className="text-white">• Fleet Cards</span>
+                      </>
+                    ) : (
+                      <>
+                        {rfidMode?.footerTag || "Tap & Go"}{" "}
+                        <span className="text-white">{rfidMode?.footerHighlight || "• Fleet Ready"}</span>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1317,15 +1416,28 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     </div>
                   </div>
 
+                  <span className="inline-flex items-center px-3 py-1 mb-2.5 rounded-full bg-[#06283d] text-[#7ee3ce] font-sans font-extrabold text-[10px] uppercase tracking-[0.16em] shadow-xs">
+                    {upiMode?.comingSoon ? "Coming Soon" : "Launch Day Ready"}
+                  </span>
+
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
-                    {upiMode?.title || "UPI"}
+                    {upiMode?.title || "UPI QR"}
                   </h3>
                   <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     {upiMode?.description || "Scan The Charger QR. Pay Instantly Using Any UPI App."}
                   </p>
 
                   <div className="pt-5 text-[11px] font-sans font-black uppercase tracking-wider text-[#06283d]">
-                    {upiMode?.footerTag || "Scan & Pay"} <span className="text-white">{upiMode?.footerHighlight || "• Instant Start"}</span>
+                    {upiMode?.comingSoon ? (
+                      <>
+                        Coming soon <span className="text-white">• UPI Scan &amp; Pay</span>
+                      </>
+                    ) : (
+                      <>
+                        {upiMode?.footerTag || "Scan & Pay"}{" "}
+                        <span className="text-white">{upiMode?.footerHighlight || "• Instant Start"}</span>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1342,151 +1454,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         <TornPaperEdge fillColor="#ffffff" heightClass="h-10 sm:h-14 lg:h-16" />
       </div>
 
-      <footer id="contact" className="bg-white text-neutral-700 pt-10 sm:pt-14 pb-12 relative z-20">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-200">
-            {/* Col 1: Brand & Headquarters */}
-            <div className="lg:col-span-4 space-y-4 fade-up fade-delay-1">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={brand.logoDarkUrl}
-                  alt="EVION"
-                  width={140}
-                  height={24}
-                  className="h-6 w-auto object-contain"
-                  style={{ width: "auto" }}
-                />
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm mx-auto md:mx-0 text-justify">
-                {footer.companySummary}
-              </p>
-              <div className="space-y-2 text-xs text-neutral-600 font-sans pt-2">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                  <span>{contact.officeAddress}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                  <a href={contact.phoneHref} className="hover:text-[#00b4d8] transition-colors">
-                    {contact.phoneDisplay} (Franchise Helpline)
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
-                  <a href={contact.emailHref} className="hover:text-[#00b4d8] transition-colors">
-                    {contact.emailDisplay}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Col 2: Network & Solutions */}
-            <div className="lg:col-span-3 space-y-3 fade-up fade-delay-2">
-              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
-                {footer.networkTitle}
-              </h3>
-              <ul className="space-y-2 text-xs text-neutral-600">
-                <li><Link href="/service" className="hover:text-[#00b4d8] transition-colors">Services &amp; Station Formats</Link></li>
-                <li><Link href="/about" className="hover:text-[#00b4d8] transition-colors">About Us &amp; Our Story</Link></li>
-                <li><a href="#why-evion" className="hover:text-[#00b4d8] transition-colors">Why EVION Charging</a></li>
-                <li><a href="#what-we-do" className="hover:text-[#00b4d8] transition-colors">What We Do &amp; Services</a></li>
-              </ul>
-            </div>
-
-            {/* Col 3: Franchise & Partnerships */}
-            <div className="lg:col-span-3 space-y-3 fade-up fade-delay-3">
-              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
-                {footer.franchiseTitle}
-              </h3>
-              <ul className="space-y-2 text-xs text-neutral-600">
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FICO-JV</Link></li>
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">FOCO</Link></li>
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">COCO</Link></li>
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">SBI EV Mitra Loan Support</Link></li>
-                <li><Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">Turnkey Site Feasibility Survey</Link></li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setLandModalOpen(true)}
-                    className="hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
-                  >
-                    {footer.landCtaLabel}
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Col 4: Follow Us with Square Boxed Social Icons */}
-            <div className="lg:col-span-2 space-y-3 fade-up fade-delay-4">
-              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
-                {footer.followTitle}
-              </h3>
-              <div className="flex items-center gap-2">
-                {contact.socials.map((social) => {
-                  const isExternal = social.href.startsWith("http");
-                  return isExternal ? (
-                    <a
-                      key={social.code}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.name}
-                      title={social.name}
-                      className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
-                    >
-                      <SocialIcon code={social.code} className="w-6 h-6" />
-                    </a>
-                  ) : (
-                    <Link
-                      key={social.code}
-                      href="/contact"
-                      aria-label={social.name}
-                      title={social.name}
-                      className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
-                    >
-                      <SocialIcon code={social.code} className="w-6 h-6" />
-                    </Link>
-                  );
-                })}
-              </div>
-              <p className="text-[11px] text-neutral-500 font-sans pt-2">
-                {footer.followSubtext}
-              </p>
-            </div>
-          </div>
-
-          {/* Bottom Copyright */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-sans fade-up fade-delay-2">
-            <p>{footer.copyrightText}</p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              {footer.legalLinks.map((lnk, idx) => (
-                <React.Fragment key={lnk.label + idx}>
-                  {idx > 0 && <span>•</span>}
-                  {lnk.href?.startsWith("/") ? (
-                    <Link href={lnk.href} className="hover:text-neutral-800 transition-colors">
-                      {lnk.label}
-                    </Link>
-                  ) : (
-                    <a href={lnk.href || "#"} className="hover:text-neutral-800 transition-colors">
-                      {lnk.label}
-                    </a>
-                  )}
-                </React.Fragment>
-              ))}
-              <span>•</span>
-              <CookiePreferencesTrigger className="hover:text-neutral-800 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </footer>
-
-      {/* Land Owner Enquiry Modal */}
-      {landModalOpen && (
-        <LandEnquiryModal
-          isOpen={landModalOpen}
-          onClose={() => setLandModalOpen(false)}
-        />
-      )}
+      <SiteFooter id="contact" />
     </div>
   );
 }

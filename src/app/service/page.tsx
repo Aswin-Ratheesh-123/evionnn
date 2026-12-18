@@ -20,6 +20,7 @@ import {
 import PaperCutBox from "@/components/PaperCutBox";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import FloatingHeader from "@/components/FloatingHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
 
@@ -58,7 +59,7 @@ const STEP_ICON_MAP = {
 
 export default function ServicePage() {
   const { content } = useSiteContent();
-  const { service, brand } = content;
+  const { service } = content;
   const SERVICES = service.servicesList;
   const STATION_FORMATS = service.stationFormats;
   const FAST_CHARGING_SPECS = service.hardware.fastSpecs;
@@ -119,11 +120,11 @@ export default function ServicePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Open Typography Field (Zero Boxes) */}
             <div className="lg:col-span-7 space-y-6 reveal-left">
-              {/* Slanted Hand-Cut Kirigami Flag Eyebrow */}
+              {/* Slanted Hand-Cut Forward Arrow Ribbon Eyebrow */}
               <div
                 className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
                 style={{
-                  clipPath: "polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%)",
+                  clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
                 }}
               >
                 {service.heroEyebrow}
@@ -131,7 +132,7 @@ export default function ServicePage() {
 
               <h1 className="font-montserrat font-extrabold tracking-tight text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] text-white">
                 {service.heroTitleMain}{" "}
-                <span className="text-[#7ee3ce] block sm:inline">
+                <span className="text-white block sm:inline">
                   {service.heroTitleHighlight}
                 </span>
               </h1>
@@ -152,7 +153,7 @@ export default function ServicePage() {
                   href="#station-formats"
                   className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
                 >
-                  ↓ 5 Station Formats
+                  ↓ {STATION_FORMATS.length} Station Formats
                 </a>
                 <a
                   href="#standard-station"
@@ -389,7 +390,7 @@ export default function ServicePage() {
                     <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#0086a8] block">
                       Where
                     </span>
-                    <p className="text-sm sm:text-base font-bold text-neutral-800 mt-0.5">
+                    <p className="text-sm sm:text-base font-normal text-neutral-700 mt-0.5">
                       {fmt.where}
                     </p>
                   </div>
@@ -399,7 +400,7 @@ export default function ServicePage() {
                     <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400 block">
                       What it offers
                     </span>
-                    <p className="text-sm sm:text-base font-bold text-neutral-800 mt-0.5">
+                    <p className="text-sm sm:text-base font-normal text-neutral-700 mt-0.5">
                       {fmt.offers}
                     </p>
                   </div>
@@ -462,7 +463,7 @@ export default function ServicePage() {
                       {spec}
                     </p>
                     <span className="font-sans text-[11px] font-black text-[#7ee3ce]/85 shrink-0 tabular-nums">
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
                 ))}
@@ -515,7 +516,7 @@ export default function ServicePage() {
                     className="py-3 flex items-center gap-3.5 group"
                   >
                     <span className="font-sans text-[11px] font-black text-[#00b4d8] shrink-0 tabular-nums">
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug group-hover:text-[#7ee3ce] transition-colors">
                       {spec}
@@ -696,7 +697,7 @@ export default function ServicePage() {
               <PaperCutBox
                 as="span"
                 fillColor="#06283d"
-                className="px-7 py-3 text-white font-display font-black text-sm sm:text-base uppercase tracking-wider cursor-pointer hover:brightness-110"
+                className="px-7 py-3 text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] cursor-pointer hover:brightness-110"
               >
                 Talk to Our Team
               </PaperCutBox>
@@ -714,35 +715,7 @@ export default function ServicePage() {
       {/* =================================================================== */}
       {/* 7. FOOTER                                                           */}
       {/* =================================================================== */}
-      <footer className="bg-white text-neutral-600 py-10 px-4 sm:px-8">
-        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans">
-          <div className="flex items-center gap-3">
-            <Image
-              src={brand.logoDarkUrl}
-              alt="EVION"
-              width={110}
-              height={20}
-              className="h-5 w-auto object-contain"
-              style={{ width: "auto" }}
-            />
-            <span>{content.about.copyrightText}</span>
-          </div>
-          <div className="flex items-center gap-6 font-bold uppercase tracking-wider">
-            <Link href="/" className="hover:text-[#00b4d8] transition-colors">
-              Home
-            </Link>
-            <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
-              About Us
-            </Link>
-            <Link href="/franchise" className="hover:text-[#00b4d8] transition-colors">
-              Franchise
-            </Link>
-            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

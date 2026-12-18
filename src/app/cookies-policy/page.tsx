@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import { Cookie, ShieldCheck, SlidersHorizontal, MapPin, Mail, Phone } from "lucide-react";
 import FloatingHeader from "@/components/FloatingHeader";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import TornPaperCard from "@/components/TornPaperCard";
 import { CookiePreferencesTrigger } from "@/components/CookieConsent";
+import SiteFooter from "@/components/SiteFooter";
 
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -188,35 +187,7 @@ export default function CookiesPolicyPage() {
         <TornPaperEdge fillColor="#ffffff" heightClass="h-8 sm:h-12" />
       </div>
 
-      <footer className="bg-white text-neutral-600 py-10 px-4 sm:px-8">
-        <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/images/evion-logo.png"
-              alt="EVION"
-              width={110}
-              height={20}
-              className="h-5 w-auto object-contain"
-              style={{ width: "auto" }}
-            />
-            <span>© 2026 EVION Mobility Network Ltd. All rights reserved.</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-5 font-bold uppercase tracking-wider">
-            <Link href="/" className="hover:text-[#00b4d8] transition-colors">
-              Home
-            </Link>
-            <Link href="/privacy-policy" className="hover:text-[#00b4d8] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-and-conditions" className="hover:text-[#00b4d8] transition-colors">
-              Terms &amp; Conditions
-            </Link>
-            <Link href="/contact" className="hover:text-[#00b4d8] transition-colors">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

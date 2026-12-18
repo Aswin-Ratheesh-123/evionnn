@@ -220,7 +220,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                           Tesla Model S Plaid
                         </div>
                         <div className="text-[5px] sm:text-[5.5px] font-sans text-neutral-400 leading-none mt-0.5">
-                          Evion Fast Network • Stall 02
+                          EVION Fast Network • Stall 02
                         </div>
                       </div>
 
@@ -584,7 +584,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
               <div className="relative w-full max-w-[320px] sm:max-w-none sm:w-[340px] lg:w-[360px] aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-200/90 shadow-xl bg-neutral-950 select-none group hover:scale-[1.02] transition-transform duration-500">
                 <Image
                   src="/images/evion-family-fast-charging-1.jpg"
-                  alt="Real EV Connected to Evion DC Fast Charger with Family"
+                  alt="Real EV Connected to EVION DC Fast Charger with Family"
                   fill
                   sizes="(max-width: 640px) 320px, (max-width: 1024px) 340px, 360px"
                   className="object-cover object-[30%_center]"
@@ -640,7 +640,7 @@ export default function NetworkShowcase({ onOpenCallbackModal }: NetworkShowcase
                     : "bg-neutral-100 text-neutral-600 hover:text-neutral-900"
                     }`}
                 >
-                  Evion Card
+                  EVION Card
                 </button>
                 <button
                   onClick={(e) => {

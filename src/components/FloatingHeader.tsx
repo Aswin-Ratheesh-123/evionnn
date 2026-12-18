@@ -260,7 +260,7 @@ export default function FloatingHeader({
               onClick={() => setChatOpen((prev) => !prev)}
               aria-label="Open EVION Chatbot"
               aria-expanded={chatOpen}
-              className={`relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full font-display font-black text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer shadow-md hover:scale-[1.03] active:scale-95 ${
+              className={`relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full font-sans font-extrabold text-xs tracking-[0.12em] uppercase transition-all cursor-pointer shadow-md hover:scale-[1.03] active:scale-95 ${
                 scrolled || chatOpen
                   ? "bg-[#00b4d8] hover:bg-[#0096b7] text-white"
                   : "bg-white hover:bg-[#f1f6fa] text-[#0c2340]"

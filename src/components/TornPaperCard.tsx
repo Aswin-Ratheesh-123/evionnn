@@ -10,6 +10,7 @@ interface TornPaperCardProps {
   outerBgClassName?: string;
   innerBgClassName?: string;
   shadowClassName?: string;
+  disableHoverScale?: boolean;
 }
 
 // 4 distinct organic hand-torn paper perimeters (0..1 coordinates)
@@ -40,6 +41,7 @@ export default function TornPaperCard({
   outerBgClassName = "bg-white",
   innerBgClassName = "bg-neutral-900",
   shadowClassName = "drop-shadow-[0_20px_40px_rgba(0,0,0,0.40)]",
+  disableHoverScale = false,
 }: TornPaperCardProps) {
   const rawId = useId();
   const safeId = rawId.replace(/[^a-zA-Z0-9]/g, "_");
@@ -49,7 +51,9 @@ export default function TornPaperCard({
 
   return (
     <div
-      className={`relative flex flex-col filter ${shadowClassName} select-none transition-transform duration-500 hover:scale-[1.01] ${className}`}
+      className={`relative flex flex-col filter ${shadowClassName} select-none ${
+        disableHoverScale ? "" : "transition-transform duration-500 hover:scale-[1.01]"
+      } ${className}`}
     >
       {/* Hidden SVG defs for CSS clip-path */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">

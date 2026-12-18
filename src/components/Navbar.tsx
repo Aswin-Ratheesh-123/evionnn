@@ -136,7 +136,7 @@ export default function Navbar({
                 onClick={() => scrollTo("parking-ready")}
                 className="hover:text-black transition-colors"
               >
-                Evion Node
+                EVION Node
               </button>
             </nav>
           </div>
@@ -220,7 +220,7 @@ export default function Navbar({
                 }}
                 className="inline-flex items-center space-x-1 hover:text-black transition-colors py-1"
               >
-                <span>Evion Ecosystem</span>
+                <span>EVION Ecosystem</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-neutral-500 transition-transform ${
                     ecosystemMenuOpen ? "rotate-180 text-black" : ""
@@ -379,7 +379,7 @@ export default function Navbar({
                 onClick={() => scrollTo("parking-ready")}
                 className="text-left py-1 hover:text-[#40E0D0] transition-colors"
               >
-                Evion Node™
+                EVION Node™
               </button>
 
               <button

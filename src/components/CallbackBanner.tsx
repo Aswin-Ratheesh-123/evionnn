@@ -41,10 +41,10 @@ export default function CallbackBanner() {
           {/* Left Text */}
           <div className="max-w-2xl space-y-3">
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-              Wish to know more about Evion ?
+              Wish to know more about EVION ?
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-neutral-400 font-light leading-relaxed">
-              The best things about an Evion can&apos;t be put in words, or captured in images. We&apos;ll take up all your questions, just drop us your number. We&apos;ll call you.
+              The best things about an EVION can&apos;t be put in words, or captured in images. We&apos;ll take up all your questions, just drop us your number. We&apos;ll call you.
             </p>
           </div>
 

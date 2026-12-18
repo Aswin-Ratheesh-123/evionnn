@@ -23,7 +23,7 @@ interface Station {
 const KERALA_STATIONS: Station[] = [
   {
     id: "kochi-edappally",
-    name: "Evion Superhub Edappally",
+    name: "EVION Superhub Edappally",
     city: "Kochi",
     coords: { x: 44, y: 55 },
     power: "180kW DC",
@@ -33,7 +33,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "kochi-infopark",
-    name: "Evion Tech Corridor",
+    name: "EVION Tech Corridor",
     city: "Kochi",
     coords: { x: 48, y: 56 },
     power: "120kW DC",
@@ -43,7 +43,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "tvm-technopark",
-    name: "Evion Flagship Technopark",
+    name: "EVION Flagship Technopark",
     city: "Thiruvananthapuram",
     coords: { x: 62, y: 88 },
     power: "180kW DC",
@@ -53,7 +53,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "calicut-beach",
-    name: "Evion Malabar Coast Hub",
+    name: "EVION Malabar Coast Hub",
     city: "Kozhikode",
     coords: { x: 32, y: 36 },
     power: "120kW DC",
@@ -63,7 +63,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "thrissur-nh544",
-    name: "Evion Mannuthy Superhub",
+    name: "EVION Mannuthy Superhub",
     city: "Thrissur",
     coords: { x: 46, y: 46 },
     power: "180kW DC",
@@ -73,7 +73,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "alappuzha-nh66",
-    name: "Evion Cherthala Waypoint",
+    name: "EVION Cherthala Waypoint",
     city: "Alappuzha",
     coords: { x: 46, y: 64 },
     power: "120kW DC",
@@ -83,7 +83,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "munnar-highlands",
-    name: "Evion Tea Highlands Hub",
+    name: "EVION Tea Highlands Hub",
     city: "Munnar",
     coords: { x: 65, y: 52 },
     power: "60kW DC + 22kW AC",
@@ -93,7 +93,7 @@ const KERALA_STATIONS: Station[] = [
   },
   {
     id: "wayanad-foothills",
-    name: "Evion Wayanad Forest Gateway",
+    name: "EVION Wayanad Forest Gateway",
     city: "Wayanad",
     coords: { x: 38, y: 24 },
     power: "120kW DC",
@@ -157,7 +157,7 @@ export default function KeralaInteractiveMap({
                       : "opacity-0 translate-y-full blur-[6px]"
                     }`}
                 >
-                  Find an Evion Grid
+                  Find an EVION Grid
                 </span>
               </span>
 
@@ -256,7 +256,7 @@ export default function KeralaInteractiveMap({
             {/* Map Legend & Active Details */}
             <div className="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] text-white flex items-center space-x-2 border border-white/10 shadow-lg">
               <span className="w-2 h-2 rounded-full bg-[#00b4d8]" />
-              <span className="font-semibold">Evion DC Fast Hubs</span>
+              <span className="font-semibold">EVION DC Fast Hubs</span>
             </div>
         </div>
       </div>

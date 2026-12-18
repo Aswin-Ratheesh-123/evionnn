@@ -32,7 +32,7 @@ export default function ChargerProducts({ onOpenModal }: ChargerProductsProps) {
       ]
     },
     {
-      name: "Evion CityCharge 120kW / 60kW",
+      name: "EVION CityCharge 120kW / 60kW",
       category: "Commercial DC Fast Charger",
       badge: "Most Popular Franchise Model",
       tagline: "The workhorse of Kerala city plazas and highway pitstops.",
@@ -51,7 +51,7 @@ export default function ChargerProducts({ onOpenModal }: ChargerProductsProps) {
       ]
     },
     {
-      name: "Evion Destination AC 22kW Pro",
+      name: "EVION Destination AC 22kW Pro",
       category: "Smart Destination Wallbox",
       badge: "Hospitality & Eco-Resorts",
       tagline: "Premium overnight charging for Kerala’s luxury tourist retreats.",

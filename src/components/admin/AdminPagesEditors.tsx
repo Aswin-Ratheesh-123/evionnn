@@ -38,7 +38,7 @@ export function HomePageEditor({
   const addStation = () => {
     const newStation: GridStation = {
       id: `station_${Date.now()}`,
-      name: "Evion New Hub",
+      name: "EVION New Hub",
       city: "New City",
       highway: "NH-66 Corridor",
       power: "120kW DC",
@@ -47,6 +47,8 @@ export function HomePageEditor({
       mapQuery: "Kochi, Kerala",
       lat: 10.0,
       lng: 76.3,
+      status: "UPCOMING",
+      openingMonth: "Q2 2027",
     };
     updateHome({
       findEvion: {
@@ -145,6 +147,20 @@ export function HomePageEditor({
               value={home.whyEvion.link2Label}
               onChange={(v) =>
                 updateHome({ whyEvion: { ...home.whyEvion, link2Label: v } })
+              }
+            />
+            <TextField
+              label="Why EVION Link 3"
+              value={home.whyEvion.link3Label || ""}
+              onChange={(v) =>
+                updateHome({ whyEvion: { ...home.whyEvion, link3Label: v } })
+              }
+            />
+            <TextField
+              label="Why EVION Link 4"
+              value={home.whyEvion.link4Label || ""}
+              onChange={(v) =>
+                updateHome({ whyEvion: { ...home.whyEvion, link4Label: v } })
               }
             />
             <ImagePickerField
@@ -286,6 +302,22 @@ export function HomePageEditor({
               onUploaded={onAssetUploaded}
             />
           </div>
+
+          <div className="p-4 rounded-xl bg-[#f8fbfd] border border-neutral-200 space-y-3 md:col-span-2">
+            <div className="text-xs font-bold uppercase text-[#06283d]">Card 5 (Full-Width Easy To Find Banner)</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <TextField
+                label="Title"
+                value={home.mosaic.card5Title || "Easy to find"}
+                onChange={(v) => updateHome({ mosaic: { ...home.mosaic, card5Title: v } })}
+              />
+              <TextField
+                label="Subtitle"
+                value={home.mosaic.card5Subtitle || "Every station on Google Maps and in the EVION app."}
+                onChange={(v) => updateHome({ mosaic: { ...home.mosaic, card5Subtitle: v } })}
+              />
+            </div>
+          </div>
         </div>
       </SectionCard>
 
@@ -376,6 +408,36 @@ export function HomePageEditor({
                   onChange={(v) => {
                     const next = [...home.findEvion.stations];
                     next[idx] = { ...st, address: v };
+                    updateHome({ findEvion: { ...home.findEvion, stations: next } });
+                  }}
+                />
+                <label className="block space-y-1">
+                  <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-neutral-600">
+                    Station Status
+                  </span>
+                  <select
+                    value={st.status || "UPCOMING"}
+                    onChange={(e) => {
+                      const next = [...home.findEvion.stations];
+                      next[idx] = {
+                        ...st,
+                        status: e.target.value as "LIVE" | "UPCOMING",
+                      };
+                      updateHome({ findEvion: { ...home.findEvion, stations: next } });
+                    }}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8fbfd] border border-neutral-200 text-sm text-neutral-800 focus:bg-white focus:outline-none focus:border-[#00b4d8] focus:ring-2 focus:ring-[#00b4d8]/15 transition-all"
+                  >
+                    <option value="UPCOMING">UPCOMING</option>
+                    <option value="LIVE">LIVE</option>
+                  </select>
+                </label>
+                <TextField
+                  label="Opening Month"
+                  value={st.openingMonth || ""}
+                  placeholder="e.g. April 2027"
+                  onChange={(v) => {
+                    const next = [...home.findEvion.stations];
+                    next[idx] = { ...st, openingMonth: v };
                     updateHome({ findEvion: { ...home.findEvion, stations: next } });
                   }}
                 />
@@ -547,8 +609,23 @@ export function HomePageEditor({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {home.waysToCharge.modes.map((mode, idx) => (
             <div key={mode.id} className="p-4 rounded-xl bg-[#f8fbfd] border border-neutral-200 space-y-3">
-              <div className="font-bold text-xs uppercase text-[#0086a8]">
-                Mode {mode.numeral} ({mode.id.toUpperCase()})
+              <div className="font-bold text-xs uppercase text-[#0086a8] flex items-center justify-between gap-2">
+                <span>
+                  Mode {mode.numeral} ({mode.id.toUpperCase()})
+                </span>
+                <label className="inline-flex items-center gap-1.5 font-sans font-bold text-[11px] text-neutral-700 normal-case cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(mode.comingSoon)}
+                    onChange={(e) => {
+                      const next = [...home.waysToCharge.modes];
+                      next[idx] = { ...mode, comingSoon: e.target.checked };
+                      updateHome({ waysToCharge: { ...home.waysToCharge, modes: next } });
+                    }}
+                    className="rounded border-neutral-300 text-[#00b4d8] focus:ring-[#00b4d8]"
+                  />
+                  Coming soon
+                </label>
               </div>
               <TextField
                 label="Tab Label"

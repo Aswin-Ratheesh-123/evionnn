@@ -15,17 +15,25 @@ import {
   Building2,
   Clock,
   Send,
-  Zap,
   Percent,
   IndianRupee,
+  Plus,
+  Minus,
+  Layers,
 } from "lucide-react";
 import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import RoiCalculator, { RoiModel } from "@/components/RoiCalculator";
 import FloatingHeader from "@/components/FloatingHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { useSiteContent } from "@/components/SiteContentProvider";
 import { observeScrollReveals } from "@/lib/scrollReveal";
+import { DEFAULT_SITE_CONTENT } from "@/lib/siteContentSchema";
+
+function formatInr(amount: number): string {
+  return `₹${amount.toLocaleString("en-IN")}`;
+}
 
 type ModelTab = "cards" | "matrix" | "roles";
 type DocCategory = "All" | "KYC" | "Site & Power" | "Bank Loan" | "Agreement";
@@ -40,6 +48,8 @@ const SBI_ICON_MAP = {
 const STEP_ICON_MAP = {
   Phone,
   Building2,
+  MapPin,
+  FileCheck2,
   Wrench,
   CheckCircle2,
 };
@@ -50,10 +60,18 @@ export default function FranchisePage() {
   const MODELS = franchise.models;
   const PARTNER_STEPS = franchise.steps;
   const DOCUMENTS = franchise.documents;
+  const investmentBreakdown = franchise.investmentBreakdown?.length
+    ? franchise.investmentBreakdown
+    : (DEFAULT_SITE_CONTENT.franchise.investmentBreakdown ?? []);
+  const franchiseFaqs = franchise.faqs?.length
+    ? franchise.faqs
+    : (DEFAULT_SITE_CONTENT.franchise.faqs ?? []);
 
   const [activeTab, setActiveTab] = useState<ModelTab>("cards");
   const [selectedModel, setSelectedModel] = useState<string>(MODELS[0]?.id || "FICO");
   const [docFilter, setDocFilter] = useState<DocCategory>("All");
+  const [breakdownWithTx, setBreakdownWithTx] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   // Enquiry Form State matching Spec Section 8
   const [fullName, setFullName] = useState("");
@@ -61,7 +79,9 @@ export default function FranchisePage() {
   const [otpSent, setOtpSent] = useState(false);
   const [otpVerified, setOtpVerified] = useState(false);
   const [email, setEmail] = useState("");
-  const [district, setDistrict] = useState("Kochi / Ernakulam");
+  const [district, setDistrict] = useState(
+    franchise.applyDistricts[0] || "Malappuram (First Launch Phase)"
+  );
   const [customDistrict, setCustomDistrict] = useState("");
   const [interest, setInterest] = useState("FICO");
   const [investmentRange, setInvestmentRange] = useState("₹15–25 L");
@@ -147,9 +167,14 @@ export default function FranchisePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 reveal-left">
-              <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
+              <div
+                className="inline-block bg-[#06283d]/80 text-white font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-2 shadow-md"
+                style={{
+                  clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
+                }}
+              >
                 {franchise.heroEyebrow}
-              </span>
+              </div>
               <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98]">
                 {franchise.heroTitleMain}{" "}
                 <span className="text-white block sm:inline">
@@ -175,7 +200,11 @@ export default function FranchisePage() {
             </div>
 
             {/* Open Unboxed Editorial Stat Strip */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-y border-white/25 py-4 reveal-right fade-delay-1">
+            <div
+              className={`lg:col-span-5 grid grid-cols-1 ${
+                franchise.heroStats.length <= 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+              } divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-y border-white/25 py-4 reveal-right fade-delay-1`}
+            >
               {franchise.heroStats.map((stat) => (
                 <div key={stat.val} className="px-4 py-2 sm:py-1 text-left sm:text-center flex flex-col justify-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-white leading-none">
@@ -201,83 +230,205 @@ export default function FranchisePage() {
       {/* Main Content Container */}
       <main className="bg-[#f1f6fa]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
-          {/* 2B. Powered by EVION & SBI EV Mitra Scheme */}
-          <section id="sbi-ev-mitra" className="space-y-8 sm:space-y-10 pt-2">
-            {/* Left-Aligned Header & Story */}
-            <div className="max-w-3xl text-left space-y-4 reveal-left">
-              <div
-                className="inline-block bg-[#06283d] text-[#7ee3ce] font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-md"
-                style={{
-                  clipPath: "polygon(3% 0, 100% 0, 97% 100%, 0 100%)",
-                }}
-              >
-                {franchise.sbiMitra.badge}
-              </div>
+          {/* 2B. Powered by EVION & SBI EV Mitra Scheme (High-Contrast Navy × Cyan Architectural Spotlight) */}
+          <section id="sbi-ev-mitra" className="pt-2">
+            <TornPaperCard
+              variant={2}
+              borderPadding="p-2 sm:p-3"
+              outerBgClassName="bg-[#7ee3ce]"
+              innerBgClassName="bg-[#06283d]"
+              shadowClassName="drop-shadow-[0_22px_48px_rgba(6,40,61,0.28)]"
+            >
+              <div className="px-5 py-8 sm:px-10 sm:py-12 relative overflow-hidden text-white">
+                {/* Diagonal Cardstock Light Fold + Cyan/Mint Radial Glows */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none opacity-35"
+                  style={{
+                    background:
+                      "linear-gradient(125deg, transparent 36%, rgba(0,180,216,0.16) 44%, rgba(126,227,206,0.14) 46%, transparent 54%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#00b4d8]/20 blur-3xl pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[#7ee3ce]/15 blur-3xl pointer-events-none"
+                />
 
-              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.25rem] uppercase tracking-tight text-neutral-800 leading-[0.96]">
-                {franchise.sbiMitra.titleMain}
-                <span className="text-[#00b4d8] block mt-1">
-                  {franchise.sbiMitra.titleHighlight}
-                </span>
-              </h2>
-
-              <div className="w-16 h-1.5 bg-[#00b4d8] reveal-line" />
-
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-2xl text-justify pt-1">
-                {franchise.sbiMitra.description}
-              </p>
-            </div>
-
-            {/* Full-Width 4-Card Papercut Financing Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
-              {franchise.sbiMitra.highlights.map((item, idx) => {
-                const FeatureIcon = SBI_ICON_MAP[item.icon] || Percent;
-                return (
-                  <TornPaperCard
-                    key={item.title}
-                    variant={item.variant}
-                    borderPadding="p-1.5 sm:p-2"
-                    outerBgClassName={item.outerBg}
-                    innerBgClassName="bg-white"
-                    shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.12)]"
-                    className={`group transition-transform duration-300 hover:-translate-y-1.5 ${idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right"} fade-delay-${Math.min(4, idx + 1)}`}
-                  >
-                    <div className="px-5 py-7 sm:py-8 flex-1 flex flex-col items-center justify-center text-center gap-3.5">
-                      <div className="relative w-12 h-11 mx-auto">
-                        <div className="absolute bottom-0 right-0 w-10 h-10 rounded-full border-2 border-[#052436] bg-[#052436]" />
-                        <div className="relative w-10 h-10 rounded-full border-2 border-[#052436] bg-[#00b4d8] flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
-                          <FeatureIcon className="w-4 h-4 text-white" strokeWidth={2.4} />
-                        </div>
+                {/* Top Co-Brand Bar: Layered Papercut EVION × SBI Lockup + Flagship Ribbon */}
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-white/15 relative z-10 reveal-left">
+                  <div className="relative inline-block w-fit max-w-full group">
+                    {/* Mint Cardstock Offset Shadow Sheet */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-1 translate-y-1 bg-[#7ee3ce] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+                      style={{
+                        clipPath: "polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%)",
+                      }}
+                    />
+                    {/* Crisp Slanted Paper Front Plaque */}
+                    <div
+                      className="relative inline-flex items-center gap-3.5 sm:gap-5 bg-white px-5 sm:px-7 py-3 sm:py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
+                      style={{
+                        clipPath: "polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%)",
+                      }}
+                    >
+                      <Image
+                        src={content.brand.logoDarkUrl || "/images/evion-logo.png"}
+                        alt="EVION Charging"
+                        width={150}
+                        height={32}
+                        className="h-5 sm:h-[22px] w-auto object-contain"
+                        style={{ width: "auto" }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="w-6 h-6 rounded-full bg-[#e6f7fc] border border-[#00b4d8]/35 text-[#0077b6] font-sans font-black text-xs flex items-center justify-center shrink-0"
+                      >
+                        ×
+                      </span>
+                      <div
+                        className="inline-flex items-center gap-2 shrink-0"
+                        aria-label="SBI State Bank of India"
+                      >
+                        <svg
+                          viewBox="0 0 32 32"
+                          className="w-6 h-6 sm:w-[26px] sm:h-[26px] shrink-0"
+                          role="img"
+                          aria-label="SBI Logo"
+                        >
+                          <circle cx="16" cy="16" r="15" fill="#00b5ef" />
+                          <circle cx="16" cy="16" r="4.3" fill="#ffffff" />
+                          <rect x="14.5" y="19" width="3" height="12.2" fill="#ffffff" />
+                        </svg>
+                        <span className="font-sans font-black text-lg sm:text-[1.45rem] tracking-tight text-[#1c237e] leading-none">
+                          SBI
+                        </span>
                       </div>
-
-                      <div className="font-display font-black text-2xl sm:text-[1.75rem] uppercase tracking-tight text-neutral-800 leading-none">
-                        {item.title}
-                      </div>
-
-                      <div className="w-8 h-0.5 bg-[#00b4d8]/45 mx-auto" />
-
-                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-[210px] mx-auto">
-                        {item.desc}
-                      </p>
                     </div>
-                  </TornPaperCard>
-                );
-              })}
-            </div>
+                  </div>
 
-            {/* Centered Contact Us CTA */}
-            <div className="flex justify-center pt-1 reveal-zoom fade-delay-2">
-              <Link href="/contact" className="inline-flex">
-                <PaperCutBox
-                  as="span"
-                  fillColor="#00b4d8"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 text-white font-display font-black text-sm uppercase tracking-wider hover:brightness-110 cursor-pointer"
-                >
-                  <span>{franchise.sbiMitra.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </PaperCutBox>
-              </Link>
-            </div>
+                  <div
+                    className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2.5 shadow-lg w-fit"
+                    style={{
+                      clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
+                    }}
+                  >
+                    {franchise.sbiMitra.badge}
+                  </div>
+                </div>
+
+                {/* Main 12-Column Asymmetric Editorial Split */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-8 sm:pt-10 relative z-10">
+                  {/* Left 5 Cols: Headline, Narrative & Prominent CTA */}
+                  <div className="lg:col-span-5 text-left space-y-5 reveal-left">
+                    <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.35rem] uppercase tracking-tight text-white leading-[0.95]">
+                      {franchise.sbiMitra.titleMain}
+                      <span className="text-[#7ee3ce] block mt-1.5">
+                        {franchise.sbiMitra.titleHighlight}
+                      </span>
+                    </h2>
+
+                    <div className="w-20 h-1.5 bg-[#00b4d8] reveal-line" />
+
+                    <p className="text-sm sm:text-base text-white/85 leading-relaxed text-justify">
+                      {franchise.sbiMitra.description}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-4">
+                      <Link href="/contact" className="inline-flex">
+                        <PaperCutBox
+                          as="span"
+                          fillColor="#00b4d8"
+                          className="group inline-flex items-center gap-2.5 px-7 py-3.5 text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] hover:brightness-110 cursor-pointer shadow-xl"
+                        >
+                          <span>{franchise.sbiMitra.ctaLabel}</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </PaperCutBox>
+                      </Link>
+                      <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[#7ee3ce]">
+                        Priority Franchise Desk
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right 7 Cols: Checkerboard Staggered 2x2 Financing Showcase */}
+                  <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 items-start">
+                    {franchise.sbiMitra.highlights.map((item, idx) => {
+                      const FeatureIcon = SBI_ICON_MAP[item.icon] || Percent;
+                      const isDarkTile = idx === 1 || idx === 2;
+                      const isStaggered = idx === 1 || idx === 3;
+                      return (
+                        <TornPaperCard
+                          key={item.title}
+                          variant={item.variant}
+                          borderPadding="p-1.5"
+                          outerBgClassName={isDarkTile ? "bg-[#00b4d8]" : "bg-[#7ee3ce]"}
+                          innerBgClassName={isDarkTile ? "bg-[#0a3652]" : "bg-white"}
+                          shadowClassName="drop-shadow-[0_14px_28px_rgba(0,0,0,0.28)]"
+                          className={`group transition-transform duration-300 hover:-translate-y-1.5 ${
+                            isStaggered ? "sm:mt-5" : ""
+                          } ${idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right"} fade-delay-${Math.min(4, idx + 1)}`}
+                        >
+                          <div className="px-5 py-6 sm:py-7 flex-1 flex flex-col justify-between gap-4 text-left relative">
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="relative w-11 h-10 shrink-0">
+                                <div
+                                  className={`absolute bottom-0 right-0 w-9 h-9 rounded-full ${
+                                    isDarkTile ? "bg-[#7ee3ce]" : "bg-[#06283d]"
+                                  }`}
+                                />
+                                <div
+                                  className={`relative w-9 h-9 rounded-full border-2 bg-[#00b4d8] text-white flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 ${
+                                    isDarkTile ? "border-[#7ee3ce]" : "border-[#06283d]"
+                                  }`}
+                                >
+                                  <FeatureIcon className="w-4 h-4" strokeWidth={2.4} />
+                                </div>
+                              </div>
+
+                              <span
+                                className={`font-display font-black text-3xl leading-none select-none ${
+                                  isDarkTile ? "text-white/15" : "text-[#06283d]/10"
+                                }`}
+                              >
+                                0{idx + 1}
+                              </span>
+                            </div>
+
+                            <div className="space-y-1.5">
+                              <div
+                                className={`font-display font-black text-2xl sm:text-[1.8rem] uppercase tracking-tight leading-none ${
+                                  isDarkTile ? "text-[#7ee3ce]" : "text-[#06283d]"
+                                }`}
+                              >
+                                {item.title}
+                              </div>
+                              <p
+                                className={`text-xs sm:text-sm leading-relaxed ${
+                                  isDarkTile ? "text-white/85" : "text-neutral-600"
+                                }`}
+                              >
+                                {item.desc}
+                              </p>
+                            </div>
+                          </div>
+                        </TornPaperCard>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Compliance Small Print */}
+                <div className="border-t border-white/15 pt-4 mt-8 relative z-10 text-[11px] sm:text-xs text-white/75 font-sans">
+                  {franchise.sbiMitra.smallPrint ||
+                    "Rates and terms are set by SBI and can change. Loan approval is at the bank's discretion."}
+                </div>
+              </div>
+            </TornPaperCard>
           </section>
 
           {/* 3. Partnership Models & Compact Switcher */}
@@ -296,7 +447,7 @@ export default function FranchisePage() {
               <div className="inline-flex w-fit max-w-full self-start md:self-auto border border-neutral-300 bg-white shadow-xs">
                 {(
                   [
-                    { id: "cards", label: "4 Models" },
+                    { id: "cards", label: `${MODELS.length} Models` },
                     { id: "matrix", label: "Full Matrix" },
                     { id: "roles", label: "EVION vs Partner" },
                   ] as const
@@ -316,11 +467,16 @@ export default function FranchisePage() {
               </div>
             </div>
 
-            {/* Tab 1: Compact 4-Card Papercut View */}
+            {/* Tab 1: Compact Card Papercut View */}
             {activeTab === "cards" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 ${
+                  MODELS.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+                } gap-4 sm:gap-5 items-stretch`}
+              >
                 {MODELS.map((m) => {
                   const isSelected = selectedModel === m.id;
+                  const isCoco = m.id === "COCO";
                   return (
                     <TornPaperCard
                       key={m.id}
@@ -335,7 +491,7 @@ export default function FranchisePage() {
                         onClick={() => setSelectedModel(m.id)}
                         className="p-4 sm:p-5 flex-1 flex flex-col justify-between cursor-pointer space-y-4"
                       >
-                        <div className="space-y-2.5">
+                        <div className="space-y-3">
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-display font-black text-2xl text-neutral-800 uppercase">
                               {m.title}
@@ -360,22 +516,64 @@ export default function FranchisePage() {
                               <span className="font-bold text-neutral-700 text-right">{m.whoOwns}</span>
                             </div>
                             <div className="flex justify-between gap-2">
-                              <span className="text-neutral-400">Share:</span>
-                              <span className="font-bold text-[#0077b6] text-right">{m.share}</span>
+                              <span className="text-neutral-400">Runs:</span>
+                              <span className="font-bold text-neutral-700 text-right">{m.whoRuns}</span>
                             </div>
-                            <div className="flex justify-between gap-2">
-                              <span className="text-neutral-400">Y1 Return*:</span>
-                              <span className="font-black text-neutral-800 text-right">{m.year1Return}</span>
-                            </div>
-                            <div className="flex justify-between gap-2">
-                              <span className="text-neutral-400">Payback*:</span>
-                              <span className="font-semibold text-neutral-700 text-right">{m.payback}</span>
-                            </div>
+                            {!isCoco && (
+                              <div className="flex justify-between gap-2">
+                                <span className="text-neutral-400">Share:</span>
+                                <span className="font-bold text-[#0077b6] text-right">{m.share}</span>
+                              </div>
+                            )}
                           </div>
 
-                          <div className="p-2 bg-[#f1f6fa] text-[11px] text-neutral-600">
-                            <strong className="text-neutral-700">Capex:</strong> {m.investment}
-                          </div>
+                          {isCoco ? (
+                            <div className="p-3 bg-[#f1f6fa] border-l-4 border-[#00b4d8] text-xs sm:text-sm font-medium text-neutral-700 leading-relaxed">
+                              {m.bestFor}
+                            </div>
+                          ) : m.tiers && m.tiers.length > 0 ? (
+                            <div className="space-y-2 pt-1">
+                              {m.tiers.map((tier) => (
+                                <div
+                                  key={tier.label}
+                                  className="p-2.5 bg-[#f1f6fa] border border-neutral-200/70 space-y-1 text-[11px]"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="font-bold uppercase tracking-wider text-neutral-500 text-[10px]">
+                                      {tier.label}
+                                    </span>
+                                    <span className="font-black text-neutral-800">
+                                      {tier.investment}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center justify-between gap-2 text-neutral-600">
+                                    <span>
+                                      Y1 Return*:{" "}
+                                      <strong className="text-[#0077b6] font-black">
+                                        {tier.year1Return}
+                                      </strong>
+                                    </span>
+                                    <span>
+                                      Payback*:{" "}
+                                      <strong className="text-neutral-800 font-semibold">
+                                        {tier.payback}
+                                      </strong>
+                                    </span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="p-2 bg-[#f1f6fa] text-[11px] text-neutral-600 space-y-1">
+                              <div>
+                                <strong className="text-neutral-700">Capex:</strong> {m.investment}
+                              </div>
+                              <div>
+                                <strong className="text-neutral-700">Y1 Return*:</strong> {m.year1Return} •{" "}
+                                <strong className="text-neutral-700">Payback*:</strong> {m.payback}
+                              </div>
+                            </div>
+                          )}
                         </div>
 
                         <div className="pt-2">
@@ -383,14 +581,14 @@ export default function FranchisePage() {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              scrollToApply(m.id === "COCO" ? "FICO" : m.id);
+                              scrollToApply(isCoco ? "Host a charger at my property" : m.id);
                             }}
                             className={`w-full py-2 text-xs font-display font-black uppercase tracking-wider transition-colors cursor-pointer ${isSelected
                               ? "bg-[#00b4d8] text-white"
                               : "bg-neutral-100 text-neutral-700 hover:bg-[#00b4d8] hover:text-white"
                               }`}
                           >
-                            {m.id === "COCO" ? "Enquire Site Lease" : `Choose ${m.id}`}
+                            {isCoco ? "Enquire Site Lease" : `Choose ${m.id}`}
                           </button>
                         </div>
                       </div>
@@ -398,6 +596,12 @@ export default function FranchisePage() {
                   );
                 })}
               </div>
+            )}
+
+            {activeTab === "cards" && (
+              <p className="text-[11px] sm:text-xs text-neutral-500 italic pt-1">
+                *Returns are Year-1 estimates after tax, at 6 vehicles a day, with a loan at 8%.
+              </p>
             )}
 
             {/* Tab 2: Full Comparison Matrix */}
@@ -410,34 +614,31 @@ export default function FranchisePage() {
                 shadowClassName="drop-shadow-[0_10px_22px_rgba(0,0,0,0.08)]"
               >
                 <div className="overflow-x-auto p-3 sm:p-5">
-                  <table className="w-full text-left text-xs border-collapse min-w-[640px]">
+                  <table className="w-full text-left text-xs border-collapse min-w-[600px]">
                     <thead>
                       <tr className="bg-[#f1f6fa] text-neutral-700 font-display uppercase text-sm border-b-2 border-[#00b4d8]">
                         <th className="p-3">Item</th>
                         <th className="p-3">FICO</th>
                         <th className="p-3">FICO-JV (70:30)</th>
-                        <th className="p-3">I-COCO</th>
                         <th className="p-3">COCO</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-neutral-200">
                       {[
-                        ["Full name", "Franchise Invested, Company Operated", "FICO joint venture", "Invest in Company Owned, Company Operated", "Company Owned, Company Operated"],
-                        ["Who invests", "Franchisee, 100%", "Investor 70%, EVION 30%", "Pooled investors", "EVION"],
-                        ["Who owns the station", "Franchisee", "Investor and EVION", "EVION", "EVION"],
-                        ["Who runs it", "EVION", "EVION", "EVION", "EVION"],
-                        ["Your investment", "₹21.66 L (₹28.16 L with transformer)", "₹15.16 L (₹19.71 L with transformer)", "As per scheme", "—"],
-                        ["Your share", "80% of station profit", "56% of station profit", "As per scheme", "—"],
-                        ["Year-1 return, after tax*", "11.8%", "13.2%", "Min. 10% in Year 1", "—"],
-                        ["Payback, after tax*", "4 years 9 months", "4 years 7 months", "As per scheme", "—"],
-                        ["Best for", "Investors with own land or a site", "Investors who want EVION to co-invest", "Smaller investors; large hubs", "EVION's flagship sites"],
+                        ["Full name", "Franchise Invested, Company Operated", "FICO Joint Venture", "Company Owned, Company Operated"],
+                        ["Who invests", "Franchisee, 100%", "Investor 70%, EVION 30%", "EVION"],
+                        ["Who owns the station", "Franchisee", "Investor and EVION", "EVION"],
+                        ["Who runs it", "EVION", "EVION", "EVION"],
+                        ["Without transformer", "₹17.5 L • 15.7% Y1 return • 4 years 1 month", "₹12.25 L • 17.2% Y1 return • 3 years 11 months", "EVION's own stations"],
+                        ["With transformer", "₹24.0 L • 8.6% Y1 return • 5 years 5 months", "₹16.80 L • 10.0% Y1 return • 5 years 2 months", "EVION's own stations"],
+                        ["Your share", "80% of station profit", "56% of station profit", "Site lease model"],
+                        ["Best for", "Investors with own land or a site", "Investors who want EVION to co-invest", "EVION's own stations. Have land on a good road? Lease it to us."],
                       ].map((row) => (
                         <tr key={row[0]} className="hover:bg-[#f8fbfd]">
                           <td className="p-3 font-bold text-neutral-800">{row[0]}</td>
                           <td className="p-3 text-neutral-600">{row[1]}</td>
                           <td className="p-3 text-neutral-600">{row[2]}</td>
                           <td className="p-3 text-neutral-600">{row[3]}</td>
-                          <td className="p-3 text-neutral-600">{row[4]}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -498,6 +699,268 @@ export default function FranchisePage() {
             )}
           </section>
 
+          {/* 3B. FICO Investment Breakdown */}
+          {investmentBreakdown.length > 0 && (
+            <section id="investment-breakdown" className="space-y-6 reveal-up">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
+                <div>
+                  <span className="font-sans font-bold text-xs uppercase tracking-[0.2em] text-[#0096c7] block mb-1">
+                    CAPEX TRANSPARENCY • 120 KW FICO STATION
+                  </span>
+                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#06283d] uppercase tracking-tight">
+                    INVESTMENT BREAKDOWN
+                  </h2>
+                  <p className="text-sm text-neutral-600 mt-1 max-w-2xl">
+                    Itemized turnkey setup cost for a 120 kW dual-gun station — compare
+                    without transformer vs. with a dedicated transformer.
+                  </p>
+                </div>
+
+                {/* Papercut Toggle for Mobile & Highlighting on Desktop */}
+                <div className="inline-flex items-center gap-2.5 self-start">
+                  <button
+                    type="button"
+                    onClick={() => setBreakdownWithTx(false)}
+                    className="cursor-pointer"
+                  >
+                    <PaperCutBox
+                      as="span"
+                      fillColor={!breakdownWithTx ? "#06283d" : "#ffffff"}
+                      deckleColor={!breakdownWithTx ? "rgba(255,255,255,0.95)" : "#cbd5e1"}
+                      className={`px-4 py-2.5 font-sans font-bold text-[11px] uppercase tracking-wider transition-all ${
+                        !breakdownWithTx
+                          ? "text-white"
+                          : "text-neutral-600 hover:text-[#06283d]"
+                      }`}
+                    >
+                      Without Transformer
+                    </PaperCutBox>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBreakdownWithTx(true)}
+                    className="cursor-pointer"
+                  >
+                    <PaperCutBox
+                      as="span"
+                      fillColor={breakdownWithTx ? "#00b4d8" : "#ffffff"}
+                      deckleColor={breakdownWithTx ? "rgba(255,255,255,0.95)" : "#cbd5e1"}
+                      className={`px-4 py-2.5 font-sans font-bold text-[11px] uppercase tracking-wider transition-all ${
+                        breakdownWithTx
+                          ? "text-white"
+                          : "text-neutral-600 hover:text-[#06283d]"
+                      }`}
+                    >
+                      With Transformer
+                    </PaperCutBox>
+                  </button>
+                </div>
+              </div>
+
+              <TornPaperCard
+                variant={2}
+                borderPadding="p-2 sm:p-2.5"
+                outerBgClassName="bg-[#00b4d8]"
+                innerBgClassName="bg-white"
+                shadowClassName="drop-shadow-[0_14px_30px_rgba(6,40,61,0.12)]"
+                disableHoverScale
+              >
+                <div className="px-3.5 py-4 sm:px-6 sm:py-6 space-y-4">
+                  {/* Desktop Comparison Table Container (Simple Papercut) */}
+                  <TornPaperCard
+                    variant={4}
+                    borderPadding="p-1"
+                    outerBgClassName="bg-[#dcebf4]"
+                    innerBgClassName="bg-white"
+                    shadowClassName="drop-shadow-[0_4px_10px_rgba(6,40,61,0.06)]"
+                    className="hidden md:block"
+                    disableHoverScale
+                  >
+                    <div className="p-2.5 sm:p-3.5 overflow-x-auto">
+                      <table className="w-full text-left border-collapse">
+                        <thead>
+                          <tr className="bg-[#06283d] text-white font-sans text-xs uppercase tracking-wider">
+                            <th className="py-4 px-6 font-bold">Particulars</th>
+                            <th
+                              className={`py-4 px-6 font-bold text-right transition-colors ${
+                                !breakdownWithTx ? "bg-[#0b3b59] text-[#7ee3ce]" : "text-white/80"
+                              }`}
+                            >
+                              Without Transformer
+                            </th>
+                            <th
+                              className={`py-4 px-6 font-bold text-right transition-colors ${
+                                breakdownWithTx ? "bg-[#0096c7] text-white" : "text-white/80"
+                              }`}
+                            >
+                              With Transformer
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-neutral-100 text-sm">
+                          {investmentBreakdown.map((row, idx) => (
+                            <tr
+                              key={row.item}
+                              className={idx % 2 === 1 ? "bg-[#f8fbfd]" : "bg-white"}
+                            >
+                              <td className="py-4 px-6">
+                                <p className="font-sans font-bold text-[#06283d]">{row.item}</p>
+                                {row.note && (
+                                  <p className="text-xs text-neutral-500 mt-0.5">{row.note}</p>
+                                )}
+                              </td>
+                              <td
+                                className={`py-4 px-6 text-right font-sans font-extrabold tabular-nums ${
+                                  !breakdownWithTx
+                                    ? "bg-[#00b4d8]/5 text-[#06283d]"
+                                    : "text-neutral-600"
+                                }`}
+                              >
+                                {formatInr(row.withoutTransformer)}
+                              </td>
+                              <td
+                                className={`py-4 px-6 text-right font-sans font-extrabold tabular-nums ${
+                                  breakdownWithTx
+                                    ? "bg-[#00b4d8]/10 text-[#06283d]"
+                                    : "text-neutral-600"
+                                }`}
+                              >
+                                {formatInr(row.withTransformer)}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                        <tfoot>
+                          <tr className="bg-[#06283d] text-white font-sans">
+                            <td className="py-4 px-6 font-extrabold uppercase tracking-wider text-xs sm:text-sm">
+                              Total Turnkey FICO Investment
+                            </td>
+                            <td
+                              className={`py-4 px-6 text-right font-display font-extrabold text-xl tabular-nums ${
+                                !breakdownWithTx ? "text-[#7ee3ce]" : "text-white/85"
+                              }`}
+                            >
+                              {formatInr(
+                                investmentBreakdown.reduce(
+                                  (sum, r) => sum + r.withoutTransformer,
+                                  0
+                                )
+                              )}
+                            </td>
+                            <td
+                              className={`py-4 px-6 text-right font-display font-extrabold text-xl tabular-nums ${
+                                breakdownWithTx ? "text-[#7ee3ce]" : "text-white/85"
+                              }`}
+                            >
+                              {formatInr(
+                                investmentBreakdown.reduce((sum, r) => sum + r.withTransformer, 0)
+                              )}
+                            </td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                  </TornPaperCard>
+
+                  {/* Mobile Single-Column Container (Simple Papercut) */}
+                  <TornPaperCard
+                    variant={1}
+                    borderPadding="p-1"
+                    outerBgClassName="bg-[#dcebf4]"
+                    innerBgClassName="bg-white"
+                    shadowClassName="drop-shadow-[0_4px_10px_rgba(6,40,61,0.06)]"
+                    className="md:hidden"
+                    disableHoverScale
+                  >
+                    <div className="p-2.5 divide-y divide-neutral-100">
+                      <div className="bg-[#06283d] text-white px-4 py-3 flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider">
+                        <span>Cost Component</span>
+                        <span className="text-[#7ee3ce]">
+                          {breakdownWithTx ? "With Transformer" : "Without Transformer"}
+                        </span>
+                      </div>
+                      {investmentBreakdown.map((row, idx) => (
+                        <div
+                          key={row.item}
+                          className={`px-3.5 py-3.5 flex items-start justify-between gap-3 ${
+                            idx % 2 === 1 ? "bg-[#f8fbfd]" : "bg-white"
+                          }`}
+                        >
+                          <div>
+                            <p className="font-sans font-bold text-sm text-[#06283d]">
+                              {row.item}
+                            </p>
+                            {row.note && (
+                              <p className="text-[11px] text-neutral-500 mt-0.5 leading-snug">
+                                {row.note}
+                              </p>
+                            )}
+                          </div>
+                          <span className="font-sans font-extrabold text-sm text-[#06283d] tabular-nums shrink-0">
+                            {formatInr(
+                              breakdownWithTx ? row.withTransformer : row.withoutTransformer
+                            )}
+                          </span>
+                        </div>
+                      ))}
+                      <div className="bg-[#06283d] text-white px-4 py-4 flex items-center justify-between">
+                        <span className="font-sans font-extrabold text-xs uppercase tracking-wider">
+                          Total FICO Outlay
+                        </span>
+                        <span className="font-display font-extrabold text-xl text-[#7ee3ce] tabular-nums">
+                          {formatInr(
+                            investmentBreakdown.reduce(
+                              (sum, r) =>
+                                sum +
+                                (breakdownWithTx ? r.withTransformer : r.withoutTransformer),
+                              0
+                            )
+                          )}
+                        </span>
+                      </div>
+                    </div>
+                  </TornPaperCard>
+
+                  {/* Footer Note & Quick Apply Container (Simple Papercut) */}
+                  <TornPaperCard
+                    variant={3}
+                    borderPadding="p-1"
+                    outerBgClassName="bg-[#d4e8f3]"
+                    innerBgClassName="bg-[#f8fbfd]"
+                    shadowClassName="drop-shadow-[0_4px_10px_rgba(6,40,61,0.05)]"
+                    disableHoverScale
+                  >
+                    <div className="px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-2.5 text-xs text-neutral-600">
+                        <Layers className="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5" />
+                        <p>
+                          <strong className="text-[#06283d]">FICO-JV (70:30 co-investment):</strong>{" "}
+                          Partner contribution starts at{" "}
+                          <strong className="text-[#06283d]">₹12.25 L</strong> without transformer
+                          or <strong className="text-[#06283d]">₹16.80 L</strong> with transformer.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => scrollToApply("FICO")}
+                        className="cursor-pointer shrink-0 self-start sm:self-auto"
+                      >
+                        <PaperCutBox
+                          as="span"
+                          fillColor="#06283d"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-sans font-extrabold uppercase tracking-wider text-white hover:brightness-110 transition-all"
+                        >
+                          <span>Enquire for 120 kW FICO</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </PaperCutBox>
+                      </button>
+                    </div>
+                  </TornPaperCard>
+                </div>
+              </TornPaperCard>
+            </section>
+          )}
+
           {/* 4. Interactive EVION ROI Calculator */}
           <RoiCalculator
             onApplyWithPlan={(roiModel: RoiModel) => scrollToApply(roiModel)}
@@ -539,8 +1002,12 @@ export default function FranchisePage() {
               </span>
             </div>
 
-            {/* 4-Step Paper-Cut Journey Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+            {/* Paper-Cut Journey Cards */}
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 ${
+                PARTNER_STEPS.length >= 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+              } gap-5 sm:gap-6 items-stretch`}
+            >
               {PARTNER_STEPS.map((st, idx) => {
                 const StepIcon = STEP_ICON_MAP[st.icon] || Phone;
                 const stepAnim =
@@ -588,7 +1055,7 @@ export default function FranchisePage() {
                       </div>
 
                       <div className="pt-3 border-t border-dashed border-neutral-200 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400">
-                        <span>Stage {idx + 1} / 4</span>
+                        <span>Stage {idx + 1} / {PARTNER_STEPS.length}</span>
                         {idx < PARTNER_STEPS.length - 1 ? (
                           <span className="inline-flex items-center gap-1 text-[#0086a8]">
                             Next <ArrowRight className="w-3 h-3" />
@@ -646,12 +1113,60 @@ export default function FranchisePage() {
                   </div>
                 ))}
               </div>
-
-              <p className="text-[11px] font-sans text-neutral-400 pt-1">
-                Final document list: [To be confirmed by EVION]
-              </p>
             </div>
           </section>
+
+          {/* 5C. Franchise Investor FAQs */}
+          {franchiseFaqs.length > 0 && (
+            <section id="franchise-faqs" className="space-y-6 reveal-up">
+              <div className="border-b border-neutral-200 pb-4">
+                <span className="font-sans font-bold text-xs uppercase tracking-[0.2em] text-[#0096c7] block mb-1">
+                  INVESTOR CLARITY • KEY QUESTIONS
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#06283d] uppercase tracking-tight">
+                  FRANCHISE FAQS
+                </h2>
+              </div>
+
+              <div className="bg-white border border-neutral-200 shadow-sm divide-y divide-neutral-200">
+                {franchiseFaqs.map((faq, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div key={faq.q} className="transition-colors">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#f8fbfd] transition-colors"
+                      >
+                        <span className="font-display font-bold text-base sm:text-lg text-[#06283d]">
+                          {faq.q}
+                        </span>
+                        <span
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isOpen
+                              ? "bg-[#00b4d8] text-white"
+                              : "bg-[#f1f6fa] text-[#06283d]"
+                          }`}
+                        >
+                          {isOpen ? (
+                            <Minus className="w-4 h-4" />
+                          ) : (
+                            <Plus className="w-4 h-4" />
+                          )}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="px-5 sm:px-7 pb-5 pt-0 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-4xl">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
           {/* 6. Partner Enquiry Form */}
           <section id="apply" className="pt-2 pb-4 reveal-zoom">
@@ -797,6 +1312,9 @@ export default function FranchisePage() {
                               ))}
                               <option value="Other">Other City / District</option>
                             </select>
+                            <p className="text-[10px] font-sans text-[#0077b6] font-semibold mt-1">
+                              All 14 districts covered. Malappuram and Kasaragod are in the first launch phase.
+                            </p>
                             {district === "Other" && (
                               <input
                                 type="text"
@@ -822,7 +1340,6 @@ export default function FranchisePage() {
                             >
                               <option value="FICO">FICO</option>
                               <option value="FICO-JV">FICO-JV</option>
-                              <option value="I-COCO">I-COCO</option>
                               <option value="Host a charger at my property">Host a charger at my property</option>
                               <option value="Fleet charging">Fleet charging</option>
                             </select>
@@ -977,6 +1494,13 @@ export default function FranchisePage() {
           </section>
         </div>
       </main>
+
+      {/* Torn Paper Edge Transition into White Footer */}
+      <div className="w-full bg-[#f1f6fa] leading-none -mb-[1px] pointer-events-none relative z-10">
+        <TornPaperEdge fillColor="#ffffff" heightClass="h-10 sm:h-14" />
+      </div>
+
+      <SiteFooter />
     </div>
   );
 }

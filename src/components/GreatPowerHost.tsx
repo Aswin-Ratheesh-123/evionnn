@@ -39,7 +39,7 @@ export default function GreatPowerHost({ onOpenCallbackModal }: GreatPowerHostPr
             {/* Right Col: Copy & Host CTA */}
             <div className="lg:col-span-6 space-y-6">
               <p className="text-sm sm:text-base md:text-lg text-neutral-300 font-light leading-relaxed">
-                Got a business space? Own commercial land along NH-66, NH-544, or in major Kerala towns? Host an Evion Public Fast Charger for zero hassle and earn guaranteed recurring returns on electricity dispensed. And the footfalls from thousands of premium electric car owners? Consider that a perk.
+                Got a business space? Own commercial land along NH-66, NH-544, or in major Kerala towns? Host an EVION Public Fast Charger for zero hassle and earn guaranteed recurring returns on electricity dispensed. And the footfalls from thousands of premium electric car owners? Consider that a perk.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">

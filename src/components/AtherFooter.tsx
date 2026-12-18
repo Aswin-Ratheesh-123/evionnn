@@ -62,7 +62,7 @@ export default function AtherFooter() {
             <ul className="space-y-2 text-[11px]">
               <li><a href="#network-showcase" className="hover:text-white transition-colors">EVION DC Dual Gun 180kW</a></li>
               <li><a href="#network-showcase" className="hover:text-white transition-colors">EVION DC Dual Gun 60kW</a></li>
-              <li><a href="#parking-ready" className="hover:text-white transition-colors">Evion Node™</a></li>
+              <li><a href="#parking-ready" className="hover:text-white transition-colors">EVION Node™</a></li>
               <li><a href="#network-showcase" className="hover:text-white transition-colors">CCS2 Dual Gun Fast Charger</a></li>
             </ul>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Calculator, ArrowRight, Info, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Calculator, ArrowRight, Info, ShieldCheck } from "lucide-react";
 import TornPaperCard from "@/components/TornPaperCard";
 import PaperCutBox from "@/components/PaperCutBox";
 import { useSiteContent } from "@/components/SiteContentProvider";
@@ -114,6 +114,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
 
   const projection = useMemo(() => {
     const ficoInvestment = transformerNeeded ? roi.ficoCapexTransformer : roi.ficoCapexBase;
+    const assets = ficoInvestment;
     const investment = model === "FICO-JV" ? ficoInvestment * roi.jvInvestorRatio : ficoInvestment;
     const partnerShare = model === "FICO-JV" ? roi.jvProfitShare : roi.ficoProfitShare;
     const loanRate = (roi.loanInterestRatePct || 8) / 100;
@@ -122,10 +123,14 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
     let paybackMonths: number | null = null;
     let year1Earnings = 0;
     let year1MonthlyRevenue = 0;
+    let year1MonthlyEbitda = 0;
+    let year1MonthlyDepreciation = 0;
+    let year1MonthlyLoan = 0;
+    let year1MonthlyTax = 0;
 
     const yearlyBars: YearProjection[] = [];
 
-    for (let y = 0; y < 7; y++) {
+    for (let y = 0; y < 10; y++) {
       const v = vehiclesPerDay + y;
       const t = tariff * Math.pow(1.03, y);
       const gridCost = 8 * Math.pow(1.03, y);
@@ -142,11 +147,21 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
         energySold * 0.3;
       const operatingCost = energySold * platformCharge + revenue * 0.035;
       const ebitda = revenue - directCost - operatingCost;
-      const monthlyPartnerEarnings =
-        (ebitda - (bankLoan ? (investment * loanRate) / 12 : 0)) * partnerShare;
+
+      // Exact financial model: deduct 10% p.a. asset depreciation & 8% loan interest before 25% tax
+      const monthlyDepreciation = (assets * 0.1) / 12;
+      const monthlyLoan = bankLoan ? (investment * loanRate) / 12 : 0;
+      const profitBeforeTax = ebitda - monthlyDepreciation - monthlyLoan;
+      const monthlyTax = profitBeforeTax > 0 ? profitBeforeTax * 0.25 : 0;
+      const profitAfterTax = profitBeforeTax - monthlyTax;
+      const monthlyPartnerEarnings = profitAfterTax * partnerShare;
 
       if (y === 0) {
         year1MonthlyRevenue = revenue;
+        year1MonthlyEbitda = ebitda;
+        year1MonthlyDepreciation = monthlyDepreciation;
+        year1MonthlyLoan = monthlyLoan;
+        year1MonthlyTax = monthlyTax;
         year1Earnings = monthlyPartnerEarnings * 12;
       }
 
@@ -158,42 +173,17 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
         }
       }
 
-      yearlyBars.push({
-        year: y + 1,
-        partnerEarnings: Math.max(0, Math.round(monthlyPartnerEarnings * 12)),
-        monthlyRevenue: Math.round(revenue),
-      });
-    }
-
-    // Continue checking months up to 120 if payback is past Year 7
-    if (paybackMonths === null) {
-      for (let y = 7; y < 10; y++) {
-        const v = vehiclesPerDay + y;
-        const t = tariff * Math.pow(1.03, y);
-        const gridCost = 8 * Math.pow(1.03, y);
-        const fixedCharge = 500 * Math.pow(1.02, y);
-        const platformCharge = 3 * Math.pow(1.02, y);
-        const energySold = v * kwhPerVehicle * 30;
-        const revenue = energySold * t;
-        const directCost =
-          energySold * gridCost + fixedCharge + revenue * 0.015 + energySold * 0.3;
-        const operatingCost = energySold * platformCharge + revenue * 0.035;
-        const ebitda = revenue - directCost - operatingCost;
-        const monthlyPartnerEarnings =
-          (ebitda - (bankLoan ? (investment * 0.08) / 12 : 0)) * partnerShare;
-
-        for (let m = 1; m <= 12; m++) {
-          const globalMonth = y * 12 + m;
-          cumulativeEarnings += monthlyPartnerEarnings;
-          if (paybackMonths === null && cumulativeEarnings >= investment) {
-            paybackMonths = globalMonth;
-          }
-        }
+      if (y < 7) {
+        yearlyBars.push({
+          year: y + 1,
+          partnerEarnings: Math.max(0, Math.round(monthlyPartnerEarnings * 12)),
+          monthlyRevenue: Math.round(revenue),
+        });
       }
     }
 
     const year1ReturnPct = (year1Earnings / investment) * 100;
-    const assuredFloor = investment * 0.1;
+    const assuredFloor = investment * ((roi.assuredFirst12MonthsPct || 10) / 100);
     const isAssuredActive = year1Earnings < assuredFloor;
     const year1Payout = Math.max(year1Earnings, assuredFloor);
     const maxBarEarnings = Math.max(
@@ -203,8 +193,13 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
     );
 
     return {
+      assets,
       investment: Math.round(investment),
       year1MonthlyRevenue: Math.round(year1MonthlyRevenue),
+      year1MonthlyEbitda: Math.round(year1MonthlyEbitda),
+      year1MonthlyDepreciation: Math.round(year1MonthlyDepreciation),
+      year1MonthlyLoan: Math.round(year1MonthlyLoan),
+      year1MonthlyTax: Math.round(year1MonthlyTax),
       year1MonthlyEarnings: Math.round(year1Earnings / 12),
       year1Earnings: Math.round(year1Earnings),
       year1ReturnPct: Number(year1ReturnPct.toFixed(1)),
@@ -214,7 +209,7 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
       yearlyBars,
       maxBarEarnings,
     };
-  }, [model, transformerNeeded, vehiclesPerDay, kwhPerVehicle, tariff, bankLoan]);
+  }, [model, transformerNeeded, vehiclesPerDay, kwhPerVehicle, tariff, bankLoan, roi]);
 
   const formatPayback = (months: number | null) => {
     if (months === null) return "120+ months";
@@ -387,6 +382,10 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                   <strong className="text-neutral-800">
                     ₹{(projection.investment / 100000).toFixed(2)} L
                   </strong>{" "}
+                  • Depreciable asset base:{" "}
+                  <strong className="text-neutral-800">
+                    ₹{(projection.assets / 100000).toFixed(2)} L
+                  </strong>{" "}
                   • Year-over-year growth assumes +1 vehicle/day &amp; +3% tariff escalation.
                 </span>
               </div>
@@ -399,11 +398,11 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 <div className="bg-[#00b4d8] text-white p-5 border-2 border-[#0096b7] shadow-sm transition-all duration-300">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-white/90">
-                      Year-1 Return
+                      Year-1 Return (After Tax)
                     </span>
                     {projection.isAssuredActive && (
                       <span className="px-2 py-0.5 bg-white text-[#0077b6] text-[10px] font-black uppercase">
-                        Paid 10%
+                        10% Floor Eligible
                       </span>
                     )}
                   </div>
@@ -412,12 +411,16 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                       {projection.year1ReturnPct}%
                     </span>
                   </div>
-                  <p className="text-xs text-white/90 mt-1">
-                    Year-1 payout:{" "}
+                  <p className="text-xs text-white/95 mt-1">
+                    Year-1 earnings:{" "}
                     <strong className="font-bold">
-                      ₹{projection.year1Payout.toLocaleString("en-IN")}
-                    </strong>{" "}
-                    {projection.isAssuredActive ? "(10% Assured Floor)" : "(Actual)"}
+                      ₹{projection.year1Earnings.toLocaleString("en-IN")}
+                    </strong>
+                    {projection.isAssuredActive && (
+                      <span className="block text-[11px] text-white/85 mt-0.5">
+                        10% Assured Floor payout: ₹{projection.year1Payout.toLocaleString("en-IN")}
+                      </span>
+                    )}
                   </p>
                 </div>
 
@@ -429,13 +432,13 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                     {formatPayback(projection.paybackMonths)}
                   </div>
                   <p className="text-xs text-neutral-500 mt-1">
-                    Capital recovered from cumulative partner earnings
+                    Capital recovered after 10% depreciation, 25% tax &amp; loan interest
                   </p>
                 </div>
               </div>
 
               {/* Compact Monthly Breakdown Row */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div className="p-3 bg-white border border-neutral-200">
                   <span className="text-[10px] font-sans uppercase text-neutral-400 block">
                     Y1 Monthly Revenue
@@ -446,18 +449,56 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                 </div>
                 <div className="p-3 bg-white border border-neutral-200">
                   <span className="text-[10px] font-sans uppercase text-neutral-400 block">
-                    Y1 Partner Earnings/mo
+                    Y1 Partner / Month
                   </span>
                   <span className="text-base font-black text-[#0077b6]">
                     ₹{projection.year1MonthlyEarnings.toLocaleString("en-IN")}
                   </span>
                 </div>
-                <div className="col-span-2 sm:col-span-1 p-3 bg-white border border-neutral-200 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#00b4d8] shrink-0" />
-                  <span className="text-[11px] font-semibold text-neutral-600 leading-tight">
-                    10% Year-1 Minimum Assured
+                <div className="p-3 bg-white border border-neutral-200">
+                  <span className="text-[10px] font-sans uppercase text-neutral-400 block">
+                    Y1 Partner / Year
+                  </span>
+                  <span className="text-base font-black text-neutral-800">
+                    ₹{projection.year1Earnings.toLocaleString("en-IN")}
                   </span>
                 </div>
+                <div className="p-3 bg-white border border-neutral-200 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#00b4d8] shrink-0" />
+                  <span className="text-[11px] font-semibold text-neutral-600 leading-tight">
+                    10% Dep. &amp; 25% Tax Included
+                  </span>
+                </div>
+              </div>
+
+              {/* Monthly P&L Transparency Formula Strip */}
+              <div className="px-3.5 py-2.5 bg-[#f1f6fa] border border-neutral-200 text-[11px] text-neutral-600 flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong className="text-neutral-800">Y1 Monthly P&amp;L:</strong> EBITDA{" "}
+                  <strong className="text-neutral-800">
+                    ₹{projection.year1MonthlyEbitda.toLocaleString("en-IN")}
+                  </strong>{" "}
+                  − Dep. (10%){" "}
+                  <strong className="text-neutral-800">
+                    ₹{projection.year1MonthlyDepreciation.toLocaleString("en-IN")}
+                  </strong>
+                  {bankLoan && (
+                    <>
+                      {" "}
+                      − Loan (8%){" "}
+                      <strong className="text-neutral-800">
+                        ₹{projection.year1MonthlyLoan.toLocaleString("en-IN")}
+                      </strong>
+                    </>
+                  )}{" "}
+                  − Tax (25%){" "}
+                  <strong className="text-neutral-800">
+                    ₹{projection.year1MonthlyTax.toLocaleString("en-IN")}
+                  </strong>
+                </span>
+                <span className="font-bold text-[#0077b6]">
+                  × {model === "FICO-JV" ? "56%" : "80%"} Partner Share
+                </span>
               </div>
 
               {/* Animated Bar Chart: Partner Earnings Years 1 to 7 */}
@@ -502,9 +543,9 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
 
               {/* CTA & Disclaimer */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 pb-4 sm:pb-5">
-                <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md mx-auto sm:mx-0 text-justify">
-                  For the first 12 months only, investor receives either 10% of their total investment or the actual profit for that year, whichever is higher. Only the higher amount is paid, not both. From Year 2 onwards, returns are based on actual profit only. (Excluding taxes and statutory charges.)
-                </p>
+                  <p className="text-[11px] text-neutral-500 leading-relaxed max-w-md mx-auto sm:mx-0 text-justify">
+                    Figures above deduct 10% p.a. asset depreciation (on ₹17.5 L base / ₹24.0 L with transformer), 25% tax, and 8% loan interest when enabled. For the first 12 months only, the investor receives either 10% of their investment or actual profit, whichever is higher. From Year 2 onwards, payouts reflect actual after-tax partner share.
+                  </p>
                 {onApplyWithPlan && (
                   <PaperCutBox
                     as="button"

@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: "About Us — Story, Mission & Leadership",
     description:
-      "Learn about EVION Charging Private Limited, founder Sayanth Suresh, our Go Green mission, vision, and expanding Kerala & pan-India DC fast charging network.",
+      "Learn about EVION Charging Private Limited, founder Sayanth Suresh, and our mission to build a trusted EV charging network in partnership with local investors and site owners.",
     path: "/about",
     keywords: [
       "EVION Charging Private Limited",

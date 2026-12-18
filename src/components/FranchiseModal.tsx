@@ -47,7 +47,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
     cityOrTown: selectedCity,
     propertyType: "Highway Frontage (NH-66 / NH-544)",
     areaSqFt: "1000",
-    hasTransformer: "Need Evion KSEB Assistance",
+    hasTransformer: "Need EVION KSEB Assistance",
     preferredModel: "EVION DC Dual Gun CCS Superhub (60kW–180kW)"
   });
 
@@ -280,7 +280,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                         onChange={(e) => setFormData({ ...formData, hasTransformer: e.target.value })}
                         className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-black"
                       >
-                        <option>Need Evion KSEB Assistance (Turnkey)</option>
+                        <option>Need EVION KSEB Assistance (Turnkey)</option>
                         <option>Existing HT Transformer on Site</option>
                         <option>High Load LT Commercial Connection Available</option>
                       </select>

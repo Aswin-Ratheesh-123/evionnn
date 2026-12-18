@@ -20,6 +20,8 @@ import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
 import SocialIcon, { SocialCode } from "@/components/SocialIcon";
+import StoreBadges from "@/components/StoreBadges";
+import SiteFooter from "@/components/SiteFooter";
 import { useSiteContent } from "@/components/SiteContentProvider";
 import { useCookieConsent } from "@/components/CookieConsent";
 import { observeScrollReveals } from "@/lib/scrollReveal";
@@ -104,12 +106,17 @@ export default function ContactPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-3 reveal-left">
-              <span className="inline-block text-[11px] font-sans font-bold tracking-widest uppercase bg-white/15 px-3 py-1 border border-white/25">
+              <div
+                className="inline-block bg-[#06283d]/80 text-white font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-2 shadow-md"
+                style={{
+                  clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
+                }}
+              >
                 {c.heroEyebrow}
-              </span>
+              </div>
               <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]">
                 {c.heroTitleMain}{" "}
-                <span className="text-[#7ee3ce] block sm:inline">
+                <span className="text-white block sm:inline">
                   {c.heroTitleHighlight}
                 </span>
               </h1>
@@ -315,26 +322,10 @@ export default function ContactPage() {
                       EVION App
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {CONTACT_DETAILS.appStores.map((app) => (
-                      <button
-                        key={app.store}
-                        type="button"
-                        onClick={() => handlePlaceholderClick(`EVION ${app.store}`)}
-                        className="px-3.5 py-2 bg-neutral-800 hover:bg-[#00b4d8] text-white text-left transition-colors cursor-pointer flex items-center gap-2"
-                      >
-                        <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                        <div>
-                          <span className="block text-[9px] font-sans uppercase text-white/75 leading-none">
-                            {app.subtitle}
-                          </span>
-                          <span className="block text-xs font-display font-black uppercase tracking-wide leading-tight">
-                            {app.store}
-                          </span>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                  <StoreBadges
+                    stores={CONTACT_DETAILS.appStores}
+                    onStoreClick={(storeName) => handlePlaceholderClick(`EVION ${storeName}`)}
+                  />
                 </div>
               </div>
             </div>
@@ -461,7 +452,7 @@ export default function ContactPage() {
                         onChange={(e) => setTopic(e.target.value)}
                         className="w-full px-3 py-2 bg-[#f8fbfd] border border-neutral-300 text-xs sm:text-sm text-neutral-800 focus:bg-white focus:outline-none focus:border-[#00b4d8]"
                       >
-                        <option value="Franchise & Investment">Franchise &amp; Investment (FICO / FICO-JV / I-COCO)</option>
+                        <option value="Franchise & Investment">Franchise &amp; Investment (FICO / FICO-JV / COCO)</option>
                         <option value="Host a Charger">Host a Charger at My Property</option>
                         <option value="Fleet & Corporate Charging">Fleet &amp; Corporate Charging</option>
                         <option value="Driver / App Support">Driver / App Support</option>
@@ -494,6 +485,13 @@ export default function ContactPage() {
           </section>
         </div>
       </main>
+
+      {/* Torn Paper Edge Transition into White Footer */}
+      <div className="w-full bg-[#f1f6fa] leading-none -mb-[1px] pointer-events-none relative z-10">
+        <TornPaperEdge fillColor="#ffffff" heightClass="h-10 sm:h-14" />
+      </div>
+
+      <SiteFooter />
     </div>
   );
 }
