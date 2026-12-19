@@ -1522,7 +1522,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ],
   },
   footer: {
-    companySummary: "EVION Charging Private Limited.",
+    companySummary: "EVION Charging Private Limited",
     networkTitle: "Charging Network",
     franchiseTitle: "Franchise Hubs",
     followTitle: "Follow EVION",

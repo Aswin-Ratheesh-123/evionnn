@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Mail, MapPin, Phone } from "lucide-react";
 import SocialIcon from "@/components/SocialIcon";
@@ -22,7 +21,7 @@ interface SiteFooterProps {
 
 export default function SiteFooter({ id }: SiteFooterProps) {
   const { content } = useSiteContent();
-  const { contact, footer, brand } = content;
+  const { contact, footer } = content;
   const [landModalOpen, setLandModalOpen] = useState(false);
   const [careersModalOpen, setCareersModalOpen] = useState(false);
   const footerRef = useRef<HTMLElement | null>(null);
@@ -76,18 +75,8 @@ export default function SiteFooter({ id }: SiteFooterProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-200">
             {/* Col 1: Brand & Headquarters */}
             <div className="lg:col-span-4 space-y-4 fade-up fade-delay-1">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={brand.logoDarkUrl}
-                  alt="EVION"
-                  width={140}
-                  height={24}
-                  className="h-6 w-auto object-contain"
-                  style={{ width: "auto" }}
-                />
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm text-left">
-                {footer.companySummary}
+              <p className="text-xs sm:text-sm font-bold text-neutral-600 leading-relaxed max-w-sm text-left">
+                {footer.companySummary.replace(/\.$/, "")}
               </p>
               <div className="space-y-2 text-xs sm:text-sm text-neutral-600 font-sans pt-2">
                 <div className="flex items-start gap-2">
