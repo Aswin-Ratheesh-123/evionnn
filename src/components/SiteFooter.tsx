@@ -69,7 +69,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
       <footer
         ref={footerRef}
         id={id}
-        className="bg-white text-neutral-700 pt-10 sm:pt-14 pb-24 md:pb-12 relative z-20"
+        className="bg-white text-neutral-700 pt-4 sm:pt-6 pb-24 md:pb-12 relative z-20"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-200">
@@ -209,7 +209,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
               <button
                 type="button"
                 onClick={() => setCareersModalOpen(true)}
-                className="inline-block text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
+                className="inline-block text-xs sm:text-sm text-neutral-500 font-sans hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
               >
                 Careers
               </button>
