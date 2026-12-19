@@ -447,23 +447,23 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         </div>
 
         {/* Mobile Only: India Gate Artwork Placed Below Text so It Is Fully Visible */}
-        <div className="lg:hidden relative w-full h-72 sm:h-96 mt-6 overflow-hidden pointer-events-none">
+        <div className="lg:hidden relative w-full h-72 sm:h-96 -mt-2 sm:mt-0 overflow-hidden pointer-events-none">
           <Image
             src={home.whyEvion.imageUrl}
             alt="India Gate Landmark Watercolor Background - EVION Infrastructure"
             fill
             sizes="100vw"
-            className="object-cover object-[28%_bottom]"
+            className="object-cover object-[28%_72%]"
           />
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/75 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#f1f6fa] via-[#f1f6fa]/75 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/75 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f1f6fa] via-[#f1f6fa]/75 to-transparent" />
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* 3B. SECTION: WHAT WE DO (Taj Mahal Artwork Full-Bleed Background)         */}
       {/* ========================================================================= */}
-      <section id="what-we-do" className="relative z-10 pt-24 sm:pt-28 lg:pt-32 pb-0 lg:pb-20 overflow-hidden bg-[#f1f6fa] scroll-mt-20">
+      <section id="what-we-do" className="relative z-10 pt-2 sm:pt-6 lg:pt-32 pb-0 lg:pb-20 overflow-hidden bg-[#f1f6fa] scroll-mt-20">
         {/* Desktop Full-Bleed Background Image (Right 58% Clear for Taj Mahal) */}
         <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none">
           <Image
@@ -483,7 +483,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative z-10">
           {/* Section Header: Aligned Upper-Right above Taj Mahal */}
-          <div className="mb-6 sm:mb-10 flex flex-col items-end text-right reveal-right">
+          <div className="mb-4 sm:mb-8 lg:mb-10 flex flex-col items-end text-right reveal-right">
             <h2 className="font-display font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-neutral-600">
               {home.whatWeDo.heading}
             </h2>
@@ -533,23 +533,23 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         </div>
 
         {/* Mobile Only: Taj Mahal Artwork Placed Below Text so It Is Fully Visible */}
-        <div className="lg:hidden relative w-full h-72 sm:h-96 mt-6 overflow-hidden pointer-events-none">
+        <div className="lg:hidden relative w-full h-72 sm:h-96 -mt-2 sm:mt-0 overflow-hidden pointer-events-none">
           <Image
             src={home.whatWeDo.imageUrl}
             alt="Taj Mahal Landmark Watercolor Background - EVION Services & Turnkey Network"
             fill
             sizes="100vw"
-            className="object-cover object-[78%_bottom]"
+            className="object-cover object-[78%_72%]"
           />
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/75 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/75 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#f1f6fa] via-[#f1f6fa]/75 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/75 to-transparent" />
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* 4. SECTION: EVION PROMISES MOSAIC (Exact Reference Layout)                 */}
       {/* ========================================================================= */}
-      <section className="pt-12 sm:pt-16 pb-0 bg-white relative">
+      <section className="pt-8 sm:pt-12 lg:pt-16 pb-0 bg-white relative">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 pb-10 sm:pb-16">
           {/* Section Heading */}
           <div className="mb-8 sm:mb-12 reveal-left">
@@ -722,8 +722,8 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
           >
             <div className="relative flex-1 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 sm:gap-8 px-6 sm:px-12 py-7 sm:py-9 text-center sm:text-left text-white">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-[#00b4d8]/20 border border-[#7ee3ce]/50 flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-[#7ee3ce]" />
+                <div className="w-10 h-10 rounded-full bg-white/15 border border-white/50 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-white">
                   {home.mosaic.card5Title || "Easy to find"}

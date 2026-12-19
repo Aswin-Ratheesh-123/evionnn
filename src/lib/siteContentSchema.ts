@@ -1276,7 +1276,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         desc: "Sign the franchise agreement and complete KYC and loan documentation.",
         icon: "FileCheck2",
         badgeBg: "#06283d",
-        badgeText: "#7ee3ce",
+        badgeText: "#ffffff",
         variant: 4,
       },
       {
@@ -1285,7 +1285,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         desc: "Design, DISCOM approval, installation and testing by our network partner.",
         icon: "Wrench",
         badgeBg: "#06283d",
-        badgeText: "#7ee3ce",
+        badgeText: "#ffffff",
         variant: 1,
       },
       {
@@ -1294,7 +1294,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         desc: "Launch, app listing and 24x7 monitoring with monthly statement & settlement.",
         icon: "CheckCircle2",
         badgeBg: "#06283d",
-        badgeText: "#7ee3ce",
+        badgeText: "#ffffff",
         variant: 2,
       },
     ],

@@ -78,7 +78,7 @@ export default function TermsAndConditionsPage() {
           >
             <div className="p-6 sm:p-9 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#06283d] text-[#7ee3ce] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
@@ -95,76 +95,109 @@ export default function TermsAndConditionsPage() {
           </TornPaperCard>
 
           {/* 2. Station Use and Bay Etiquette */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-4 shadow-xs">
-            <div className="flex items-center gap-3">
-              <Zap className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                2. Station Use and Bay Etiquette
-              </h2>
-            </div>
-            <ul className="space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              <li className="border-l-2 border-[#00b4d8] pl-4">
-                Charging bays are reserved exclusively for electric vehicles actively receiving power.
-              </li>
-              <li className="border-l-2 border-[#00b4d8] pl-4">
-                Once charging completes or reaches your vehicle&apos;s specified target percentage,
-                users are required to move their vehicle within a 15-minute grace period to ensure
-                fair access for other motorists.
-              </li>
-              <li className="border-l-2 border-[#00b4d8] pl-4">
-                Users must use manufacturer-certified cables and connectors compatible with CCS2,
-                NACS, or Type 2 standards. Never force a connector into a damaged vehicle charging
-                port.
-              </li>
-            </ul>
-          </section>
+          <TornPaperCard
+            variant={3}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <Zap className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  2. Station Use and Bay Etiquette
+                </h2>
+              </div>
+              <ul className="list-disc pl-6 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify marker:text-[#00b4d8]">
+                <li>
+                  Charging bays are reserved exclusively for electric vehicles actively receiving power.
+                </li>
+                <li>
+                  Once charging completes or reaches your vehicle&apos;s specified target percentage,
+                  users are required to move their vehicle within a 15-minute grace period to ensure
+                  fair access for other motorists.
+                </li>
+                <li>
+                  Users must use manufacturer-certified cables and connectors compatible with CCS2,
+                  NACS, or Type 2 standards. Never force a connector into a damaged vehicle charging
+                  port.
+                </li>
+              </ul>
+            </section>
+          </TornPaperCard>
 
           {/* 3. Pricing and Billing */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-4 shadow-xs">
-            <div className="flex items-center gap-3">
-              <CreditCard className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                3. Pricing and Billing
-              </h2>
-            </div>
-            <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              <li>
-                Applicable per-kWh charging rates and connection fees are clearly displayed on the
-                station screen prior to session initiation.
-              </li>
-              <li>
-                A temporary pre-authorization hold may be placed on your credit or debit card when
-                starting a session and is released automatically upon settlement of final energy
-                delivered.
-              </li>
-              <li>
-                Tariffs are subject to periodic adjustments based on wholesale energy costs and grid
-                demand.
-              </li>
-            </ul>
-          </section>
+          <TornPaperCard
+            variant={4}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <CreditCard className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  3. Pricing and Billing
+                </h2>
+              </div>
+              <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify marker:text-[#00b4d8]">
+                <li>
+                  Applicable per-kWh charging rates and connection fees are clearly displayed on the
+                  station screen prior to session initiation.
+                </li>
+                <li>
+                  A temporary pre-authorization hold may be placed on your credit or debit card when
+                  starting a session and is released automatically upon settlement of final energy
+                  delivered.
+                </li>
+                <li>
+                  Tariffs are subject to periodic adjustments based on wholesale energy costs and grid
+                  demand.
+                </li>
+              </ul>
+            </section>
+          </TornPaperCard>
 
           {/* 4. Limitation of Liability */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-3 shadow-xs">
-            <div className="flex items-center gap-3">
-              <ShieldAlert className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                4. Limitation of Liability
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              EVION maintains its charging network in accordance with industry safety standards (ISO
-              15118, IEC 61851). However, EVION is not liable for indirect damages, vehicle battery
-              degradation inherent to manufacturer fast-charging profiles, or interruptions caused
-              by external electricity grid outages.
-            </p>
-          </section>
+          <TornPaperCard
+            variant={1}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <ShieldAlert className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  4. Limitation of Liability
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                EVION maintains its charging network in accordance with industry safety standards (ISO
+                15118, IEC 61851). However, EVION is not liable for indirect damages, vehicle battery
+                degradation inherent to manufacturer fast-charging profiles, or interruptions caused
+                by external electricity grid outages.
+              </p>
+            </section>
+          </TornPaperCard>
 
           {/* 5. Support and Dispute Resolution */}
           <TornPaperCard
             variant={2}
             borderPadding="p-2"
-            outerBgClassName="bg-[#06283d]"
+            outerBgClassName="bg-[#00b4d8]"
             innerBgClassName="bg-white"
             shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
           >

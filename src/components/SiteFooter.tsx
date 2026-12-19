@@ -220,9 +220,9 @@ export default function SiteFooter({ id }: SiteFooterProps) {
               <button
                 type="button"
                 onClick={() => setCareersModalOpen(true)}
-                className="inline-block text-xs sm:text-sm font-semibold text-[#0077b6] hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
+                className="inline-block text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
               >
-                Careers?
+                Careers
               </button>
             </div>
           </div>

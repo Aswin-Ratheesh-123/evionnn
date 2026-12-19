@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ShieldCheck, Lock, Database, Globe, Mail } from "lucide-react";
+import { ShieldCheck, Lock, Database, Globe, Mail, Settings } from "lucide-react";
 import FloatingHeader from "@/components/FloatingHeader";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import TornPaperCard from "@/components/TornPaperCard";
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
           >
             <div className="p-6 sm:p-9 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#06283d] text-[#7ee3ce] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
                   <Database className="w-5 h-5" />
                 </div>
                 <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
@@ -83,25 +83,25 @@ export default function PrivacyPolicyPage() {
                 technical information, including:
               </p>
 
-              <ul className="space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-                <li className="border-l-2 border-[#00b4d8] pl-4">
+              <ul className="list-disc pl-6 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify marker:text-[#00b4d8]">
+                <li>
                   <strong className="text-[#06283d]">Session Telemetry:</strong> Charging energy
                   consumed (kWh), peak power draw (kW), vehicle battery state of charge (SoC),
                   charging duration, connector type, and charging station hardware ID.
                 </li>
-                <li className="border-l-2 border-[#00b4d8] pl-4">
+                <li>
                   <strong className="text-[#06283d]">Payment &amp; Billing Data:</strong> Transaction
                   tokens, masked card digits (last 4), billing postcode, and digital receipt
                   delivery email or phone number. We do not store raw primary account credit card
                   numbers on our servers; payments are processed securely through PCI-DSS Level 1
                   certified gateways.
                 </li>
-                <li className="border-l-2 border-[#00b4d8] pl-4">
+                <li>
                   <strong className="text-[#06283d]">Geographic Location Data:</strong> Precise or
                   approximate location data shared via your browser or mobile device strictly to
                   locate nearby EVION charging stations and provide directions when authorized.
                 </li>
-                <li className="border-l-2 border-[#00b4d8] pl-4">
+                <li>
                   <strong className="text-[#06283d]">Enquiry &amp; Communication Data:</strong> Full
                   name, email address, phone number, and message contents submitted through our
                   contact and enterprise survey forms.
@@ -111,57 +111,93 @@ export default function PrivacyPolicyPage() {
           </TornPaperCard>
 
           {/* 2. How We Use Your Data */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-4 shadow-xs">
-            <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-              2. How We Use Your Data
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              Your information is processed exclusively for legitimate operational purposes:
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              <li>Facilitating charging station access, connection verification, and session completion.</li>
-              <li>Accurate per-kilowatt-hour invoicing and issuing digital receipts.</li>
-              <li>Real-time network capacity management, dynamic load balancing, and fault diagnosis.</li>
-              <li>Responding to customer support tickets and business site survey enquiries.</li>
-            </ul>
-          </section>
+          <TornPaperCard
+            variant={3}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <Settings className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  2. How We Use Your Data
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                Your information is processed exclusively for legitimate operational purposes:
+              </p>
+              <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify marker:text-[#00b4d8]">
+                <li>Facilitating charging station access, connection verification, and session completion.</li>
+                <li>Accurate per-kilowatt-hour invoicing and issuing digital receipts.</li>
+                <li>Real-time network capacity management, dynamic load balancing, and fault diagnosis.</li>
+                <li>Responding to customer support tickets and business site survey enquiries.</li>
+              </ul>
+            </section>
+          </TornPaperCard>
 
           {/* 3. Data Sharing & Third Parties */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-3 shadow-xs">
-            <div className="flex items-center gap-3">
-              <Globe className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                3. Data Sharing &amp; Third Parties
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              EVION does not sell, rent, or trade your personal data. We share necessary data only
-              with certified service providers, such as payment processors (PCI-DSS compliant),
-              cloud telemetry infrastructure providers, and mapping providers under strict data
-              processing agreements in compliance with GDPR.
-            </p>
-          </section>
+          <TornPaperCard
+            variant={4}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <Globe className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  3. Data Sharing &amp; Third Parties
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                EVION does not sell, rent, or trade your personal data. We share necessary data only
+                with certified service providers, such as payment processors (PCI-DSS compliant),
+                cloud telemetry infrastructure providers, and mapping providers under strict data
+                processing agreements in compliance with GDPR.
+              </p>
+            </section>
+          </TornPaperCard>
 
           {/* 4. Data Security & Retention */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-3 shadow-xs">
-            <div className="flex items-center gap-3">
-              <Lock className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                4. Data Security &amp; Retention
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              We implement state-of-the-art encryption (TLS 1.3 in transit, AES-256 at rest) across
-              all charging station communications, using OCPP 2.0.1 secure profiles. Telemetry data
-              is pseudonymized after 90 days.
-            </p>
-          </section>
+          <TornPaperCard
+            variant={1}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <Lock className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  4. Data Security &amp; Retention
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                We implement state-of-the-art encryption (TLS 1.3 in transit, AES-256 at rest) across
+                all charging station communications, using OCPP 2.0.1 secure profiles. Telemetry data
+                is pseudonymized after 90 days.
+              </p>
+            </section>
+          </TornPaperCard>
 
           {/* 5. Your Legal Rights */}
           <TornPaperCard
             variant={2}
             borderPadding="p-2"
-            outerBgClassName="bg-[#06283d]"
+            outerBgClassName="bg-[#00b4d8]"
             innerBgClassName="bg-white"
             shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
           >

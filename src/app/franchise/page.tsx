@@ -1006,7 +1006,7 @@ export default function FranchisePage() {
                             className="inline-flex items-center pl-4 pr-6 py-1.5 font-display font-black text-base uppercase tracking-wider shadow-xs"
                             style={{
                               backgroundColor: idx < 3 ? "#00b4d8" : "#06283d",
-                              color: idx < 3 ? "#ffffff" : "#7ee3ce",
+                              color: "#ffffff",
                               clipPath: "polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%)",
                             }}
                           >
@@ -1022,7 +1022,7 @@ export default function FranchisePage() {
                         </div>
 
                         <div>
-                          <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-800 leading-tight group-hover:text-[#0077b6] transition-colors">
+                          <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-600 leading-tight group-hover:text-[#0077b6] transition-colors">
                             {st.title}
                           </h3>
                           <p className="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed text-justify">
@@ -1074,11 +1074,11 @@ export default function FranchisePage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 divide-y divide-neutral-300/70 md:divide-y-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-1">
                 {visibleDocs.map((d) => (
                   <div
                     key={d.doc}
-                    className="py-3.5 md:border-b md:border-neutral-300/70 flex items-center justify-between gap-4 text-sm sm:text-base group"
+                    className="py-2.5 flex items-center justify-between gap-4 text-sm sm:text-base group"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#00b4d8] shrink-0 mt-1 group-hover:scale-110 transition-transform" />

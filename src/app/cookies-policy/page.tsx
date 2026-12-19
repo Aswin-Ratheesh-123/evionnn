@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cookie, ShieldCheck, SlidersHorizontal, MapPin, Mail, Phone } from "lucide-react";
+import { Cookie, ShieldCheck, SlidersHorizontal, MapPin, HelpCircle, Mail, Phone } from "lucide-react";
 import FloatingHeader from "@/components/FloatingHeader";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import TornPaperCard from "@/components/TornPaperCard";
@@ -70,7 +70,7 @@ export default function CookiesPolicyPage() {
           >
             <div className="p-6 sm:p-9 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#06283d] text-[#7ee3ce] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
                   <Cookie className="w-5 h-5" />
                 </div>
                 <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
@@ -86,78 +86,116 @@ export default function CookiesPolicyPage() {
           </TornPaperCard>
 
           {/* 2. Categories of Cookies We Use */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-4 shadow-xs">
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                2. Types of Cookies We Use
-              </h2>
-            </div>
-            <ul className="space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              <li className="border-l-2 border-[#00b4d8] pl-4">
-                <strong className="text-[#06283d]">Strictly Necessary &amp; Security Cookies:</strong>{" "}
-                Used to protect site integrity, prevent cross-site request forgery, enforce rate
-                limits, and maintain authenticated security sessions where applicable. These cookies
-                are required for core platform security and cannot be disabled.
-              </li>
-              <li className="border-l-2 border-[#00b4d8] pl-4">
-                <strong className="text-[#06283d]">Functional &amp; Preference Storage:</strong>{" "}
-                Used locally in your browser to keep track of selected charging hub districts, ROI
-                calculator inputs, and UI preferences while navigating between sections.
-              </li>
-              <li className="border-l-2 border-[#00b4d8] pl-4">
-                <strong className="text-[#06283d]">No Advertising Trackers:</strong> EVION does not
-                deploy third-party behavioural advertising cookies or sell browsing profiles to ad
-                networks.
-              </li>
-            </ul>
-          </section>
+          <TornPaperCard
+            variant={3}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  2. Types of Cookies We Use
+                </h2>
+              </div>
+              <ul className="list-disc pl-6 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify marker:text-[#00b4d8]">
+                <li>
+                  <strong className="text-[#06283d]">Strictly Necessary &amp; Security Cookies:</strong>{" "}
+                  Used to protect site integrity, prevent cross-site request forgery, enforce rate
+                  limits, and maintain authenticated security sessions where applicable. These cookies
+                  are required for core platform security and cannot be disabled.
+                </li>
+                <li>
+                  <strong className="text-[#06283d]">Functional &amp; Preference Storage:</strong>{" "}
+                  Used locally in your browser to keep track of selected charging hub districts, ROI
+                  calculator inputs, and UI preferences while navigating between sections.
+                </li>
+                <li>
+                  <strong className="text-[#06283d]">No Advertising Trackers:</strong> EVION does not
+                  deploy third-party behavioural advertising cookies or sell browsing profiles to ad
+                  networks.
+                </li>
+              </ul>
+            </section>
+          </TornPaperCard>
 
           {/* 3. Third-Party Map Embeds */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-3 shadow-xs">
-            <div className="flex items-center gap-3">
-              <MapPin className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                3. Third-Party Map &amp; Service Providers
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              Our station locator and Contact page embed interactive Google Maps to display Kerala
-              charging hub coordinates and directions. When rendered, Google Maps may store service
-              and security cookies governed by Google&apos;s own privacy and cookie policies.
-            </p>
-          </section>
+          <TornPaperCard
+            variant={4}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  3. Third-Party Map &amp; Service Providers
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                Our station locator and Contact page embed interactive Google Maps to display Kerala
+                charging hub coordinates and directions. When rendered, Google Maps may store service
+                and security cookies governed by Google&apos;s own privacy and cookie policies.
+              </p>
+            </section>
+          </TornPaperCard>
 
           {/* 4. Managing Your Cookie Preferences */}
-          <section className="bg-white border border-neutral-200 p-6 sm:p-9 space-y-3 shadow-xs">
-            <div className="flex items-center gap-3">
-              <SlidersHorizontal className="w-5 h-5 text-[#00b4d8] shrink-0" />
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                4. Managing Cookies in Your Browser
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
-              You can view, block, or delete cookies at any time through your web browser settings
-              (such as Chrome, Safari, Edge, or Firefox). Note that disabling essential or
-              third-party map cookies may affect embedded map loading or interactive form behaviour.
-            </p>
-            <div className="pt-1">
-              <CookiePreferencesTrigger className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00b4d8] hover:bg-[#06283d] text-white font-display font-black text-xs uppercase tracking-wider transition-colors" />
-            </div>
-          </section>
+          <TornPaperCard
+            variant={1}
+            borderPadding="p-2"
+            outerBgClassName="bg-[#00b4d8]"
+            innerBgClassName="bg-white"
+            shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
+            disableHoverScale
+          >
+            <section className="p-6 sm:p-9 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <SlidersHorizontal className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  4. Managing Cookies in Your Browser
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                You can view, block, or delete cookies at any time through your web browser settings
+                (such as Chrome, Safari, Edge, or Firefox). Note that disabling essential or
+                third-party map cookies may affect embedded map loading or interactive form behaviour.
+              </p>
+              <div className="pt-1">
+                <CookiePreferencesTrigger className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00b4d8] hover:bg-[#06283d] text-white font-display font-black text-xs uppercase tracking-wider transition-colors" />
+              </div>
+            </section>
+          </TornPaperCard>
 
           {/* 5. Contact Us */}
           <TornPaperCard
             variant={2}
             borderPadding="p-2"
-            outerBgClassName="bg-[#06283d]"
+            outerBgClassName="bg-[#00b4d8]"
             innerBgClassName="bg-white"
             shadowClassName="drop-shadow-[0_12px_26px_rgba(6,40,61,0.10)]"
           >
             <div className="p-6 sm:p-9 space-y-3">
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
-                5. Questions About This Policy
-              </h2>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
+                  <HelpCircle className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
+                  5. Questions About This Policy
+                </h2>
+              </div>
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                 For any questions regarding cookies or data handling, please contact our team at{" "}
                 <a
