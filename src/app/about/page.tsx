@@ -696,7 +696,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <div className="lg:col-span-8 lg:pt-4">
-                  <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-white drop-shadow-xs max-w-4xl mx-auto text-justify">
+                  <p className="font-montserrat font-extrabold text-xl sm:text-3xl lg:text-[2.1rem] leading-snug text-white drop-shadow-xs max-w-4xl mx-auto text-left">
                     {about.missionVision.missionText}
                   </p>
                 </div>

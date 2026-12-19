@@ -332,7 +332,7 @@ export default function FranchisePage() {
 
                     <div className="w-20 h-1.5 bg-[#00b4d8] reveal-line" />
 
-                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                       {franchise.sbiMitra.description}
                     </p>
 
@@ -1025,7 +1025,7 @@ export default function FranchisePage() {
                           <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-600 leading-tight group-hover:text-[#0077b6] transition-colors">
                             {st.title}
                           </h3>
-                          <p className="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed text-justify">
+                          <p className="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed">
                             {st.desc}
                           </p>
                         </div>
@@ -1157,7 +1157,7 @@ export default function FranchisePage() {
                   <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
                     {franchise.applyHeading}
                   </h2>
-                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mt-3 text-justify">
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mt-3">
                     {franchise.applyDescription}
                   </p>
                 </div>

@@ -1085,7 +1085,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-white">
                 {home.becomeFranchise.heading}
               </h2>
-              <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed">
                 {home.becomeFranchise.description}
               </p>
             </div>
@@ -1229,7 +1229,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {appMode?.title || "MOBILE APP"}
                   </h3>
-                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-center">
                     {appMode?.description || "Select The Charger Connect Your Vehicle. Click Start Charging."}
                   </p>
 
@@ -1295,7 +1295,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {autoMode?.title || "JUST - PLUG & CHARGE"}
                   </h3>
-                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-center">
                     {autoMode?.description || "Avoid The Hassle Just Start Charging!"}
                   </p>
 
@@ -1360,7 +1360,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {rfidMode?.title || "RFID CARD"}
                   </h3>
-                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-center">
                     {rfidMode?.description || "Connect Your Vehicle. Tap Your RFID Card To Start."}
                   </p>
 
@@ -1440,7 +1440,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {upiMode?.title || "UPI QR"}
                   </h3>
-                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-center">
                     {upiMode?.description || "Scan The Charger QR. Pay Instantly Using Any UPI App."}
                   </p>
 

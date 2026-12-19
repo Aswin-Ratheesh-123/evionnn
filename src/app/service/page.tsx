@@ -254,7 +254,7 @@ export default function ServicePage() {
                 {service.servicesHeading}
               </h2>
             </div>
-            <p className="text-sm sm:text-base font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
+            <p className="text-sm sm:text-base font-sans text-neutral-500 max-w-sm mx-auto md:mx-0">
               {service.servicesSubtitle}
             </p>
           </div>
@@ -292,7 +292,7 @@ export default function ServicePage() {
                         {svc.num}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                       {svc.text}
                     </p>
                   </div>
@@ -554,7 +554,7 @@ export default function ServicePage() {
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#06283d] mt-1">
               {service.howItWorks.heading}
             </h2>
-            <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2 text-justify">
+            <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2">
               {service.howItWorks.subtitle}
             </p>
           </div>
@@ -604,7 +604,7 @@ export default function ServicePage() {
 
                   {/* Open Step Copy */}
                   <div className="border-t-2 border-[#06283d]/25 pt-4 w-full">
-                    <p className="font-montserrat font-extrabold text-xl sm:text-2xl leading-snug text-[#06283d] text-justify">
+                    <p className="font-montserrat font-extrabold text-xl sm:text-2xl leading-snug text-[#06283d]">
                       {s.text}
                     </p>
                   </div>

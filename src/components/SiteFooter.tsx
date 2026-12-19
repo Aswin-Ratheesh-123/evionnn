@@ -69,7 +69,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
       <footer
         ref={footerRef}
         id={id}
-        className="bg-white text-neutral-700 pt-4 sm:pt-6 pb-24 md:pb-12 relative z-20"
+        className="bg-white text-neutral-700 pt-10 sm:pt-14 pb-24 md:pb-12 relative z-20"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-200">
@@ -99,11 +99,11 @@ export default function SiteFooter({ id }: SiteFooterProps) {
             </div>
 
             {/* Col 2: Network & Solutions */}
-            <div className="lg:col-span-3 space-y-3 fade-up fade-delay-2">
+            <div className="lg:col-span-3 space-y-2 fade-up fade-delay-2">
               <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.networkTitle}
               </h3>
-              <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+              <ul className="space-y-1 leading-snug text-xs sm:text-sm text-neutral-600">
                 <li>
                   <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
                     Services &amp; Station Formats
@@ -128,11 +128,11 @@ export default function SiteFooter({ id }: SiteFooterProps) {
             </div>
 
             {/* Col 3: Franchise & Partnerships */}
-            <div className="lg:col-span-3 space-y-3 fade-up fade-delay-3">
+            <div className="lg:col-span-3 space-y-2 fade-up fade-delay-3">
               <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.franchiseTitle}
               </h3>
-              <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+              <ul className="space-y-1 leading-snug text-xs sm:text-sm text-neutral-600">
                 <li>
                   <Link href="/franchise#models" className="hover:text-[#00b4d8] transition-colors">
                     FICO
@@ -171,7 +171,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
             </div>
 
             {/* Col 4: Follow Us with Square Boxed Social Icons */}
-            <div className="lg:col-span-2 space-y-3 fade-up fade-delay-4">
+            <div className="lg:col-span-2 space-y-2 fade-up fade-delay-4">
               <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.followTitle}
               </h3>
@@ -203,16 +203,18 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                   );
                 })}
               </div>
-              <p className="text-xs sm:text-sm text-neutral-500 font-sans pt-2">
-                {footer.followSubtext}
-              </p>
-              <button
-                type="button"
-                onClick={() => setCareersModalOpen(true)}
-                className="inline-block text-xs sm:text-sm text-neutral-500 font-sans hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
-              >
-                Careers
-              </button>
+              <div className="space-y-1 leading-snug pt-1">
+                <p className="text-xs sm:text-sm text-neutral-500 font-sans">
+                  {footer.followSubtext}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setCareersModalOpen(true)}
+                  className="inline-block text-xs sm:text-sm text-neutral-500 font-sans hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
+                >
+                  Careers
+                </button>
+              </div>
             </div>
           </div>
 
