@@ -324,6 +324,7 @@ export default function ContactPage() {
                   </div>
                   <StoreBadges
                     stores={CONTACT_DETAILS.appStores}
+                    tone="black"
                     onStoreClick={(storeName) => handlePlaceholderClick(`EVION ${storeName}`)}
                   />
                 </div>
