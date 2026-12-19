@@ -282,18 +282,19 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         </div>
 
         {/* Mobile Only: Full-Bleed Borderless Station Photo Seamless With Hero & Torn Transition */}
-        <div className="lg:hidden relative w-full mt-8 overflow-hidden bg-[#00b4d8]">
-          <div className="relative w-full h-[430px] sm:h-[500px]">
+        <div className="lg:hidden relative w-full mt-6 overflow-hidden bg-[#00b4d8]">
+          <div className="relative w-full h-[460px] sm:h-[540px]">
             <Image
               src={home.heroImageUrl}
               alt="EVION Highway Superhub Fast Charging with MG ZS EV in Kerala"
               fill
+              quality={95}
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[50%_75%]"
               priority
             />
-            {/* Seamless Top Sky Blend into #00b4d8 Hero Background */}
-            <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#00b4d8] via-[#00b4d8]/65 to-transparent pointer-events-none" />
+            {/* Light Seamless Top Sky Blend into #00b4d8 Hero Background */}
+            <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#00b4d8] to-transparent pointer-events-none" />
             {/* Bottom Torn Paper Edge Directly into Why EVION (#f1f6fa) */}
             <div className="absolute inset-x-0 bottom-0 leading-none -mb-[1px] pointer-events-none z-10">
               <TornPaperEdge fillColor="#f1f6fa" flipX heightClass="h-11" />
