@@ -230,36 +230,36 @@ export default function FranchisePage() {
       {/* Main Content Container */}
       <main className="bg-[#f1f6fa]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-12 sm:space-y-16">
-          {/* 2B. Powered by EVION & SBI EV Mitra Scheme (High-Contrast Navy × Cyan Architectural Spotlight) */}
+          {/* 2B. Powered by EVION & SBI EV Mitra Scheme (Clean White Papercut Spotlight) */}
           <section id="sbi-ev-mitra" className="pt-2">
             <TornPaperCard
               variant={2}
               borderPadding="p-2 sm:p-3"
-              outerBgClassName="bg-[#7ee3ce]"
-              innerBgClassName="bg-[#06283d]"
-              shadowClassName="drop-shadow-[0_22px_48px_rgba(6,40,61,0.28)]"
+              outerBgClassName="bg-[#00b4d8]"
+              innerBgClassName="bg-white"
+              shadowClassName="drop-shadow-[0_18px_38px_rgba(6,40,61,0.12)]"
             >
-              <div className="px-5 py-8 sm:px-10 sm:py-12 relative overflow-hidden text-white">
+              <div className="px-5 py-8 sm:px-10 sm:py-12 relative overflow-hidden text-neutral-700">
                 {/* Diagonal Cardstock Light Fold + Cyan/Mint Radial Glows */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none opacity-35"
+                  className="absolute inset-0 pointer-events-none opacity-25"
                   style={{
                     background:
-                      "linear-gradient(125deg, transparent 36%, rgba(0,180,216,0.16) 44%, rgba(126,227,206,0.14) 46%, transparent 54%)",
+                      "linear-gradient(125deg, transparent 36%, rgba(0,180,216,0.10) 44%, rgba(126,227,206,0.12) 46%, transparent 54%)",
                   }}
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#00b4d8]/20 blur-3xl pointer-events-none"
+                  className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#00b4d8]/10 blur-3xl pointer-events-none"
                 />
                 <div
                   aria-hidden="true"
                   className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[#7ee3ce]/15 blur-3xl pointer-events-none"
                 />
 
-                {/* Top Co-Brand Bar: Layered Papercut EVION × SBI Lockup + Flagship Ribbon */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-white/15 relative z-10 reveal-left">
+                {/* Top Co-Brand Bar: Layered Papercut EVION | SBI Lockup + Flagship Ribbon */}
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-neutral-200 relative z-10 reveal-left">
                   <div className="relative inline-block w-fit max-w-full group">
                     {/* Mint Cardstock Offset Shadow Sheet */}
                     <div
@@ -271,7 +271,7 @@ export default function FranchisePage() {
                     />
                     {/* Crisp Slanted Paper Front Plaque */}
                     <div
-                      className="relative inline-flex items-center gap-3.5 sm:gap-5 bg-white px-5 sm:px-7 py-3 sm:py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
+                      className="relative inline-flex items-center gap-3.5 sm:gap-5 bg-white border border-neutral-200/80 px-5 sm:px-7 py-3 sm:py-3.5 shadow-[0_8px_20px_rgba(6,40,61,0.10)]"
                       style={{
                         clipPath: "polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%)",
                       }}
@@ -286,10 +286,8 @@ export default function FranchisePage() {
                       />
                       <span
                         aria-hidden="true"
-                        className="w-6 h-6 rounded-full bg-[#e6f7fc] border border-[#00b4d8]/35 text-[#0077b6] font-sans font-black text-xs flex items-center justify-center shrink-0"
-                      >
-                        ×
-                      </span>
+                        className="h-6 sm:h-7 w-[1.5px] bg-neutral-300 shrink-0"
+                      />
                       <div
                         className="inline-flex items-center gap-2 shrink-0"
                         aria-label="SBI State Bank of India"
@@ -312,7 +310,7 @@ export default function FranchisePage() {
                   </div>
 
                   <div
-                    className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2.5 shadow-lg w-fit"
+                    className="inline-block bg-[#0086a8] text-white font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2.5 shadow-lg w-fit"
                     style={{
                       clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
                     }}
@@ -325,16 +323,16 @@ export default function FranchisePage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-8 sm:pt-10 relative z-10">
                   {/* Left 5 Cols: Headline, Narrative & Prominent CTA */}
                   <div className="lg:col-span-5 text-left space-y-5 reveal-left">
-                    <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.35rem] uppercase tracking-tight text-white leading-[0.95]">
+                    <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.35rem] uppercase tracking-tight text-[#06283d] leading-[0.95]">
                       {franchise.sbiMitra.titleMain}
-                      <span className="text-[#7ee3ce] block mt-1.5">
+                      <span className="text-[#0086a8] block mt-1.5">
                         {franchise.sbiMitra.titleHighlight}
                       </span>
                     </h2>
 
                     <div className="w-20 h-1.5 bg-[#00b4d8] reveal-line" />
 
-                    <p className="text-base sm:text-lg text-white/85 leading-relaxed text-justify">
+                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                       {franchise.sbiMitra.description}
                     </p>
 
@@ -349,26 +347,25 @@ export default function FranchisePage() {
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </PaperCutBox>
                       </Link>
-                      <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[#7ee3ce]">
+                      <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[#0086a8]">
                         Priority Franchise Desk
                       </span>
                     </div>
                   </div>
 
-                  {/* Right 7 Cols: Checkerboard Staggered 2x2 Financing Showcase */}
+                  {/* Right 7 Cols: Uniform 2x2 Financing Showcase */}
                   <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 items-start">
                     {franchise.sbiMitra.highlights.map((item, idx) => {
                       const FeatureIcon = SBI_ICON_MAP[item.icon] || Percent;
-                      const isDarkTile = idx === 1 || idx === 2;
                       const isStaggered = idx === 1 || idx === 3;
                       return (
                         <TornPaperCard
                           key={item.title}
                           variant={item.variant}
                           borderPadding="p-1.5"
-                          outerBgClassName={isDarkTile ? "bg-[#00b4d8]" : "bg-[#7ee3ce]"}
-                          innerBgClassName={isDarkTile ? "bg-[#0a3652]" : "bg-white"}
-                          shadowClassName="drop-shadow-[0_14px_28px_rgba(0,0,0,0.28)]"
+                          outerBgClassName="bg-[#7ee3ce]"
+                          innerBgClassName="bg-white"
+                          shadowClassName="drop-shadow-[0_10px_20px_rgba(6,40,61,0.12)]"
                           className={`group transition-transform duration-300 hover:-translate-y-1.5 ${
                             isStaggered ? "sm:mt-5" : ""
                           } ${idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right"} fade-delay-${Math.min(4, idx + 1)}`}
@@ -376,42 +373,22 @@ export default function FranchisePage() {
                           <div className="px-5 py-6 sm:py-7 flex-1 flex flex-col justify-between gap-4 text-left relative">
                             <div className="flex items-center justify-between gap-3">
                               <div className="relative w-11 h-10 shrink-0">
-                                <div
-                                  className={`absolute bottom-0 right-0 w-9 h-9 rounded-full ${
-                                    isDarkTile ? "bg-[#7ee3ce]" : "bg-[#06283d]"
-                                  }`}
-                                />
-                                <div
-                                  className={`relative w-9 h-9 rounded-full border-2 bg-[#00b4d8] text-white flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 ${
-                                    isDarkTile ? "border-[#7ee3ce]" : "border-[#06283d]"
-                                  }`}
-                                >
+                                <div className="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-[#06283d]" />
+                                <div className="relative w-9 h-9 rounded-full border-2 border-[#06283d] bg-[#00b4d8] text-white flex items-center justify-center transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                                   <FeatureIcon className="w-4 h-4" strokeWidth={2.4} />
                                 </div>
                               </div>
 
-                              <span
-                                className={`font-display font-black text-3xl leading-none select-none ${
-                                  isDarkTile ? "text-white/15" : "text-[#06283d]/10"
-                                }`}
-                              >
+                              <span className="font-display font-black text-3xl leading-none select-none text-[#06283d]/10">
                                 0{idx + 1}
                               </span>
                             </div>
 
                             <div className="space-y-1.5">
-                              <div
-                                className={`font-display font-black text-2xl sm:text-[1.8rem] uppercase tracking-tight leading-none ${
-                                  isDarkTile ? "text-[#7ee3ce]" : "text-[#06283d]"
-                                }`}
-                              >
+                              <div className="font-display font-black text-2xl sm:text-[1.8rem] uppercase tracking-tight leading-none text-[#06283d]">
                                 {item.title}
                               </div>
-                              <p
-                                className={`text-base sm:text-lg leading-relaxed ${
-                                  isDarkTile ? "text-white/85" : "text-neutral-600"
-                                }`}
-                              >
+                              <p className="text-sm sm:text-base leading-relaxed text-neutral-600">
                                 {item.desc}
                               </p>
                             </div>
@@ -423,7 +400,7 @@ export default function FranchisePage() {
                 </div>
 
                 {/* Compliance Small Print */}
-                <div className="border-t border-white/15 pt-4 mt-8 relative z-10 text-[11px] sm:text-xs text-white/75 font-sans">
+                <div className="border-t border-neutral-200 pt-4 mt-8 relative z-10 text-[11px] sm:text-xs text-neutral-500 font-sans">
                   {franchise.sbiMitra.smallPrint ||
                     "Rates and terms are set by SBI and can change. Loan approval is at the bank's discretion."}
                 </div>
@@ -528,7 +505,7 @@ export default function FranchisePage() {
                           </div>
 
                           {isCoco ? (
-                            <div className="p-3 bg-[#f1f6fa] border-l-4 border-[#00b4d8] text-base sm:text-lg font-medium text-neutral-700 leading-relaxed">
+                            <div className="p-3 bg-[#f1f6fa] border-l-4 border-[#00b4d8] text-sm font-medium text-neutral-700 leading-relaxed">
                               {m.bestFor}
                             </div>
                           ) : m.tiers && m.tiers.length > 0 ? (
@@ -662,7 +639,7 @@ export default function FranchisePage() {
                       <Wrench className="w-5 h-5 text-[#00b4d8]" />
                       <span>What EVION Does For Partners</span>
                     </div>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base sm:text-lg text-neutral-600">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base text-neutral-600">
                       {franchise.evionDoes.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <CheckCircle2 className="w-5 h-5 text-[#00b4d8] shrink-0 mt-1" />
@@ -685,7 +662,7 @@ export default function FranchisePage() {
                       <Building2 className="w-5 h-5 text-neutral-600" />
                       <span>What The Partner Provides</span>
                     </div>
-                    <ul className="space-y-2.5 text-base sm:text-lg text-neutral-600">
+                    <ul className="space-y-2.5 text-sm sm:text-base text-neutral-600">
                       {franchise.partnerProvides.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <CheckCircle2 className="w-5 h-5 text-neutral-500 shrink-0 mt-1" />
@@ -705,13 +682,13 @@ export default function FranchisePage() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
                 <div>
                   <span className="font-sans font-bold text-xs uppercase tracking-[0.2em] text-[#0096c7] block mb-1">
-                    CAPEX TRANSPARENCY • 120 KW FICO STATION
+                    CAPEX TRANSPARENCY • 30-120 KW FICO STATION
                   </span>
                   <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#06283d] uppercase tracking-tight">
                     INVESTMENT BREAKDOWN
                   </h2>
-                  <p className="text-base sm:text-lg text-neutral-600 mt-1 max-w-2xl">
-                    Itemized turnkey setup cost for a 120 kW dual-gun station — compare
+                  <p className="text-sm sm:text-base text-neutral-600 mt-1 max-w-2xl">
+                    Itemized turnkey setup cost for a 30-120 kW dual-gun station — compare
                     without transformer vs. with a dedicated transformer.
                   </p>
                 </div>
@@ -783,7 +760,7 @@ export default function FranchisePage() {
                             <th className="py-4 px-6 font-bold">Particulars</th>
                             <th
                               className={`py-4 px-6 font-bold text-right transition-colors ${
-                                !breakdownWithTx ? "bg-[#0b3b59] text-[#7ee3ce]" : "text-white/80"
+                                !breakdownWithTx ? "bg-[#0b3b59] text-white" : "text-white/80"
                               }`}
                             >
                               Without Transformer
@@ -837,7 +814,7 @@ export default function FranchisePage() {
                             </td>
                             <td
                               className={`py-4 px-6 text-right font-display font-extrabold text-xl tabular-nums ${
-                                !breakdownWithTx ? "text-[#7ee3ce]" : "text-white/85"
+                                !breakdownWithTx ? "text-white" : "text-white/85"
                               }`}
                             >
                               {formatInr(
@@ -849,7 +826,7 @@ export default function FranchisePage() {
                             </td>
                             <td
                               className={`py-4 px-6 text-right font-display font-extrabold text-xl tabular-nums ${
-                                breakdownWithTx ? "text-[#7ee3ce]" : "text-white/85"
+                                breakdownWithTx ? "text-white" : "text-white/85"
                               }`}
                             >
                               {formatInr(
@@ -875,7 +852,7 @@ export default function FranchisePage() {
                     <div className="p-2.5 divide-y divide-neutral-100">
                       <div className="bg-[#06283d] text-white px-4 py-3 flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider">
                         <span>Cost Component</span>
-                        <span className="text-[#7ee3ce]">
+                        <span className="text-white">
                           {breakdownWithTx ? "With Transformer" : "Without Transformer"}
                         </span>
                       </div>
@@ -907,7 +884,7 @@ export default function FranchisePage() {
                         <span className="font-sans font-extrabold text-xs uppercase tracking-wider">
                           Total FICO Outlay
                         </span>
-                        <span className="font-display font-extrabold text-xl text-[#7ee3ce] tabular-nums">
+                        <span className="font-display font-extrabold text-xl tabular-nums text-white">
                           {formatInr(
                             investmentBreakdown.reduce(
                               (sum, r) =>
@@ -931,7 +908,7 @@ export default function FranchisePage() {
                     disableHoverScale
                   >
                     <div className="px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex items-start gap-2.5 text-base sm:text-lg text-neutral-600">
+                      <div className="flex items-start gap-2.5 text-sm sm:text-base text-neutral-600">
                         <Layers className="w-5 h-5 text-[#0096c7] shrink-0 mt-1" />
                         <p>
                           <strong className="text-[#06283d]">FICO-JV (70:30 co-investment):</strong>{" "}
@@ -950,7 +927,7 @@ export default function FranchisePage() {
                           fillColor="#06283d"
                           className="inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-sans font-extrabold uppercase tracking-wider text-white hover:brightness-110 transition-all"
                         >
-                          <span>Enquire for 120 kW FICO</span>
+                          <span>Enquire for 30-120 kW FICO</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </PaperCutBox>
                       </button>
@@ -975,7 +952,7 @@ export default function FranchisePage() {
             <div className="border-l-4 border-[#00b4d8] pl-4 sm:pl-6 py-1.5">
               <div className="flex items-start gap-3 max-w-4xl mx-auto lg:mx-0">
                 <ShieldCheck className="w-6 h-6 text-[#00b4d8] shrink-0 mt-1" />
-                <p className="text-base sm:text-lg text-neutral-700 leading-relaxed text-justify">
+                <p className="text-sm sm:text-base text-neutral-700 leading-relaxed text-justify">
                   <strong className="font-display font-black uppercase tracking-wide text-neutral-800 mr-1.5">
                     {franchise.assuredGuaranteeTitle}
                   </strong>
@@ -1028,8 +1005,8 @@ export default function FranchisePage() {
                           <span
                             className="inline-flex items-center pl-4 pr-6 py-1.5 font-display font-black text-base uppercase tracking-wider shadow-xs"
                             style={{
-                              backgroundColor: st.badgeBg,
-                              color: st.badgeText,
+                              backgroundColor: idx < 3 ? "#00b4d8" : "#06283d",
+                              color: idx < 3 ? "#ffffff" : "#7ee3ce",
                               clipPath: "polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%)",
                             }}
                           >
@@ -1048,7 +1025,7 @@ export default function FranchisePage() {
                           <h3 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-neutral-800 leading-tight group-hover:text-[#0077b6] transition-colors">
                             {st.title}
                           </h3>
-                          <p className="text-base sm:text-lg text-neutral-600 mt-2 leading-relaxed text-justify">
+                          <p className="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed text-justify">
                             {st.desc}
                           </p>
                         </div>
@@ -1080,7 +1057,7 @@ export default function FranchisePage() {
                   </h3>
                 </div>
 
-                <div className="flex flex-wrap gap-4 text-base sm:text-lg font-display font-black uppercase tracking-wider">
+                <div className="flex flex-wrap gap-4 text-sm sm:text-base font-display font-black uppercase tracking-wider">
                   {(["All", "KYC", "Site & Power", "Bank Loan", "Agreement"] as const).map((cat) => (
                     <button
                       key={cat}
@@ -1101,7 +1078,7 @@ export default function FranchisePage() {
                 {visibleDocs.map((d) => (
                   <div
                     key={d.doc}
-                    className="py-3.5 md:border-b md:border-neutral-300/70 flex items-center justify-between gap-4 text-base sm:text-lg group"
+                    className="py-3.5 md:border-b md:border-neutral-300/70 flex items-center justify-between gap-4 text-sm sm:text-base group"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#00b4d8] shrink-0 mt-1 group-hover:scale-110 transition-transform" />
@@ -1139,7 +1116,7 @@ export default function FranchisePage() {
                         onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                         className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#f8fbfd] transition-colors"
                       >
-                        <span className="font-display font-bold text-base sm:text-lg text-[#06283d]">
+                        <span className="font-display font-bold text-sm sm:text-base text-[#06283d]">
                           {faq.q}
                         </span>
                         <span
@@ -1157,7 +1134,7 @@ export default function FranchisePage() {
                         </span>
                       </button>
                       {isOpen && (
-                        <div className="px-5 sm:px-7 pb-5 pt-0 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-4xl">
+                        <div className="px-5 sm:px-7 pb-5 pt-0 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                           {faq.a}
                         </div>
                       )}
@@ -1180,12 +1157,12 @@ export default function FranchisePage() {
                   <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-neutral-700 leading-[0.95] mt-1">
                     {franchise.applyHeading}
                   </h2>
-                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mt-3 text-justify">
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mt-3 text-justify">
                     {franchise.applyDescription}
                   </p>
                 </div>
 
-                <div className="divide-y divide-neutral-300/70 border-y border-neutral-300/70 text-base sm:text-lg text-neutral-700">
+                <div className="divide-y divide-neutral-300/70 border-y border-neutral-300/70 text-sm sm:text-base text-neutral-700">
                   <div className="py-3 flex items-center gap-2.5">
                     <Phone className="w-5 h-5 text-[#00b4d8] shrink-0" />
                     <a href={contact.phoneHref} className="font-bold hover:text-[#00b4d8]">
@@ -1223,7 +1200,7 @@ export default function FranchisePage() {
                         <h3 className="font-display font-black text-2xl sm:text-3xl uppercase text-neutral-800">
                           Thank you. Our team will call you within 24 hours.
                         </h3>
-                        <p className="text-base sm:text-lg text-neutral-600 max-w-md mx-auto leading-relaxed text-justify">
+                        <p className="text-sm sm:text-base text-neutral-600 max-w-md mx-auto leading-relaxed text-justify">
                           Your enquiry for <strong>{interest}</strong> ({investmentRange}) has been logged to the EVION CRM. An SMS and WhatsApp confirmation has been sent to <span className="font-sans font-bold text-neutral-800">{mobile}</span>.
                         </p>
                         <button

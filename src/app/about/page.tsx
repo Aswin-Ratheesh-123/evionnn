@@ -220,7 +220,7 @@ function TornSilhouetteCutout({
         style={{ clipPath: `url(#${outerId})` }}
       >
         <div
-          className="w-full h-full relative overflow-hidden bg-neutral-900"
+          className="w-full h-full relative overflow-hidden bg-[#525252]"
           style={{ clipPath: `url(#${innerId})` }}
         >
           {children}
@@ -327,8 +327,8 @@ export default function AboutPage() {
         items={[
           { label: "Home", href: "/" },
           { label: "What We Do", href: "/service" },
-          { label: "About Us", href: "/about", active: true },
           { label: "Franchise", href: "/franchise" },
+          { label: "About Us", href: "/about", active: true },
           { label: "Contact", href: "/contact" },
         ]}
         ctaLabel="PARTNER WITH US"
@@ -391,22 +391,22 @@ export default function AboutPage() {
                   </span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-white font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
+                <p className="text-sm sm:text-base text-white font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
                   {about.heroDescription}
                 </p>
 
                 {/* Open Ruled Trajectory Marker (No Box) */}
                 <div className="pt-2 flex flex-wrap items-start gap-6 sm:gap-9 border-t border-white/25 max-w-2xl">
                   <div className="pt-4">
-                    <span className="font-display font-black text-2xl sm:text-3xl text-[#7ee3ce] block leading-none">
+                    <span className="font-display font-black text-2xl sm:text-3xl text-white block leading-none">
                       {about.heroStat1Value}
                     </span>
-                    <span className="text-[11px] font-sans uppercase tracking-wider text-white/85 block mt-1">
+                    <span className="text-[11px] font-sans uppercase tracking-wider text-white block mt-1">
                       {about.heroStat1Label}
                     </span>
                   </div>
                   <div className="pt-4">
-                    <span className="font-display font-black text-2xl sm:text-3xl text-[#7ee3ce] block leading-none">
+                    <span className="font-display font-black text-2xl sm:text-3xl text-white block leading-none">
                       {about.heroStat3Value || "500 STATIONS"}
                     </span>
                     <span className="text-[11px] font-sans uppercase tracking-wider text-white/85 block mt-1">
@@ -578,7 +578,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
 
-                <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                   {about.founder.storyParagraph}
                 </p>
 
@@ -626,7 +626,7 @@ export default function AboutPage() {
                   {about.atAGlance.heading}
                 </h2>
               </div>
-              <p className="text-base sm:text-lg font-sans text-neutral-500">
+              <p className="text-sm sm:text-base font-sans text-neutral-500">
                 {about.atAGlance.subtitle}
               </p>
             </div>
@@ -646,23 +646,10 @@ export default function AboutPage() {
                     key={item.label}
                     className={`px-2 sm:px-4 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-2.5 sm:gap-3.5 ${item.anim} fade-delay-${Math.min(4, idx + 1)}`}
                   >
-                    <div className="relative inline-block font-display font-black text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none tabular-nums select-none">
-                      {/* Back Mint Cardstock Cutout Shadow Layer */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 translate-x-[4px] translate-y-[4px] text-[#7ee3ce] pointer-events-none"
-                      >
-                        {currentValue}
-                        <span>{item.suffix}</span>
-                      </span>
-                      {/* Top Die-Cut Number Layer */}
-                      <span className="relative z-10 inline-block text-[#06283d] [-webkit-text-stroke:1.5px_#ffffff] [paint-order:stroke_fill] drop-shadow-[0_4px_6px_rgba(6,40,61,0.18)]">
-                        {currentValue}
-                        <span className="text-[#00b4d8]">{item.suffix}</span>
-                      </span>
+                    <div className="font-display font-black text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none tabular-nums select-none text-[#06283d]">
+                      {currentValue}
+                      <span className="text-[#00b4d8]">{item.suffix}</span>
                     </div>
-
-                    <div className="w-8 h-0.5 bg-[#00b4d8]/50 mx-auto" />
 
                     <div className="text-[11px] sm:text-sm font-sans font-bold uppercase tracking-wider text-neutral-600 leading-snug">
                       {item.label}
@@ -820,7 +807,7 @@ export default function AboutPage() {
                       className={`font-display font-black text-[7rem] sm:text-[10rem] lg:text-[13rem] leading-none select-none pointer-events-none absolute top-1/2 -translate-y-1/2 ${item.alignRight
                         ? "left-4 sm:left-10"
                         : "right-4 sm:right-10"
-                        } ${item.textDark ? "text-black/[0.045]" : "text-white/[0.12]"}`}
+                        } ${item.textDark ? "text-neutral-600/[0.08]" : "text-white/[0.12]"}`}
                       aria-hidden="true"
                     >
                       {item.num}
@@ -867,7 +854,7 @@ export default function AboutPage() {
                             {item.title}
                           </h3>
                           <p
-                            className={`text-base sm:text-lg font-medium mt-2.5 leading-relaxed text-left ${
+                            className={`text-sm sm:text-base font-medium mt-2.5 leading-relaxed text-left ${
                               item.alignRight ? "md:text-right" : ""
                             } ${item.textDark ? "text-neutral-600" : "text-white/95"}`}
                           >

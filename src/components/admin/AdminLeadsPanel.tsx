@@ -25,6 +25,7 @@ interface AdminLeadsPanelProps {
 const TYPE_LABELS: Record<SubmissionType, { label: string; color: string }> = {
   partner: { label: "Partner Application", color: "bg-[#00b4d8]/15 text-[#0077b6]" },
   land: { label: "Land Enquiry", color: "bg-emerald-100 text-emerald-800" },
+  career: { label: "Careers Application", color: "bg-purple-100 text-purple-800" },
   host_modal: { label: "Host Modal", color: "bg-indigo-100 text-indigo-800" },
   contact: { label: "Quick Contact", color: "bg-amber-100 text-amber-800" },
 };
@@ -197,6 +198,7 @@ export default function AdminLeadsPanel({
             <option value="all">All Form Types</option>
             <option value="partner">Partner Applications</option>
             <option value="land">Land Enquiries</option>
+            <option value="career">Careers Applications</option>
             <option value="host_modal">Host Modal</option>
             <option value="contact">Contact Messages</option>
           </select>
@@ -344,22 +346,52 @@ export default function AdminLeadsPanel({
                   </div>
                 )}
 
-                {/* Extra structured details */}
-                {sub.details && Object.keys(sub.details).filter((k) => k !== "photos").length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {Object.entries(sub.details)
-                      .filter(([k, v]) => k !== "photos" && v !== undefined && v !== "")
-                      .map(([k, v]) => (
-                        <span
-                          key={k}
-                          className="px-2.5 py-1 rounded-lg bg-[#f1f6fa] text-[11px] text-neutral-700"
-                        >
-                          <strong className="text-neutral-500 capitalize">{k}:</strong>{" "}
-                          {String(v)}
-                        </span>
-                      ))}
+                {/* Resume download link if present */}
+                {typeof sub.details?.resumeStoredId === "string" && (
+                  <div className="pt-1">
+                    <a
+                      href={`/api/admin/resumes?id=${encodeURIComponent(sub.details.resumeStoredId)}&name=${encodeURIComponent(String(sub.details.resumeFileName || "resume"))}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#06283d] hover:bg-[#00b4d8] text-white text-xs font-bold transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>
+                        Download Resume ({String(sub.details.resumeFileName || "file")})
+                      </span>
+                    </a>
                   </div>
                 )}
+
+                {/* Extra structured details */}
+                {sub.details &&
+                  Object.keys(sub.details).filter(
+                    (k) =>
+                      k !== "photos" &&
+                      k !== "resumeStoredId" &&
+                      k !== "resumeFileName" &&
+                      k !== "resumeSizeBytes"
+                  ).length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {Object.entries(sub.details)
+                        .filter(
+                          ([k, v]) =>
+                            k !== "photos" &&
+                            k !== "resumeStoredId" &&
+                            k !== "resumeFileName" &&
+                            k !== "resumeSizeBytes" &&
+                            v !== undefined &&
+                            v !== ""
+                        )
+                        .map(([k, v]) => (
+                          <span
+                            key={k}
+                            className="px-2.5 py-1 rounded-lg bg-[#f1f6fa] text-[11px] text-neutral-700 whitespace-pre-wrap"
+                          >
+                            <strong className="text-neutral-500 capitalize">{k}:</strong>{" "}
+                            {String(v)}
+                          </span>
+                        ))}
+                    </div>
+                  )}
 
                 {/* Internal CRM Notes */}
                 <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-neutral-100">

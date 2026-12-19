@@ -465,8 +465,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     items: [
       { label: "Home", href: "/" },
       { label: "What We Do", href: "/service" },
-      { label: "About Us", href: "/about" },
       { label: "Franchise", href: "/franchise" },
+      { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
     ],
     chatbotButtonLabel: "ASK EVION",
@@ -489,7 +489,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       paragraph:
         "EVION is a franchise-first EV charging company from Kerala. Own a station, or co-invest with us. We choose the site on data, build it and run it around the clock, with no staff needed at the station.",
       link1Label: "UNMANNED, MONITORED 24X7",
-      link2Label: "120KW DUAL GUN CCS FAST CHARGING",
+      link2Label: "30-120KW DUAL GUN CCS FAST CHARGING",
       link3Label: "EVERY SITE SCORED OUT OF 100",
       link4Label: "FOUNDED BY A FRANCHISE OWNER",
       imageUrl: "/images/why-evion-india-gate.jpg",
@@ -499,7 +499,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       paragraph:
         "EVION handles every step of a charging station, from finding the site to running it day and night. Partners invest; we do the rest.",
       link1Label: "TURNKEY SET-UP & 24x7 OPS",
-      link2Label: "120kW DC & FLEET CHARGING",
+      link2Label: "30-120kW DC & FLEET CHARGING",
       imageUrl: "/images/what-we-do-taj-mahal.jpg",
     },
     mosaic: {
@@ -530,7 +530,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Kannur Superhub",
           city: "Kannur",
           highway: "NH-66 Malabar Spine",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "NH-66 Thazhe Chovva, Kannur, Kerala",
           mapQuery: "Kannur, Kerala",
@@ -544,7 +544,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Kasaragod Hub",
           city: "Kasaragod",
           highway: "NH-66 North Gateway",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "NH-66 Vidyanagar, Kasaragod, Kerala",
           mapQuery: "Kasaragod, Kerala",
@@ -558,7 +558,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Wayanad Gateway",
           city: "Wayanad",
           highway: "NH-766 Foothills",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "NH-766 Kalpetta Bypass, Wayanad, Kerala",
           mapQuery: "Kalpetta, Wayanad, Kerala",
@@ -572,7 +572,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Malabar Coast Hub",
           city: "Kozhikode",
           highway: "NH-66 Malabar Spine",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "Beach Road & Mini Bypass, Kozhikode, Kerala",
           mapQuery: "Kozhikode, Kerala",
@@ -586,7 +586,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Malappuram Hub",
           city: "Malappuram",
           highway: "NH-66 Corridor",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "NH-66 Kottakkal Junction, Malappuram, Kerala",
           mapQuery: "Malappuram, Kerala",
@@ -656,7 +656,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Kottayam Hub",
           city: "Kottayam",
           highway: "MC Road Spine",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "MC Road Nagampadam, Kottayam, Kerala",
           mapQuery: "Kottayam, Kerala",
@@ -670,7 +670,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Cherthala Waypoint",
           city: "Alappuzha",
           highway: "NH-66 Coastal Route",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "NH-66 Cherthala Bypass, Alappuzha, Kerala",
           mapQuery: "Alappuzha, Kerala",
@@ -684,7 +684,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Pathanamthitta Hub",
           city: "Pathanamthitta",
           highway: "Central Travancore Route",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "TK Road Junction, Pathanamthitta, Kerala",
           mapQuery: "Pathanamthitta, Kerala",
@@ -698,7 +698,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           name: "EVION Kollam Coastal Hub",
           city: "Kollam",
           highway: "NH-66 Bypass",
-          power: "120kW DC",
+          power: "30-120kW DC",
           guns: "2 / 2 Guns Online",
           address: "Chinnakada NH-66 Bypass, Kollam, Kerala",
           mapQuery: "Kollam, Kerala",
@@ -815,7 +815,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         num: "01",
         title: "Public DC fast charging",
-        text: "Up to 120 kW charging for cars, taxis and fleets at highway, city and destination sites.",
+        text: "30-120 kW charging for cars, taxis and fleets at highway, city and destination sites.",
         icon: "Zap",
         solidIcon: true,
       },
@@ -895,7 +895,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       fastSpecTag: "STANDARD EVION STATION",
       fastTitle: "Fast Charging",
       fastSpecs: [
-        "One 120 kW DC fast charger",
+        "30-120 kW DC fast charger",
         "Dual gun CCS2",
         "500 sq.ft. bay",
         "Canopy",
@@ -968,7 +968,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     heroStat1Label: "KERALA, YEAR 1 TARGET",
     heroStat3Value: "500 STATIONS",
     heroStat3Label: "INDIA, YEAR 5 TARGET",
-    heroStat2Value: "120 kW DC",
+    heroStat2Value: "30-120 kW DC",
     heroStat2Label: "UNMANNED, MONITORED 24X7",
     heroImageUrl: "/images/evion-station-family-hub.jpg",
     heroBookmarkTag: "Charge Ahead, Together.",
@@ -1088,7 +1088,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     heroTitleMain: "Own an EV charging station.",
     heroTitleSub: "We build it, run it and keep it charging.",
     heroStats: [
-      { val: "₹17.5 L", label: "FICO INVESTMENT • 120 KW STATION, WITHOUT TRANSFORMER" },
+      { val: "₹17.5 L", label: "FICO INVESTMENT • 30-120 KW STATION, WITHOUT TRANSFORMER" },
       { val: "12–16 Wks", label: "Site to Live Hub" },
     ],
     sbiMitra: {
@@ -1236,7 +1236,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       assuredFirst12MonthsPct: 10,
     },
     footnote:
-      "*Standard 120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.",
+      "*Standard 30-120 kW station without transformer, 6 vehicles a day in Year 1, after depreciation, 8% loan interest and 25% tax. 20% of station profit goes to the land owner.",
     assuredGuaranteeTitle: "Minimum return, first 12 months (after legal clearance):",
     assuredGuaranteeText:
       "EVION assures every FICO and FICO-JV investor a minimum return of 10% of the investment for the first 12 months, or the actual return, whichever is higher (excluding taxes and statutory charges).",
@@ -1257,8 +1257,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         title: "Choose a model",
         desc: "We explain FICO and FICO-JV and share a station proposal.",
         icon: "Building2",
-        badgeBg: "#06283d",
-        badgeText: "#7ee3ce",
+        badgeBg: "#00b4d8",
+        badgeText: "#ffffff",
         variant: 2,
       },
       {
@@ -1284,8 +1284,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         title: "Build",
         desc: "Design, DISCOM approval, installation and testing by our network partner.",
         icon: "Wrench",
-        badgeBg: "#0086a8",
-        badgeText: "#ffffff",
+        badgeBg: "#06283d",
+        badgeText: "#7ee3ce",
         variant: 1,
       },
       {
@@ -1293,8 +1293,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         title: "Go live",
         desc: "Launch, app listing and 24x7 monitoring with monthly statement & settlement.",
         icon: "CheckCircle2",
-        badgeBg: "#7ee3ce",
-        badgeText: "#06283d",
+        badgeBg: "#06283d",
+        badgeText: "#7ee3ce",
         variant: 2,
       },
     ],
@@ -1368,10 +1368,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ],
     investmentBreakdown: [
       {
-        item: "120 kW Turnkey Station Package",
+        item: "30-120 kW Turnkey Station Package",
         withoutTransformer: 1750000,
         withTransformer: 1750000,
-        note: "One 120 kW dual-gun CCS2 charger, 500 sq.ft. bay canopy, metering/distribution panels, CCTV, battery back-up & EVION branding",
+        note: "One 30-120 kW dual-gun CCS2 charger, 500 sq.ft. bay canopy, metering/distribution panels, CCTV, battery back-up & EVION branding",
       },
       {
         item: "160 kVA Transformer & HT Grid Hookup",
@@ -1383,7 +1383,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     faqs: [
       {
         q: "How much do I invest?",
-        a: "Under FICO (100% partner investment), total investment is ₹17,50,000 (₹17.5 L) without a transformer—covering the 120 kW dual-gun CCS2 station package, 500 sq.ft. bay canopy, metering/distribution panels, CCTV, battery back-up, and EVION branding—or ₹24,00,000 (₹24.0 L) where a 160 kVA transformer is needed. Under FICO-JV (70:30), your 70% share is ₹12.25 L without a transformer or ₹16.80 L with one.",
+        a: "Under FICO (100% partner investment), total investment is ₹17,50,000 (₹17.5 L) without a transformer—covering the 30-120 kW dual-gun CCS2 station package, 500 sq.ft. bay canopy, metering/distribution panels, CCTV, battery back-up, and EVION branding—or ₹24,00,000 (₹24.0 L) where a 160 kVA transformer is needed. Under FICO-JV (70:30), your 70% share is ₹12.25 L without a transformer or ₹16.80 L with one.",
       },
       {
         q: "Do I need staff?",
@@ -1491,7 +1491,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         id: "spec",
         keywords: "space,sq,kw,spec,charger,fast,ultra,transformer,ccs2",
         reply:
-          "EVION builds two station hardware tiers: Fast Charging — Standard EVION Station (one 120 kW DC dual-gun CCS2 fast charger, 500 sq.ft. bay, canopy, metering and distribution panels, CCTV, battery back-up, EVION branding, plus a 160 kVA transformer where the site needs one) and Ultra Fast Charging (180–360 kW charger in a 1000+ sq.ft. bay). Go-live takes 12–16 weeks after site approval.",
+          "EVION builds two station hardware tiers: Fast Charging — Standard EVION Station (one 30-120 kW DC dual-gun CCS2 fast charger, 500 sq.ft. bay, canopy, metering and distribution panels, CCTV, battery back-up, EVION branding, plus a 160 kVA transformer where the site needs one) and Ultra Fast Charging (180–360 kW charger in a 1000+ sq.ft. bay). Go-live takes 12–16 weeks after site approval.",
         linkLabel: "See Station Hardware",
         linkHref: "/service#standard-station",
       },
@@ -1522,8 +1522,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ],
   },
   footer: {
-    companySummary:
-      "EVION Charging Private Limited. Powering Kerala's highway EV charging revolution.",
+    companySummary: "EVION Charging Private Limited.",
     networkTitle: "Charging Network",
     franchiseTitle: "Franchise Hubs",
     followTitle: "Follow EVION",

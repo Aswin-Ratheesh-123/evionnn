@@ -13,7 +13,7 @@ export default function HomeClient() {
   const [selectedCity] = useState("Kochi");
 
   return (
-    <main className="min-h-screen bg-white text-neutral-900 selection:bg-[#00b4d8] selection:text-white">
+    <main className="min-h-screen bg-white text-neutral-700 selection:bg-[#00b4d8] selection:text-white">
       <ChargeZoneHome onOpenFranchiseModal={() => setFranchiseModalOpen(true)} />
       {franchiseModalOpen && (
         <FranchiseModal

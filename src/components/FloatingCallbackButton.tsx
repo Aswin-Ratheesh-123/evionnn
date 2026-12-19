@@ -26,10 +26,10 @@ export default function FloatingCallbackButton({ onOpen }: FloatingCallbackButto
       <button
         onClick={onOpen}
         suppressHydrationWarning
-        className="flex items-center space-x-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-white text-black font-bold text-xs shadow-2xl border border-neutral-300 hover:border-black hover:bg-neutral-50 transition-all hover:scale-105 active:scale-95 group"
+        className="flex items-center space-x-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-white text-neutral-700 font-bold text-xs shadow-2xl border border-neutral-300 hover:border-neutral-600 hover:bg-neutral-50 transition-all hover:scale-105 active:scale-95 group"
       >
         <span className="w-2 h-2 rounded-full bg-[#00b4d8] animate-pulse" />
-        <PhoneCall className="w-3.5 h-3.5 text-neutral-800 group-hover:rotate-12 transition-transform" />
+        <PhoneCall className="w-3.5 h-3.5 text-neutral-700 group-hover:rotate-12 transition-transform" />
         <span className="tracking-tight">Request a callback</span>
       </button>
     </div>

@@ -12,6 +12,9 @@ import { CookiePreferencesTrigger } from "@/components/CookieConsent";
 const LandEnquiryModal = dynamic(() => import("@/components/LandEnquiryModal"), {
   ssr: false,
 });
+const CareersModal = dynamic(() => import("@/components/CareersModal"), {
+  ssr: false,
+});
 
 interface SiteFooterProps {
   id?: string;
@@ -21,6 +24,7 @@ export default function SiteFooter({ id }: SiteFooterProps) {
   const { content } = useSiteContent();
   const { contact, footer, brand } = content;
   const [landModalOpen, setLandModalOpen] = useState(false);
+  const [careersModalOpen, setCareersModalOpen] = useState(false);
   const footerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -82,22 +86,22 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                   style={{ width: "auto" }}
                 />
               </div>
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-sm text-left">
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm text-left">
                 {footer.companySummary}
               </p>
-              <div className="space-y-2.5 text-base sm:text-lg text-neutral-600 font-sans pt-2">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-[#00b4d8] shrink-0 mt-1" />
+              <div className="space-y-2 text-xs sm:text-sm text-neutral-600 font-sans pt-2">
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#00b4d8] shrink-0 mt-1" />
                   <span>{contact.officeAddress}</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-5 h-5 text-[#00b4d8] shrink-0" />
+                <div className="flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
                   <a href={contact.phoneHref} className="hover:text-[#00b4d8] transition-colors">
                     {contact.phoneDisplay} (Franchise Helpline)
                   </a>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <Mail className="w-5 h-5 text-[#00b4d8] shrink-0" />
+                <div className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-[#00b4d8] shrink-0" />
                   <a href={contact.emailHref} className="hover:text-[#00b4d8] transition-colors">
                     {contact.emailDisplay}
                   </a>
@@ -107,10 +111,10 @@ export default function SiteFooter({ id }: SiteFooterProps) {
 
             {/* Col 2: Network & Solutions */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-2">
-              <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.networkTitle}
               </h3>
-              <ul className="space-y-2.5 text-base sm:text-lg text-neutral-600">
+              <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
                 <li>
                   <Link href="/service" className="hover:text-[#00b4d8] transition-colors">
                     Services &amp; Station Formats
@@ -136,10 +140,10 @@ export default function SiteFooter({ id }: SiteFooterProps) {
 
             {/* Col 3: Franchise & Partnerships */}
             <div className="lg:col-span-3 space-y-3 fade-up fade-delay-3">
-              <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.franchiseTitle}
               </h3>
-              <ul className="space-y-2.5 text-base sm:text-lg text-neutral-600">
+              <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
                 <li>
                   <Link href="/franchise#models" className="hover:text-[#00b4d8] transition-colors">
                     FICO
@@ -179,10 +183,10 @@ export default function SiteFooter({ id }: SiteFooterProps) {
 
             {/* Col 4: Follow Us with Square Boxed Social Icons */}
             <div className="lg:col-span-2 space-y-3 fade-up fade-delay-4">
-              <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
+              <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.followTitle}
               </h3>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {contact.socials.map((social) => {
                   const isExternal = social.href.startsWith("http");
                   return isExternal ? (
@@ -193,9 +197,9 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                       rel="noopener noreferrer"
                       aria-label={social.name}
                       title={social.name}
-                      className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
+                      className="w-9 h-9 rounded-full bg-white border border-[#00b4d8]/55 text-[#00b4d8] flex items-center justify-center shadow-xs hover:bg-[#00b4d8] hover:text-white hover:border-[#00b4d8] hover:-translate-y-0.5 transition-all"
                     >
-                      <SocialIcon code={social.code} className="w-6 h-6" />
+                      <SocialIcon code={social.code} className="w-[17px] h-[17px]" />
                     </a>
                   ) : (
                     <Link
@@ -203,21 +207,28 @@ export default function SiteFooter({ id }: SiteFooterProps) {
                       href="/contact"
                       aria-label={social.name}
                       title={social.name}
-                      className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
+                      className="w-9 h-9 rounded-full bg-white border border-[#00b4d8]/55 text-[#00b4d8] flex items-center justify-center shadow-xs hover:bg-[#00b4d8] hover:text-white hover:border-[#00b4d8] hover:-translate-y-0.5 transition-all"
                     >
-                      <SocialIcon code={social.code} className="w-6 h-6" />
+                      <SocialIcon code={social.code} className="w-[17px] h-[17px]" />
                     </Link>
                   );
                 })}
               </div>
-              <p className="text-base sm:text-lg text-neutral-500 font-sans pt-2">
+              <p className="text-xs sm:text-sm text-neutral-500 font-sans pt-2">
                 {footer.followSubtext}
               </p>
+              <button
+                type="button"
+                onClick={() => setCareersModalOpen(true)}
+                className="inline-block text-xs sm:text-sm font-semibold text-[#0077b6] hover:text-[#00b4d8] transition-colors cursor-pointer text-left"
+              >
+                Careers?
+              </button>
             </div>
           </div>
 
           {/* Bottom Copyright */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-base sm:text-lg text-neutral-500 font-sans fade-up fade-delay-2">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-neutral-500 font-sans fade-up fade-delay-2">
             <p>{footer.copyrightText}</p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               {footer.legalLinks.map((lnk, idx) => (
@@ -245,6 +256,13 @@ export default function SiteFooter({ id }: SiteFooterProps) {
         <LandEnquiryModal
           isOpen={landModalOpen}
           onClose={() => setLandModalOpen(false)}
+        />
+      )}
+
+      {careersModalOpen && (
+        <CareersModal
+          isOpen={careersModalOpen}
+          onClose={() => setCareersModalOpen(false)}
         />
       )}
     </>

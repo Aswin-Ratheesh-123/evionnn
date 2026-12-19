@@ -39,7 +39,7 @@ export default function TornPaperCard({
   borderPadding = "p-2 sm:p-2.5 md:p-3",
   variant = 1,
   outerBgClassName = "bg-white",
-  innerBgClassName = "bg-neutral-900",
+  innerBgClassName = "bg-[#525252]",
   shadowClassName = "drop-shadow-[0_20px_40px_rgba(0,0,0,0.40)]",
   disableHoverScale = false,
 }: TornPaperCardProps) {

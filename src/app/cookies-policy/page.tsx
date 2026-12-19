@@ -22,8 +22,8 @@ export default function CookiesPolicyPage() {
         items={[
           { label: "Home", href: "/" },
           { label: "What We Do", href: "/service" },
-          { label: "About Us", href: "/about" },
           { label: "Franchise", href: "/franchise" },
+          { label: "About Us", href: "/about" },
           { label: "Contact", href: "/contact" },
         ]}
       />
@@ -32,9 +32,9 @@ export default function CookiesPolicyPage() {
       <section className="relative bg-[#06283d] text-white pt-28 sm:pt-32 pb-10 sm:pb-14 overflow-hidden">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-8 relative z-10 space-y-4">
           <div
-            className="inline-block bg-[#7ee3ce] text-[#06283d] font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-5 py-2 shadow-md"
+            className="inline-block bg-[#0086a8] text-white font-sans font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] px-6 py-2 shadow-lg"
             style={{
-              clipPath: "polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%)",
+              clipPath: "polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%, 2% 50%)",
             }}
           >
             Last Updated: October 2026 • EVION Mobility Network
@@ -44,7 +44,7 @@ export default function CookiesPolicyPage() {
             Cookies Policy
           </h1>
 
-          <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-3xl text-justify">
+          <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-3xl text-justify">
             This Cookies Policy explains how EVION Mobility Network Ltd (&ldquo;EVION&rdquo;) uses
             cookies and similar browser technologies when you visit our website, explore charging
             hubs, or submit partner enquiries.
@@ -77,7 +77,7 @@ export default function CookiesPolicyPage() {
                   1. What Are Cookies?
                 </h2>
               </div>
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                 Cookies are small text files stored on your browser or device when you load a
                 website. They help keep pages secure, remember interactive selections during a visit,
                 and support embedded tools such as live station maps.
@@ -93,7 +93,7 @@ export default function CookiesPolicyPage() {
                 2. Types of Cookies We Use
               </h2>
             </div>
-            <ul className="space-y-3 text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+            <ul className="space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
               <li className="border-l-2 border-[#00b4d8] pl-4">
                 <strong className="text-[#06283d]">Strictly Necessary &amp; Security Cookies:</strong>{" "}
                 Used to protect site integrity, prevent cross-site request forgery, enforce rate
@@ -121,7 +121,7 @@ export default function CookiesPolicyPage() {
                 3. Third-Party Map &amp; Service Providers
               </h2>
             </div>
-            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
               Our station locator and Contact page embed interactive Google Maps to display Kerala
               charging hub coordinates and directions. When rendered, Google Maps may store service
               and security cookies governed by Google&apos;s own privacy and cookie policies.
@@ -136,7 +136,7 @@ export default function CookiesPolicyPage() {
                 4. Managing Cookies in Your Browser
               </h2>
             </div>
-            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
               You can view, block, or delete cookies at any time through your web browser settings
               (such as Chrome, Safari, Edge, or Firefox). Note that disabling essential or
               third-party map cookies may affect embedded map loading or interactive form behaviour.
@@ -158,7 +158,7 @@ export default function CookiesPolicyPage() {
               <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#06283d]">
                 5. Questions About This Policy
               </h2>
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                 For any questions regarding cookies or data handling, please contact our team at{" "}
                 <a
                   href="mailto:Info@evioncharging.com"

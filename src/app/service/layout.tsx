@@ -8,11 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: "What We Do — Turnkey EV Charging Services & Hardware",
     description:
-      "Turnkey EV charging station setup, Standard EVION Station (120 kW DC dual-gun CCS2 Fast Charging, 500 sq.ft. bay) & 180–360 kW Ultra Fast Charging hardware, 24x7 monitoring, fleet charging, and four EVION station formats.",
+      "Turnkey EV charging station setup, Standard EVION Station (30-120 kW DC dual-gun CCS2 Fast Charging, 500 sq.ft. bay) & 180–360 kW Ultra Fast Charging hardware, 24x7 monitoring, fleet charging, and four EVION station formats.",
     path: "/service",
     keywords: [
       "turnkey EV charging station India",
-      "120 kW DC Dual Gun CCS2 Fast Charging",
+      "30-120 kW DC Dual Gun CCS2 Fast Charging",
       "Ultra Fast Charging 180-360 kW",
       "EVION Hub Express Host Fleet Depot",
       "EV charging network operations Kerala",

@@ -124,7 +124,7 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
     <div
       role="dialog"
       aria-label="EVION Chatbot"
-      className="fixed top-20 right-4 sm:right-8 z-[75] w-[calc(100%-2rem)] max-w-[385px] bg-white border border-neutral-200 rounded-2xl shadow-[0_24px_60px_rgba(6,40,61,0.28)] overflow-hidden flex flex-col max-h-[calc(100vh-120px)] animate-in fade-in slide-in-from-top-3 duration-200"
+      className="fixed top-20 right-4 sm:right-8 z-[75] w-[calc(100%-2rem)] max-w-[385px] bg-white border border-neutral-200 rounded-2xl shadow-[0_24px_60px_rgba(6,40,61,0.28)] overflow-hidden flex flex-col max-h-[calc(100vh-120px)] font-sans antialiased animate-in fade-in slide-in-from-top-3 duration-200"
     >
       {/* Header */}
       <div className="bg-[#06283d] text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
@@ -134,10 +134,10 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#7ee3ce] ring-2 ring-[#06283d]" />
           </div>
           <div>
-            <div className="font-display font-black text-base uppercase tracking-wide leading-none">
+            <div className="font-sans font-bold text-sm uppercase tracking-wide leading-none">
               {chatbot.botName}
             </div>
-            <div className="text-[10px] font-sans text-[#7ee3ce] mt-0.5">
+            <div className="text-[11px] font-sans text-[#7ee3ce] mt-1">
               {chatbot.botSubtitle}
             </div>
           </div>
@@ -172,10 +172,10 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
             className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
           >
             <div
-              className={`max-w-[88%] px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-xs ${
+              className={`max-w-[88%] px-3.5 py-2.5 font-sans text-sm leading-relaxed shadow-xs ${
                 msg.role === "user"
                   ? "bg-[#00b4d8] text-white rounded-2xl rounded-br-sm font-medium"
-                  : "bg-white text-neutral-700 border border-neutral-200/80 rounded-2xl rounded-bl-sm text-justify"
+                  : "bg-white text-neutral-600 font-normal border border-neutral-200/80 rounded-2xl rounded-bl-sm text-justify"
               }`}
             >
               <p>{msg.text}</p>
@@ -183,10 +183,10 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
                 <Link
                   href={msg.link.href}
                   onClick={onClose}
-                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-display font-black uppercase tracking-wider text-[#0086a8] hover:text-[#06283d] transition-colors"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-sans font-bold uppercase tracking-wider text-[#0086a8] hover:text-[#06283d] transition-colors"
                 >
                   <span>{msg.link.label}</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               )}
             </div>
@@ -202,7 +202,7 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
             key={prompt}
             type="button"
             onClick={() => sendMessage(prompt)}
-            className="px-2.5 py-1 rounded-full bg-[#eef7fa] hover:bg-[#00b4d8] text-[#06283d] hover:text-white text-[10px] font-sans font-bold transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-full bg-[#eef7fa] hover:bg-[#00b4d8] text-[#06283d] hover:text-white text-[11px] font-sans font-semibold transition-colors cursor-pointer"
           >
             {prompt}
           </button>
@@ -219,7 +219,7 @@ export default function EvionChatbot({ isOpen, onClose }: EvionChatbotProps) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about FICO, SBI loan, kW..."
-          className="flex-1 px-3 py-2 bg-[#f8fbfd] border border-neutral-200 rounded-full text-xs text-neutral-800 focus:outline-none focus:border-[#00b4d8]"
+          className="flex-1 px-3 py-2 bg-[#f8fbfd] border border-neutral-200 rounded-full font-sans text-sm text-neutral-700 focus:outline-none focus:border-[#00b4d8]"
         />
         <button
           type="submit"

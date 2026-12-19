@@ -24,7 +24,7 @@ interface StepperNumberFieldProps {
   hint: string;
   value: number;
   min: number;
-  max: number;
+  max?: number;
   onChange: (next: number) => void;
 }
 
@@ -40,7 +40,8 @@ function StepperNumberField({
   const [draft, setDraft] = useState<string>(String(value));
 
   const commit = (next: number) => {
-    const clamped = Math.min(max, Math.max(min, Math.round(next)));
+    const floored = Math.max(min, Math.round(next));
+    const clamped = max !== undefined ? Math.min(max, floored) : floored;
     setDraft(String(clamped));
     onChange(clamped);
   };
@@ -70,7 +71,11 @@ function StepperNumberField({
             setDraft(raw);
             if (raw.trim() === "") return;
             const parsed = Number(raw);
-            if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
+            if (
+              Number.isFinite(parsed) &&
+              parsed >= min &&
+              (max === undefined || parsed <= max)
+            ) {
               onChange(Math.round(parsed));
             }
           }}
@@ -327,7 +332,6 @@ export default function RoiCalculator({ onApplyWithPlan }: RoiCalculatorProps) {
                   hint="Default: 6 EVs/day"
                   value={vehiclesPerDay}
                   min={1}
-                  max={100}
                   onChange={setVehiclesPerDay}
                 />
                 <StepperNumberField

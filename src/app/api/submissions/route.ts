@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SubmissionType, addSubmission } from "@/lib/contentStore";
+import { savePrivateResume } from "@/lib/resumeStorage";
 
-const ALLOWED_TYPES: SubmissionType[] = ["partner", "land", "contact", "host_modal"];
+const ALLOWED_TYPES: SubmissionType[] = ["partner", "land", "contact", "host_modal", "career"];
 const MAX_PAYLOAD_BYTES = 450 * 1024;
+const MAX_MULTIPART_BYTES = 6 * 1024 * 1024;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATA_IMAGE_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 
 const submitWindows = new Map<string, { count: number; resetAt: number }>();
@@ -124,6 +127,66 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const contentType = (req.headers.get("content-type") || "").toLowerCase();
+
+    if (contentType.includes("multipart/form-data")) {
+      const contentLength = Number(req.headers.get("content-length") || "0");
+      if (Number.isFinite(contentLength) && contentLength > MAX_MULTIPART_BYTES) {
+        return NextResponse.json(
+          { error: "Submission size exceeds the 5 MB resume limit." },
+          { status: 413 }
+        );
+      }
+
+      const formData = await req.formData();
+      const rawType = String(formData.get("type") || "career").trim();
+      const type: SubmissionType = rawType === "career" ? "career" : "contact";
+      const name = String(formData.get("name") || "").trim().slice(0, 120);
+      const email = String(formData.get("email") || "").trim().slice(0, 160);
+      const phone = String(formData.get("phone") || "").trim().slice(0, 40);
+      const coverLetter = String(formData.get("coverLetter") || "").trim().slice(0, 4000);
+      const notes = String(formData.get("notes") || "").trim().slice(0, 2000);
+      const resumeEntry = formData.get("resume");
+
+      if (!name) {
+        return NextResponse.json({ error: "Full name is required." }, { status: 400 });
+      }
+      if (!email || !EMAIL_RE.test(email)) {
+        return NextResponse.json({ error: "Valid email address is required." }, { status: 400 });
+      }
+      if (!phone || phone.replace(/[^0-9+]/g, "").length < 7) {
+        return NextResponse.json({ error: "Valid phone number is required." }, { status: 400 });
+      }
+      if (!(resumeEntry instanceof File) || resumeEntry.size === 0) {
+        return NextResponse.json({ error: "Please attach your resume (PDF, DOC, or DOCX)." }, { status: 400 });
+      }
+
+      let storedResume;
+      try {
+        storedResume = await savePrivateResume(resumeEntry);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Invalid resume file.";
+        return NextResponse.json({ error: message }, { status: 400 });
+      }
+
+      const record = await addSubmission({
+        type,
+        name,
+        phone,
+        email,
+        summary: `Careers application (${storedResume.originalName})`,
+        details: {
+          resumeFileName: storedResume.originalName,
+          resumeStoredId: storedResume.storedId,
+          resumeSizeBytes: storedResume.sizeBytes,
+          ...(coverLetter ? { coverLetter } : {}),
+          ...(notes ? { notes } : {}),
+        },
+      });
+
+      return NextResponse.json({ ok: true, id: record.id }, { status: 201 });
+    }
+
     const rawText = await req.text();
     if (Buffer.byteLength(rawText, "utf8") > MAX_PAYLOAD_BYTES) {
       return NextResponse.json(

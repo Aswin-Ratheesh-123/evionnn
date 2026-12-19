@@ -169,8 +169,8 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
         items={[
           { label: "Home", href: "/", active: true },
           { label: "What We Do", href: "/service" },
-          { label: "About Us", href: "/about" },
           { label: "Franchise", href: "/franchise" },
+          { label: "About Us", href: "/about" },
           { label: "Contact", href: "/contact" },
         ]}
         ctaLabel="PARTNER WITH US"
@@ -220,30 +220,42 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 </h1>
 
                 {home.heroSubtitle && (
-                  <p className="text-base sm:text-lg text-white/95 font-medium leading-relaxed max-w-lg pb-4 sm:pb-5 lg:pb-6 animate-hero-line animate-hero-line-3">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed max-w-lg pb-4 sm:pb-5 lg:pb-6 animate-hero-line animate-hero-line-3">
                     {home.heroSubtitle}
                   </p>
                 )}
 
-                {/* Mobile Only: Reference Poster Stacked Black Cutouts + White APPLY Button + Links */}
+                {/* Mobile Only: Reference Poster Stacked PaperCut Strips + White APPLY Button + Links */}
                 <div className="lg:hidden mt-3 space-y-5 relative z-10">
-                  {/* Two Stacked Gray Cutout Strips (Matching Why EVION #525252) */}
+                  {/* Two Stacked Gray Paper-Cut Strips (Matching Desktop PaperCutBox #525252) */}
                   <div className="flex flex-col items-start gap-2.5">
-                    <span className="inline-block bg-[#525252] text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 -rotate-[0.6deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-1">
+                    <PaperCutBox
+                      as="span"
+                      fillColor="#525252"
+                      className="px-5 py-2.5 text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] -rotate-[0.6deg] animate-reveal-ltr animate-reveal-ltr-delay-1"
+                    >
                       {home.heroCutout1}
-                    </span>
-                    <span className="inline-block bg-[#525252] text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] px-4 py-2 rotate-[0.4deg] shadow-[0_6px_16px_rgba(0,0,0,0.22)] animate-reveal-ltr animate-reveal-ltr-delay-2">
+                    </PaperCutBox>
+                    <PaperCutBox
+                      as="span"
+                      fillColor="#525252"
+                      className="px-5 py-2.5 text-white font-sans font-bold text-xl sm:text-2xl uppercase tracking-[0.14em] rotate-[0.4deg] animate-reveal-ltr animate-reveal-ltr-delay-2"
+                    >
                       {home.heroCutout2}
-                    </span>
+                    </PaperCutBox>
                   </div>
 
-                  {/* White Rectangular APPLY Button + Stacked White Arrow Links */}
+                  {/* White Paper-Cut APPLY Button + Stacked White Arrow Links */}
                   <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-5 fade-up fade-delay-2">
-                    <Link
-                      href="/franchise#apply"
-                      className="inline-block px-6 py-3.5 bg-white hover:bg-[#f1f6fa] text-[#00b4d8] font-sans font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(6,40,61,0.22)] active:scale-95 transition-all cursor-pointer shrink-0"
-                    >
-                      {home.heroApplyMobileLabel}
+                    <Link href="/franchise#apply" className="inline-flex shrink-0">
+                      <PaperCutBox
+                        as="span"
+                        fillColor="#ffffff"
+                        deckleColor="rgba(6, 40, 61, 0.18)"
+                        className="px-7 py-3.5 text-[#00b4d8] hover:text-[#0086a8] font-sans font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase active:scale-95 transition-all cursor-pointer"
+                      >
+                        {home.heroApplyMobileLabel}
+                      </PaperCutBox>
                     </Link>
 
                     <div className="flex flex-col gap-1.5 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider text-white">
@@ -392,20 +404,20 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <div className="w-full max-w-lg xl:max-w-xl mx-auto space-y-8 sm:space-y-10 reveal-right fade-delay-1">
                 {/* Lead Editorial Paragraph in Grey */}
                 <div className="space-y-3">
-                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal text-justify">
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-normal text-justify">
                     {home.whyEvion.paragraph}
                   </p>
                 </div>
 
                 {/* Prominent Action Links with Arrows */}
-                <div className="flex flex-col space-y-4 sm:space-y-5">
+                <div className="flex flex-col space-y-2 sm:space-y-2.5">
                   {[home.whyEvion.link1Label, home.whyEvion.link2Label]
                     .filter((label): label is string => Boolean(label))
                     .map((label) => (
                       <Link
                         key={label}
                         href="/franchise"
-                        className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-[2rem] uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
+                        className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-[2rem] leading-tight uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                       >
                         <span>{label}</span>
                         <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all shrink-0" />
@@ -420,7 +432,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                         <span>{home.whyEvion.link3Label}</span>
                       )}
                       {home.whyEvion.link4Label && (
-                        <span className="inline-flex items-center mt-1">
+                        <span className="inline-flex items-center mt-0.5">
                           <span>{home.whyEvion.link4Label}</span>
                           <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7 ml-3 text-neutral-500 group-hover:text-neutral-700 group-hover:translate-x-2 transition-all shrink-0" />
                         </span>
@@ -484,16 +496,16 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <div className="w-full max-w-lg xl:max-w-xl mx-auto space-y-8 sm:space-y-10 reveal-left fade-delay-1">
                 {/* Lead Editorial Intro */}
                 <div className="space-y-3">
-                  <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal text-justify">
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-normal text-justify">
                     {home.whatWeDo.paragraph}
                   </p>
                 </div>
 
                 {/* Two Prominent Action Links with Arrows (Matching Why EVION) */}
-                <div className="flex flex-col space-y-5 sm:space-y-6">
+                <div className="flex flex-col space-y-2 sm:space-y-2.5">
                   <Link
                     href="/franchise"
-                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
+                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl leading-tight uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
                     <span>
                       {home.whatWeDo.link1Label}
@@ -503,7 +515,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
 
                   <Link
                     href="/franchise"
-                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
+                    className="group inline-flex items-center font-display font-black text-2xl sm:text-3xl md:text-4xl leading-tight uppercase tracking-tight text-neutral-600 hover:text-neutral-800 transition-colors"
                   >
                     <span>
                       {home.whatWeDo.link2Label}
@@ -576,7 +588,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     <h3 className="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight leading-[0.95] text-white">
                       {home.mosaic.card1Title}
                     </h3>
-                    <p className="text-base sm:text-lg font-semibold tracking-normal text-white">
+                    <p className="text-sm sm:text-base font-semibold tracking-normal text-white">
                       {home.mosaic.card1Subtitle}
                     </p>
                   </div>
@@ -615,7 +627,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
                         {home.mosaic.card2Title}
                       </h3>
-                      <p className="text-base sm:text-lg font-semibold tracking-normal text-neutral-500">
+                      <p className="text-sm sm:text-base font-semibold tracking-normal text-neutral-500">
                         {home.mosaic.card2Subtitle}
                       </p>
                     </div>
@@ -660,7 +672,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-neutral-600">
                         {home.mosaic.card3Title}
                       </h3>
-                      <p className="text-base sm:text-lg font-semibold tracking-normal text-neutral-500">
+                      <p className="text-sm sm:text-base font-semibold tracking-normal text-neutral-500">
                         {home.mosaic.card3Subtitle}
                       </p>
                     </div>
@@ -668,12 +680,12 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 </TornPaperCard>
               </div>
 
-              {/* Box 6: Wide Dark Paper Cutout with White Deckle Matte */}
+              {/* Box 6: Wide Gray Paper Cutout with White Deckle Matte */}
               <TornPaperCard
                 variant={2}
                 borderPadding="p-2 sm:p-2.5"
                 outerBgClassName="bg-white"
-                innerBgClassName="bg-neutral-950"
+                innerBgClassName="bg-[#525252]"
                 shadowClassName="drop-shadow-[0_14px_28px_rgba(0,0,0,0.22)]"
                 className="min-h-[200px] sm:min-h-[220px] reveal-zoom fade-delay-3"
               >
@@ -689,7 +701,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-white">
                       {home.mosaic.card4Title}
                     </h3>
-                    <p className="text-base sm:text-lg font-semibold tracking-normal text-neutral-300">
+                    <p className="text-sm sm:text-base font-semibold tracking-normal text-neutral-100">
                       {home.mosaic.card4Subtitle}
                     </p>
                   </div>
@@ -716,7 +728,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   {home.mosaic.card5Title || "Easy to find"}
                 </h3>
               </div>
-              <p className="text-base sm:text-lg font-semibold tracking-normal text-[#7ee3ce]">
+              <p className="text-sm sm:text-base font-semibold tracking-normal text-white">
                 {home.mosaic.card5Subtitle || "Every station on Google Maps and in the EVION app."}
               </p>
             </div>
@@ -777,11 +789,10 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     {activeStation.name}
                   </h3>
                   <span
-                    className={`inline-flex items-center px-3.5 py-1 font-sans font-extrabold text-[11px] uppercase tracking-[0.14em] shadow-xs ${
-                      activeStation.status === "LIVE"
-                        ? "bg-emerald-600 text-white"
-                        : "bg-[#06283d] text-[#7ee3ce]"
-                    }`}
+                    className={`inline-flex items-center px-3.5 py-1 font-sans font-extrabold text-[11px] uppercase tracking-[0.14em] shadow-xs ${activeStation.status === "LIVE"
+                      ? "bg-emerald-600 text-white"
+                      : "bg-[#06283d] text-[#7ee3ce]"
+                      }`}
                     style={{
                       clipPath: "polygon(0 0, 94% 0, 100% 50%, 94% 100%, 0 100%, 4% 50%)",
                     }}
@@ -789,7 +800,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                     {activeStation.status === "LIVE" ? "LIVE" : "UPCOMING"}
                   </span>
                 </div>
-                <p className="text-base sm:text-lg text-[#06283d] font-semibold flex items-center gap-2 pt-0.5">
+                <p className="text-sm sm:text-base text-[#06283d] font-semibold flex items-center gap-2 pt-0.5">
                   <MapPin className="w-4 h-4 shrink-0" />
                   <span>{activeStation.address}</span>
                 </p>
@@ -848,7 +859,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <div className="font-display font-black text-2xl uppercase">
                   Interactive Station Map Paused
                 </div>
-                <p className="text-base sm:text-lg text-neutral-600 max-w-md">
+                <p className="text-sm sm:text-base text-neutral-600 max-w-md">
                   Google Maps embeds are disabled by your current cookie preferences. Enable map
                   cookies to view {activeStation.name} on the map.
                 </p>
@@ -954,23 +965,23 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   </h2>
                   {(home.mindsSection.subtitle ||
                     DEFAULT_SITE_CONTENT.home.mindsSection.subtitle) && (
-                    <p className="mt-4 font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] text-[#0077b6]">
-                      {home.mindsSection.subtitle ||
-                        DEFAULT_SITE_CONTENT.home.mindsSection.subtitle}
-                    </p>
-                  )}
-                  <p className="mt-3 sm:mt-4 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed max-w-lg mx-auto lg:mx-0 text-left">
+                      <p className="mt-4 font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] text-[#0077b6]">
+                        {home.mindsSection.subtitle ||
+                          DEFAULT_SITE_CONTENT.home.mindsSection.subtitle}
+                      </p>
+                    )}
+                  <p className="mt-3 sm:mt-4 text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-lg mx-auto lg:mx-0 text-left">
                     {home.mindsSection.paragraph}
                   </p>
                   {(home.mindsSection.quote ||
                     DEFAULT_SITE_CONTENT.home.mindsSection.quote) && (
-                    <blockquote className="mt-4 pl-4 border-l-4 border-[#00b4d8] text-base sm:text-lg italic font-semibold text-[#06283d] max-w-lg">
-                      &ldquo;
-                      {home.mindsSection.quote ||
-                        DEFAULT_SITE_CONTENT.home.mindsSection.quote}
-                      &rdquo;
-                    </blockquote>
-                  )}
+                      <blockquote className="mt-4 pl-4 border-l-4 border-[#00b4d8] text-sm sm:text-base italic font-semibold text-[#06283d] max-w-lg">
+                        &ldquo;
+                        {home.mindsSection.quote ||
+                          DEFAULT_SITE_CONTENT.home.mindsSection.quote}
+                        &rdquo;
+                      </blockquote>
+                    )}
                 </div>
 
                 <div>
@@ -1037,13 +1048,13 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-neutral-700">
                 {home.callBanner.heading}
               </h3>
-              <p className="text-base sm:text-lg text-neutral-600 max-w-xl mx-auto sm:mx-0 font-medium mt-0.5 text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 max-w-xl mx-auto sm:mx-0 font-medium mt-0.5 text-justify">
                 {home.callBanner.description}
               </p>
             </div>
             <button
               onClick={onOpenFranchiseModal}
-              className="px-8 py-3 bg-neutral-700 hover:bg-neutral-800 text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] whitespace-nowrap shadow-md cursor-pointer"
+              className="px-8 py-3 bg-[#525252] hover:bg-neutral-600 text-white font-sans font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] whitespace-nowrap shadow-md cursor-pointer transition-colors"
             >
               {home.callBanner.buttonLabel}
             </button>
@@ -1069,7 +1080,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
               <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-white">
                 {home.becomeFranchise.heading}
               </h2>
-              <p className="text-base sm:text-lg text-white/80 font-medium leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed text-justify">
                 {home.becomeFranchise.description}
               </p>
             </div>
@@ -1213,13 +1224,14 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {appMode?.title || "MOBILE APP"}
                   </h3>
-                  <p className="text-base sm:text-lg text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     {appMode?.description || "Select The Charger Connect Your Vehicle. Click Start Charging."}
                   </p>
 
                   {/* Store Badges */}
                   <StoreBadges
                     stores={contact.appStores}
+                    tone="black"
                     className="justify-center pt-5"
                   />
                 </div>
@@ -1261,7 +1273,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       <span className="block text-right text-[10px] font-display font-black italic tracking-widest text-[#06283d] mb-1 pr-1">
                         EVION
                       </span>
-                      <div className="relative -skew-x-12 px-6 py-3 bg-[#041826] border-2 border-white shadow-[0_14px_30px_rgba(6,40,61,0.38)] overflow-hidden">
+                      <div className="relative -skew-x-12 px-6 py-3 bg-[#525252] border-2 border-white shadow-[0_14px_30px_rgba(6,40,61,0.38)] overflow-hidden">
                         <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-autocharge-sheen pointer-events-none" />
                         <span className="relative z-10 font-display font-black italic text-2xl sm:text-3xl tracking-wide text-[#7ee3ce] uppercase flex items-center gap-2 whitespace-nowrap">
                           <Zap className="w-5 h-5 text-[#7ee3ce] fill-[#7ee3ce] shrink-0" />
@@ -1278,7 +1290,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {autoMode?.title || "JUST - PLUG & CHARGE"}
                   </h3>
-                  <p className="text-base sm:text-lg text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     {autoMode?.description || "Avoid The Hassle Just Start Charging!"}
                   </p>
 
@@ -1343,7 +1355,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {rfidMode?.title || "RFID CARD"}
                   </h3>
-                  <p className="text-base sm:text-lg text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     {rfidMode?.description || "Connect Your Vehicle. Tap Your RFID Card To Start."}
                   </p>
 
@@ -1423,7 +1435,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                   <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wide text-white">
                     {upiMode?.title || "UPI QR"}
                   </h3>
-                  <p className="text-base sm:text-lg text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
+                  <p className="text-sm sm:text-base text-white/95 font-medium leading-relaxed mt-2 max-w-xs mx-auto text-justify">
                     {upiMode?.description || "Scan The Charger QR. Pay Instantly Using Any UPI App."}
                   </p>
 

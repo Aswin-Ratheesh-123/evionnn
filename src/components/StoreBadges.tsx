@@ -7,6 +7,7 @@ interface StoreBadgesProps {
   stores?: AppStoreLinkConfig[];
   onStoreClick?: (storeName: string) => void;
   className?: string;
+  tone?: "gray" | "black";
 }
 
 const DEFAULT_STORES: AppStoreLinkConfig[] = [
@@ -49,25 +50,22 @@ export default function StoreBadges({
   stores = DEFAULT_STORES,
   onStoreClick,
   className = "",
+  tone = "gray",
 }: StoreBadgesProps) {
   const badgeClasses =
-    "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#06121d] border border-white/25 transition-colors shadow-md";
-  const allComingSoon = stores.every(
-    (item) => !(item.href && item.href.startsWith("http"))
-  );
-
+    tone === "black"
+      ? "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0b0f14] border border-white/25 transition-colors shadow-md"
+      : "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#525252] border border-white/30 transition-colors shadow-md";
   const isCentered = className.includes("justify-center");
 
   return (
     <div
-      className={`flex flex-col gap-2 ${
-        isCentered ? "items-center" : "items-start"
-      } ${className}`}
+      className={`flex flex-col gap-2 ${isCentered ? "items-center" : "items-start"
+        } ${className}`}
     >
       <div
-        className={`flex flex-wrap items-center gap-2.5 ${
-          isCentered ? "justify-center" : "justify-start"
-        }`}
+        className={`flex flex-wrap items-center gap-2.5 ${isCentered ? "justify-center" : "justify-start"
+          }`}
       >
         {stores.map((item) => {
           const isApple = item.store.toLowerCase().includes("app");
@@ -81,7 +79,10 @@ export default function StoreBadges({
             <>
               {isApple ? <AppleStoreIcon /> : <GooglePlayIcon />}
               <div className="text-left">
-                <div className="text-[7px] uppercase tracking-wider text-neutral-400 font-semibold leading-none">
+                <div
+                  className={`text-[7px] uppercase tracking-wider font-semibold leading-none ${tone === "black" ? "text-neutral-400" : "text-neutral-200"
+                    }`}
+                >
                   {eyebrow}
                 </div>
                 <div className="text-[11px] font-bold text-white tracking-tight leading-tight">
@@ -125,11 +126,6 @@ export default function StoreBadges({
           );
         })}
       </div>
-      {allComingSoon && (
-        <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#06283d] text-[#7ee3ce] font-sans font-bold text-[10px] uppercase tracking-[0.16em]">
-          App coming soon
-        </span>
-      )}
     </div>
   );
 }

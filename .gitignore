@@ -46,3 +46,4 @@ next-env.d.ts
 /data/submissions.json
 /data/.session-secret
 /data/revoked-sessions.json
+/data/resumes/

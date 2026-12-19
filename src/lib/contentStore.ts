@@ -5,12 +5,13 @@ import {
   SiteContent,
   deepMergeContent,
 } from "@/lib/siteContentSchema";
+import { deletePrivateResume } from "@/lib/resumeStorage";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const CONTENT_FILE = path.join(DATA_DIR, "site-content.json");
 const SUBMISSIONS_FILE = path.join(DATA_DIR, "submissions.json");
 
-export type SubmissionType = "partner" | "land" | "contact" | "host_modal";
+export type SubmissionType = "partner" | "land" | "contact" | "host_modal" | "career";
 export type SubmissionStatus = "new" | "contacted" | "qualified" | "archived";
 
 export interface SubmissionRecord {
@@ -115,8 +116,13 @@ export async function updateSubmission(
 
 export async function deleteSubmission(id: string): Promise<boolean> {
   const existing = await getSubmissions();
+  const target = existing.find((item) => item.id === id);
+  if (!target) return false;
   const filtered = existing.filter((item) => item.id !== id);
-  if (filtered.length === existing.length) return false;
   await writeSubmissions(filtered);
+  const storedId = target.details?.resumeStoredId;
+  if (typeof storedId === "string") {
+    await deletePrivateResume(storedId);
+  }
   return true;
 }

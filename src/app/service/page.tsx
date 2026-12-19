@@ -82,8 +82,8 @@ export default function ServicePage() {
         items={[
           { label: "Home", href: "/" },
           { label: "What We Do", href: "/service", active: true },
-          { label: "About Us", href: "/about" },
           { label: "Franchise", href: "/franchise" },
+          { label: "About Us", href: "/about" },
           { label: "Contact", href: "/contact" },
         ]}
         ctaLabel="PARTNER WITH US"
@@ -137,36 +137,40 @@ export default function ServicePage() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-white/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
+              <p className="text-sm sm:text-base text-white/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
                 {service.heroDescription}
               </p>
 
               {/* Open Unboxed Quick Jump Anchors */}
-              <div className="pt-3 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 max-w-xl">
-                <a
-                  href="#services-list"
-                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-[#7ee3ce] hover:text-white transition-colors"
-                >
-                  ↓ 6 Core Services
-                </a>
-                <a
-                  href="#station-formats"
-                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
-                >
-                  ↓ {STATION_FORMATS.length} Station Formats
-                </a>
-                <a
-                  href="#standard-station"
-                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
-                >
-                  ↓ Fast Charging and Ultra Fast Charging
-                </a>
-                <a
-                  href="#how-it-works"
-                  className="pt-3 text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
-                >
-                  ↓ How Charging Works
-                </a>
+              <div className="pt-5 flex flex-col gap-2.5 border-t border-white/20 max-w-xl">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+                  <a
+                    href="#standard-station"
+                    className="text-xs font-sans font-bold uppercase tracking-wider text-white hover:text-[#7ee3ce] transition-colors"
+                  >
+                    ↓ Fast Charging and Ultra Fast Charging
+                  </a>
+                  <a
+                    href="#how-it-works"
+                    className="text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
+                  >
+                    ↓ How Charging Works
+                  </a>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+                  <a
+                    href="#services-list"
+                    className="text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
+                  >
+                    ↓ 6 Core Services
+                  </a>
+                  <a
+                    href="#station-formats"
+                    className="text-xs font-sans font-bold uppercase tracking-wider text-white/80 hover:text-[#7ee3ce] transition-colors"
+                  >
+                    ↓ {STATION_FORMATS.length} Station Formats
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -207,7 +211,7 @@ export default function ServicePage() {
                 <div className="absolute -bottom-6 -left-6 sm:-left-10 w-36 sm:w-44 h-48 sm:h-56 pointer-events-none z-20 animate-float-gentle">
                   <Image
                     src={service.heroChargerImageUrl}
-                    alt="EVION 120 kW DC Fast Charger"
+                    alt="EVION 30-120 kW DC Fast Charger"
                     fill
                     sizes="180px"
                     className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.5)]"
@@ -250,7 +254,7 @@ export default function ServicePage() {
                 {service.servicesHeading}
               </h2>
             </div>
-            <p className="text-base sm:text-lg font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
+            <p className="text-sm sm:text-base font-sans text-neutral-500 max-w-sm mx-auto md:mx-0 text-justify">
               {service.servicesSubtitle}
             </p>
           </div>
@@ -288,7 +292,7 @@ export default function ServicePage() {
                         {svc.num}
                       </span>
                     </div>
-                    <p className="text-base sm:text-lg text-neutral-600 leading-relaxed text-justify">
+                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                       {svc.text}
                     </p>
                   </div>
@@ -390,7 +394,7 @@ export default function ServicePage() {
                     <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#0086a8] block">
                       Where
                     </span>
-                    <p className="text-base sm:text-lg font-normal text-neutral-700 mt-0.5">
+                    <p className="text-sm sm:text-base font-normal text-neutral-700 mt-0.5">
                       {fmt.where}
                     </p>
                   </div>
@@ -400,7 +404,7 @@ export default function ServicePage() {
                     <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400 block">
                       What it offers
                     </span>
-                    <p className="text-base sm:text-lg font-normal text-neutral-700 mt-0.5">
+                    <p className="text-sm sm:text-base font-normal text-neutral-700 mt-0.5">
                       {fmt.offers}
                     </p>
                   </div>
@@ -459,7 +463,7 @@ export default function ServicePage() {
                     key={spec}
                     className="py-3 flex items-center justify-between lg:justify-end gap-3.5 group"
                   >
-                    <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug lg:text-right group-hover:text-[#7ee3ce] transition-colors">
+                    <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug lg:text-right group-hover:text-[#7ee3ce] transition-colors">
                       {spec}
                     </p>
                     <span className="font-sans text-[11px] font-black text-[#7ee3ce]/85 shrink-0 tabular-nums">
@@ -518,7 +522,7 @@ export default function ServicePage() {
                     <span className="font-sans text-[11px] font-black text-[#00b4d8] shrink-0 tabular-nums">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <p className="font-montserrat font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#7ee3ce] transition-colors">
+                    <p className="font-montserrat font-bold text-sm sm:text-base text-white leading-snug group-hover:text-[#7ee3ce] transition-colors">
                       {spec}
                     </p>
                   </div>
@@ -550,7 +554,7 @@ export default function ServicePage() {
             <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#06283d] mt-1">
               {service.howItWorks.heading}
             </h2>
-            <p className="text-base sm:text-lg font-bold text-[#06283d]/80 mt-2 text-justify">
+            <p className="text-sm sm:text-base font-bold text-[#06283d]/80 mt-2 text-justify">
               {service.howItWorks.subtitle}
             </p>
           </div>

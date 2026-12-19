@@ -114,7 +114,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                 <div className="flex items-center space-x-2">
                   <span
                     className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                      step >= 1 ? "bg-black text-white" : "bg-neutral-200 text-neutral-600"
+                      step >= 1 ? "bg-[#525252] text-white" : "bg-neutral-200 text-neutral-600"
                     }`}
                   >
                     1
@@ -125,7 +125,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                 <div className="flex items-center space-x-2">
                   <span
                     className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                      step >= 2 ? "bg-black text-white" : "bg-neutral-200 text-neutral-600"
+                      step >= 2 ? "bg-[#525252] text-white" : "bg-neutral-200 text-neutral-600"
                     }`}
                   >
                     2
@@ -148,7 +148,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Rahul Varma"
-                        className="w-full pl-10 pr-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-black"
+                        className="w-full pl-10 pr-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                       />
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full pl-10 pr-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-black"
+                          className="w-full pl-10 pr-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                         />
                       </div>
                     </div>
@@ -183,7 +183,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="rahul@example.com"
-                          className="w-full pl-10 pr-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-black"
+                          className="w-full pl-10 pr-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                         />
                       </div>
                     </div>
@@ -197,7 +197,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                       <select
                         value={formData.district}
                         onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-black"
+                        className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-neutral-600"
                       >
                         {KERALA_DISTRICTS.map((dist) => (
                           <option key={dist} value={dist}>
@@ -217,7 +217,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                         value={formData.cityOrTown}
                         onChange={(e) => setFormData({ ...formData, cityOrTown: e.target.value })}
                         placeholder="e.g. Edappally Bypass or Aluva"
-                        className="w-full px-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-black"
+                        className="w-full px-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                       />
                     </div>
                   </div>
@@ -229,7 +229,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                         if (formData.name && formData.phone) setStep(2);
                         else alert("Please fill in your name and phone number");
                       }}
-                      className="px-6 py-3 rounded-full bg-black text-white font-bold text-xs hover:bg-neutral-800 flex items-center space-x-2 transition-transform active:scale-95"
+                      className="px-6 py-3 rounded-full bg-[#525252] text-white font-bold text-xs hover:bg-neutral-600 flex items-center space-x-2 transition-transform active:scale-95"
                     >
                       <span>Proceed to Property Details</span>
                       <ArrowRight className="w-4 h-4" />
@@ -247,7 +247,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                     <select
                       value={formData.propertyType}
                       onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-black"
+                      className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-neutral-600"
                     >
                       <option>Highway Frontage (NH-66 / NH-544 / MC Road)</option>
                       <option>Commercial Shopping Mall / Complex</option>
@@ -267,7 +267,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                         value={formData.areaSqFt}
                         onChange={(e) => setFormData({ ...formData, areaSqFt: e.target.value })}
                         placeholder="e.g. 800 - 1500 sq.ft (3-6 cars)"
-                        className="w-full px-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-black"
+                        className="w-full px-4 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                       />
                     </div>
 
@@ -278,7 +278,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                       <select
                         value={formData.hasTransformer}
                         onChange={(e) => setFormData({ ...formData, hasTransformer: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-black"
+                        className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-neutral-600"
                       >
                         <option>Need EVION KSEB Assistance (Turnkey)</option>
                         <option>Existing HT Transformer on Site</option>
@@ -294,7 +294,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
                     <select
                       value={formData.preferredModel}
                       onChange={(e) => setFormData({ ...formData, preferredModel: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-black"
+                      className="w-full px-3.5 py-2.5 bg-[#f7f7f8] border border-neutral-300 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-neutral-600"
                     >
                       <option>EVION DC Dual Gun CCS Superhub (60kW–180kW)</option>
                       <option>Commercial & Retail Plaza Hub (60kW DC + 22kW AC)</option>
@@ -354,7 +354,7 @@ export default function FranchiseModal({ isOpen, onClose, selectedCity }: Franch
               <div className="pt-4">
                 <button
                   onClick={handleReset}
-                  className="px-6 py-2.5 rounded-full bg-black text-white font-bold text-xs hover:bg-neutral-800 transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#525252] text-white font-bold text-xs hover:bg-neutral-600 transition-colors"
                 >
                   Done
                 </button>

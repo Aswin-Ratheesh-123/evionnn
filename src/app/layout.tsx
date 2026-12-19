@@ -121,7 +121,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-white text-neutral-900 flex flex-col font-sans selection:bg-[#00b4d8] selection:text-white relative"
+        className="min-h-screen bg-white text-neutral-700 flex flex-col font-sans selection:bg-[#00b4d8] selection:text-white relative"
         suppressHydrationWarning
       >
         {/* Global Tactile Paper Texture Layers across Entire Website */}

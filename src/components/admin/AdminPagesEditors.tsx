@@ -41,7 +41,7 @@ export function HomePageEditor({
       name: "EVION New Hub",
       city: "New City",
       highway: "NH-66 Corridor",
-      power: "120kW DC",
+      power: "30-120kW DC",
       guns: "2 / 2 Guns Online",
       address: "Main Highway Junction, Kerala",
       mapQuery: "Kochi, Kerala",

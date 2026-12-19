@@ -281,12 +281,12 @@ export default function FloatingHeader({
         aria-label="Mobile Bottom Navigation"
         className={`md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.25rem)] ${
           resolvedItems.length <= 4 ? "max-w-[296px]" : "max-w-[348px]"
-        } rounded-full bg-neutral-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 px-1 py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.08)] overflow-hidden`}
+        } rounded-full bg-neutral-600/75 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 px-1 py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.08)] overflow-hidden`}
       >
         {/* Subtle Specular Glass Sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/15 via-white/[0.03] to-black/15"
+          className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/15 via-white/[0.03] to-neutral-700/20"
         />
 
         <div

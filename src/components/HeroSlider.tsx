@@ -12,7 +12,7 @@ export default function HeroSlider({ onOpenFranchiseModal, selectedCity }: HeroP
   return (
     <section
       id="hero"
-      className="relative w-full h-[100dvh] min-h-[100dvh] md:h-screen md:min-h-screen overflow-hidden bg-neutral-950 select-none"
+      className="relative w-full h-[100dvh] min-h-[100dvh] md:h-screen md:min-h-screen overflow-hidden bg-neutral-700 select-none"
     >
       {/* 1. Clean Background Image (Full Viewport, Zero Navigation Overlays, No White Strips) */}
       <div className="absolute inset-0 z-0">

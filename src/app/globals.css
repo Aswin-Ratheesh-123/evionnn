@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #111111;
+    --foreground: #525252;
   }
 
   body {
@@ -106,8 +106,8 @@ html {
       #0066cc 25%,
       #0099e6 50%,
       #00b4d8 70%,
-      #171717 88%,
-      #171717 100%);
+      #525252 88%,
+      #525252 100%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
