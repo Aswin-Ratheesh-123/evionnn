@@ -734,7 +734,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       quote: "Building businesses today. Powering India's electric future tomorrow.",
       ctaLabel: "MEET OUR FOUNDER",
       bannerImageUrl: "/images/the-states-network-banner-evion.jpg",
-      founderImageUrl: "/images/evion-founder-portrait.jpg",
+      founderImageUrl: "/images/evion-founder-portrait-v2.jpg",
       founderCaption: "Sayanth Suresh, Founder & Managing Director",
     },
     callBanner: {
@@ -975,7 +975,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     founder: {
       name: "Sayanth Suresh",
       role: "Founder & Managing Director",
-      imageUrl: "/images/evion-founder-portrait.jpg",
+      imageUrl: "/images/evion-founder-portrait-v2.jpg",
       photoNote: "",
       linkedinNote: "LinkedIn Profile",
       linkedinHref: "",
@@ -1609,11 +1609,17 @@ export function deepMergeContent<T>(defaults: T, override: unknown): T {
         );
         if (typeof merged === "string" && URL_KEYS.has(key)) {
           const defVal = (defaults as Record<string, unknown>)[key];
-          out[key] = sanitizeUrlValue(
+          const sanitized = sanitizeUrlValue(
             merged,
             typeof defVal === "string" ? defVal : "",
             key
           );
+          out[key] =
+            sanitized === "/images/evion-founder-portrait.jpg"
+              ? "/images/evion-founder-portrait-v2.jpg"
+              : sanitized;
+        } else if (merged === "/images/evion-founder-portrait.jpg") {
+          out[key] = "/images/evion-founder-portrait-v2.jpg";
         } else {
           out[key] = merged;
         }
